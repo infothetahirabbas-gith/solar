@@ -1,0 +1,20 @@
+// Draft only. No database is connected. Requires a real DATABASE_URL.
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+enum Role { ADMINISTRATOR EDITOR AUTHOR CONTRIBUTOR }
+enum ArticleStatus { DRAFT IN_REVIEW SCHEDULED PUBLISHED ARCHIVED }
+enum SubscriberStatus { PENDING CONFIRMED UNSUBSCRIBED }
+
+model User { id String @id @default(cuid()); email String @unique; name String; role Role @default(CONTRIBUTOR); articles Article[]; createdAt DateTime @default(now()) }
+model Author { id String @id @default(cuid()); slug String @unique; displayName String; bio String?; articles Article[] }
+model Category { id String @id @default(cuid()); slug String @unique; name String; description String; sortOrder Int @default(0); subcategories Subcategory[]; articles Article[] }
+model Subcategory { id String @id @default(cuid()); slug String; name String; description String; categoryId String; category Category @relation(fields: [categoryId], references: [id]); articles Article[]; @@unique([categoryId, slug]) }
+model Article { id String @id @default(cuid()); slug String @unique; title String; subtitle String?; body String; excerpt String; status ArticleStatus @default(DRAFT); categoryId String; category Category @relation(fields: [categoryId], references: [id]); subcategoryId String?; subcategory Subcategory? @relation(fields: [subcategoryId], references: [id]); authorId String?; author Author? @relation(fields: [authorId], references: [id]); editorId String?; editor User? @relation(fields: [editorId], references: [id]); publishedAt DateTime?; updatedAt DateTime @updatedAt; tags ArticleTag[] }
+model Tag { id String @id @default(cuid()); slug String @unique; name String; articles ArticleTag[] }
+model ArticleTag { articleId String; tagId String; article Article @relation(fields: [articleId], references: [id]); tag Tag @relation(fields: [tagId], references: [id]); @@id([articleId, tagId]) }
+model Media { id String @id @default(cuid()); url String; altText String; caption String?; credit String? }
+model Redirect { id String @id @default(cuid()); fromPath String @unique; toPath String; statusCode Int @default(301) }
+model NewsletterSubscriber { id String @id @default(cuid()); email String @unique; status SubscriberStatus @default(PENDING); consentAt DateTime?; source String?; createdAt DateTime @default(now()) }
+model AdPlacement { id String @id @default(cuid()); key String @unique; pageType String; position String; enabled Boolean @default(false); slotId String? }
+model Setting { key String @id; value String; updatedAt DateTime @updatedAt }
