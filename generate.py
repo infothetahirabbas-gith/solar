@@ -8,7 +8,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "Solar Discovery"
 TAGLINE = "Explore Solar. Understand Energy. Discover the Future."
-BASE = "https://solar-discovery.example.com"  # placeholder until real domain is connected
+BASE = "https://solar-discovery-steel.vercel.app"  # production origin; update when a custom domain is connected
 TODAY = "December 26, 2026"
 YEAR = 2026
 
@@ -1027,8 +1027,8 @@ Last generated: {TODAY}
 
 ## Not implemented (pending real credentials, never faked)
 
-- GitHub push and Vercel deployment: handled outside this build step.
-- Real domain: canonicals currently use a placeholder origin in `generate.py` (BASE). Update and regenerate at domain connection.
+- Live: GitHub repo infothetahirabbas-gith/solar (main, auto-deploy) and Vercel production https://solar-discovery-steel.vercel.app, plain-URL verified December 26, 2026.
+- Custom domain: not connected yet. Canonicals use the production Vercel origin in `generate.py` (BASE); update and regenerate when a custom domain is connected.
 - Server CMS, PostgreSQL database, authentication and roles (Administrator, Editor, Author, Contributor): data model and Prisma draft in `docs/`.
 - Newsletter backend and double opt-in: signup UI is labelled not connected.
 - Contact form delivery: form UI is labelled not connected; no fake email, phone or address is published.
