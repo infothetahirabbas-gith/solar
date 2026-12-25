@@ -12,6 +12,119 @@ BASE = "https://solar-discovery-steel.vercel.app"  # production origin; update w
 TODAY = "December 26, 2026"
 YEAR = 2026
 
+# ---------------- Photos: verified Unsplash images (hotlinked, 200 checked with cross-origin referer) ----------------
+# key -> (unsplash photo id, descriptive alt text)
+PHOTOS = {
+ "hero": ("photo-1509391366360-2e959784a276","Rows of solar panels in a green field under a partly cloudy sky"),
+ "panels-sky": ("photo-1508514177221-188b1cf16e9d","Solar panel rows under a bright blue sky with wispy clouds"),
+ "panels-grass": ("photo-1497440001374-f26997328c1b","Solar panels seen from above on green grass"),
+ "rooftop-sunset": ("photo-1613665813446-82a78c468a1d","Rooftop solar panels at sunset"),
+ "panels-trees": ("photo-1592833159155-c62df1b65634","Ground-mounted solar panels beside green trees"),
+ "panel-field": ("photo-1558449028-b53a39d100fc","A long row of blue solar panels in a field under clear sky"),
+ "grid": ("photo-1473341304170-971dccb5ac1e","Electricity pylons and power lines at sunset"),
+ "substation": ("photo-1509390144018-eeaf65052242","Electrical substation equipment under a blue sky"),
+ "wind-sunset": ("photo-1466611653911-95081537e5b7","Wind turbines in a field at sunset"),
+ "wind-hills": ("photo-1532601224476-15c79f2f7a51","Wind turbines on rolling green hills"),
+ "wind-solar": ("photo-1595437193398-f24279553f4f","A small wind turbine above solar panels against blue sky"),
+ "ev-plug": ("photo-1593941707882-a5bba14938c7","Electric car charging plug connected to a vehicle"),
+ "engineer": ("photo-1581091226825-a6a2a5aee158","Engineer working with laboratory equipment and a laptop"),
+ "plans": ("photo-1581092160562-40aa08e78837","Technical drawings and tools on a work desk"),
+ "desert-road": ("photo-1500530855697-b586d89ba3ee","Road through red desert rock formations"),
+ "field-sunset": ("photo-1500382017468-9049fed747ef","Sun setting over a golden field"),
+ "earth-night": ("photo-1451187580459-43490279c0fa","Earth at night seen from space with city lights"),
+ "usa-night": ("photo-1446776653964-20c1d3a81b06","Satellite view of the United States at night"),
+ "rocket": ("photo-1517976487492-5750f3195933","Rocket launching with a large plume of smoke"),
+ "robot": ("photo-1485827404703-89b55fcc595e","White humanoid robot indoors"),
+ "server": ("photo-1558494949-ef010cbdcc31","Server racks with network cables in a data center"),
+ "drone": ("photo-1473968512647-3e447244af8f","Drone flying above a green forest"),
+ "watch": ("photo-1523275335684-37898b6baf30","Smartwatch with a white strap on a light background"),
+ "backpack": ("photo-1553062407-98eeb64c6a62","Dark backpack standing against a wall"),
+ "house-modern": ("photo-1600585154340-be6161a56a0c","Modern house with large windows at dusk"),
+ "house-dusk": ("photo-1568605114967-8130f3a36994","House with warm lights on at dusk"),
+ "house-lawn": ("photo-1570129477492-45c003edd2be","White house with a green lawn and trees"),
+ "cabin": ("photo-1518780664697-55e3ad937233","Small red cabin on a grassy hill"),
+ "living": ("photo-1493809842364-78817add7ffb","Bright living room with a sofa and large windows"),
+ "kitchen": ("photo-1556912167-f556f1f39fdf","Modern kitchen with white cabinets and pendant lights"),
+ "lamp": ("photo-1513506003901-1e6a229e2d15","Pendant lamp hanging against a teal wall"),
+ "bike": ("photo-1485965120184-e220f721d03e","Bicycle leaning against a dark wall"),
+ "cyclist": ("photo-1471506480208-91b3a4cc78be","Cyclist riding a road through rolling hills at sunset"),
+ "bike-wall": ("photo-1507035895480-2b3156c31fc8","Bicycle with orange wheels against a white wall"),
+ "car-road": ("photo-1503376780353-7e6692767b70","Black sports car driving on a road"),
+ "car-blue": ("photo-1502877338535-766e1452684a","Blue coupe car parked by a building"),
+ "tent": ("photo-1504280390367-361c6d9f38f4","View from inside a tent toward trees and rocks"),
+ "camper": ("photo-1523987355523-c7b5b0dd90a7","Silver camper trailer at dusk with a bicycle beside it"),
+ "river": ("photo-1504893524553-b855bce32c67","River flowing through a rocky green gorge"),
+ "waterfall": ("photo-1432405972618-c60b0225b8f9","Waterfall flowing into a rocky pool in a forest"),
+ "lab": ("photo-1532187863486-abf9dbad1b69","Laboratory pipette filling a tray of small vials"),
+ "lab-corridor": ("photo-1579154204601-01588f351e67","Research laboratory with benches and equipment"),
+ "finance": ("photo-1554224155-6726b3ff858f","Calculator and financial documents on a desk"),
+ "analytics": ("photo-1460925895917-afdab827c52f","Laptop showing analytics charts"),
+ "dashboard": ("photo-1551288049-bebda4e38f71","Data dashboard with charts on a screen"),
+ "team": ("photo-1522071820081-009f0129c71c","Team working together with laptops at a table"),
+ "city": ("photo-1486406146926-c627a92ad1ab","Glass skyscrapers seen from below"),
+ "chart": ("photo-1611974789855-9c2a0a7236a3","Financial chart with candlesticks on a dark screen"),
+ "headphones": ("photo-1505740420928-5e560c06d30e","Headphones on a bright yellow background"),
+ "lake": ("photo-1493246507139-91e8fad9978e","Mountain lake reflecting peaks at sunset"),
+ "nebula": ("photo-1462331940025-496dfbfc7564","Colorful nebula and planet in space"),
+ "stars": ("photo-1419242902214-272b3f66ee7a","Starry night sky over mountains"),
+ "ocean": ("photo-1439405326854-014607f694d7","Ocean waves at sunset"),
+ "camp-sunrise": ("photo-1510312305653-8ed496efae75","Tent on a hill at sunrise"),
+ "campfire": ("photo-1478131143081-80f7f84ca84d","People sitting around a campfire in a forest"),
+ "forest": ("photo-1441974231531-c6227db76b6e","Sunlight through tall forest trees"),
+ "hills": ("photo-1470071459604-3b5ec3a7fe05","Green hills and valley under a sunset sky"),
+}
+CAT_PHOTOS = {
+ "solar-energy": ["hero","panels-sky","panels-grass","rooftop-sunset","panels-trees","panel-field"],
+ "solar-batteries": ["substation","grid","server","engineer"],
+ "solar-vehicles": ["ev-plug","car-road","car-blue","bike","cyclist","bike-wall"],
+ "solar-products": ["watch","backpack","headphones","tent","camper","camp-sunrise"],
+ "solar-appliances": ["house-modern","house-dusk","house-lawn","living","kitchen","lamp"],
+ "solar-technology": ["engineer","lab","lab-corridor","robot","drone","earth-night","rocket"],
+ "renewable-energy": ["wind-sunset","wind-hills","wind-solar","waterfall","river","forest","ocean"],
+ "solar-guides": ["finance","analytics","dashboard","plans","chart","city"],
+ "did-you-know": ["stars","earth-night","usa-night","nebula","lake","hills"],
+}
+KEYWORD_PHOTOS = [
+ ("perovskite","lab"),("space","rocket"),("wind","wind-sunset"),("hydropower","waterfall"),
+ ("geothermal","desert-road"),("hydrogen","lab-corridor"),("biomass","forest"),("microgrid","grid"),
+ ("ev-charging","ev-plug"),("solar-cars","car-road"),("electric-cars","car-blue"),("trucks","car-road"),
+ ("suvs","car-blue"),("motorcycles","cyclist"),("solar-bikes","cyclist"),("electric-bikes","bike"),
+ ("scooters","bike-wall"),("watches","watch"),("backpacks","backpack"),("camping","tent"),
+ ("flashlights","campfire"),("generators","camper"),("portable","camp-sunrise"),("security","drone"),
+ ("air-conditioners","living"),("refrigerators","kitchen"),("water-heaters","house-dusk"),
+ ("ovens","kitchen"),("fans","living"),("water-pumps","river"),("lighting","lamp"),
+ ("financing","finance"),("costs","analytics"),("incentives","usa-night"),("state","usa-night"),
+ ("savings","dashboard"),("buying","plans"),("comparisons","chart"),("reviews","team"),
+ ("floating","ocean"),("cloudy","panels-sky"),("outage","grid"),("off-grid","cabin"),
+ ("roof","rooftop-sunset"),("maintenance","panels-trees"),("installation","plans"),
+ ("efficiency","panel-field"),("farms","hero"),("residential","house-lawn"),("commercial","city"),
+ ("industrial","substation"),("basics","panels-sky"),("panels","panels-grass"),
+ ("lifepo4","substation"),("lithium","server"),("solid-state","lab"),("backup","grid"),
+ ("storage","substation"),("battery","substation"),("myths","stars"),("facts","nebula"),
+ ("discoveries","earth-night"),("inventions","engineer"),("breakthroughs","lab"),
+ ("future","nebula"),("unusual","drone"),("transparent","city"),("bifacial","panel-field"),
+ ("thin-film","panels-grass"),("tandem","lab"),("ai-solar","robot"),("trackers","wind-solar"),
+ ("emerging","drone"),("hybrid","wind-solar"),("clean","wind-hills"),("technology","engineer"),
+ ("home","house-modern"),("outdoor","campfire"),("phone","headphones"),("power-banks","headphones"),
+]
+def photo_img(key, cls="card-img", eager=False, alt=None):
+    pid, default_alt = PHOTOS[key]
+    loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img class="{cls}" src="https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80" '
+            f'alt="{esc(alt or default_alt)}" width="1200" height="675" {loading} decoding="async">')
+def visual_photo(key, alt=None, height=None):
+    style = f' style="height:{height}px"' if height else ""
+    return f'<div class="visual photo-visual"{style}>{photo_img(key, alt=alt)}</div>'
+def pick_photo(cat, sub="", slug=""):
+    text = (sub + " " + slug).lower()
+    for kw, key in KEYWORD_PHOTOS:
+        if kw in text:
+            return key
+    pool = CAT_PHOTOS.get(cat, ["hero"])
+    return pool[sum(ord(ch) for ch in (slug or sub or cat)) % len(pool)]
+def banner(key, alt=None):
+    return visual_photo(key, alt=alt, height=240)
+
 def esc(s): return html.escape(str(s), quote=True)
 def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -310,6 +423,15 @@ section.block{padding:52px 0 8px}.sec-head{display:flex;justify-content:space-be
 .visual{height:150px;border-radius:14px;margin:-6px -6px 16px;display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
 .visual .ic{width:64px;height:64px;position:relative;z-index:2}
 .visual:after{content:"";position:absolute;inset:auto -30px -70px auto;width:190px;height:190px;border-radius:50%;background:rgba(232,184,74,.5)}
+.photo-visual{background:linear-gradient(135deg,#123D32,#63A66B)}
+.visual img,.card-img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9}
+.photo-visual:after{display:none}
+.card:hover .visual img{transform:scale(1.05)}
+.visual img{transition:transform .45s ease}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,38,30,.88) 0%,rgba(18,61,50,.72) 52%,rgba(18,61,50,.28) 100%)}
+.fact .visual{margin:-6px -6px 16px}
+@media(prefers-reduced-motion:reduce){.visual img{transition:none}.card:hover .visual img{transform:none}}
 .v0{background:linear-gradient(135deg,#123D32,#63A66B)}.v1{background:linear-gradient(135deg,#1c5a47,#E8B84A)}.v2{background:linear-gradient(135deg,#0e2f27,#3f8f6b)}.v3{background:linear-gradient(135deg,#2e7d5b,#123D32)}
 .meta{font-size:.85rem;color:var(--muted)}.tag{display:inline-block;background:var(--grey);color:var(--green);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700}
 [data-theme=dark] .tag{color:#9fd0a8}
@@ -474,7 +596,7 @@ def footer():
 <li><a href="/corrections-policy/">Corrections Policy</a></li><li><a href="/advertising-disclosure/">Advertising Disclosure</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookie-policy/">Cookie Policy</a></li>
 <li><a href="/terms/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-</div><p class="meta" style="color:#b9cec0;margin-top:34px">&copy; <span id="year">{YEAR}</span> Solar Discovery. All rights reserved.</p></div></footer>
+</div><p class="meta" style="color:#b9cec0;margin-top:34px">&copy; <span id="year">{YEAR}</span> Solar Discovery. All rights reserved. Photos: Unsplash.</p></div></footer>
 <button class="icon-btn" id="toTop" aria-label="Back to top">&#8593;</button>'''
 
 def newsletter():
@@ -516,7 +638,7 @@ def shell(title, desc, path, body, schema=None, noindex=False, kind="page", keyw
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{BASE}{path}"><meta name="twitter:card" content="summary">
+<meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/styles.css">{ld}</head>
 <body><a class="skip" href="#main">Skip to content</a>{header()}<main id="main">{body}</main>{footer()}
 <script src="/assets/app.js" defer></script></body></html>'''
@@ -533,14 +655,14 @@ def write_page(path, content):
 
 def article_card(a, i=0):
     slug,title,cat,sub,desc,points = a
-    return f'''<article class="card reveal"><div class="visual v{i%4}" role="img" aria-label="Illustration for {esc(title)}">{icon(CATS[cat][3],64)}</div>
+    return f'''<article class="card reveal">{visual_photo(pick_photo(cat, sub, slug), alt=PHOTOS[pick_photo(cat, sub, slug)][1] + " - " + title)}
 <span class="tag">{esc(cat_name(cat))}</span><h3><a href="/articles/{slug}/">{esc(title)}</a></h3>
 <p>{esc(desc)}</p><p class="meta">{TODAY} &middot; {reading_time(a)} min read</p></article>'''
 
 def cat_card(c, i=0):
     name,short,desc,ic,subs = CATS[c]
     n = len(arts_in_cat(c))
-    return f'''<article class="card reveal"><div class="visual v{i%4}" role="img" aria-label="{esc(name)} illustration">{icon(ic,64)}</div>
+    return f'''<article class="card reveal">{visual_photo(CAT_PHOTOS[c][0], alt=PHOTOS[CAT_PHOTOS[c][0]][1] + " - " + name)}
 <h3><a href="/{c}/">{esc(name)}</a></h3><p>{esc(desc)}</p>
 <p class="meta">{n} articles &middot; {len(subs)} topics</p></article>'''
 
@@ -560,11 +682,11 @@ def build_home():
     facts = arts_in_cat("did-you-know")[:3]
     picks = [by_slug[s] for s in ["how-much-do-solar-panels-cost-in-the-usa","how-do-home-battery-backup-systems-work","can-solar-panels-work-on-cloudy-days","solar-vs-wind-energy"]]
     def grid(items): return '<div class="grid">' + "".join(article_card(a,i) for i,a in enumerate(items)) + '</div>'
-    state_cards = "".join(f'<article class="card reveal"><span class="tag">State guide</span><h3><a href="/solar-incentives/{s}/">Solar in {esc(n)}</a></h3><p>{esc(d.split(". ")[0])}.</p><p class="meta">Last verified: {TODAY}</p></article>' for s,n,d in STATES)
-    fact_cards = "".join(f'<article class="card fact reveal"><span class="tag">Did You Know?</span><h3>{esc(a[1])}</h3><p>{esc(a[5][0])}</p><p><a href="/articles/{a[0]}/" style="color:#E8B84A"><strong>Read more &rarr;</strong></a></p></article>' for a in facts)
+    state_imgs = ["house-lawn","desert-road","ocean","field-sunset","city","hills","lake","house-modern"]
+    state_cards = "".join(f'<article class="card reveal">{visual_photo(state_imgs[i % len(state_imgs)], alt=PHOTOS[state_imgs[i % len(state_imgs)]][1] + " - Solar in " + n)}<span class="tag">State guide</span><h3><a href="/solar-incentives/{s}/">Solar in {esc(n)}</a></h3><p>{esc(d.split(". ")[0])}.</p><p class="meta">Last verified: {TODAY}</p></article>' for i,(s,n,d) in enumerate(STATES))
+    fact_cards = "".join(f'<article class="card fact reveal">{visual_photo(pick_photo(a[2], a[3], a[0]))}<span class="tag">Did You Know?</span><h3>{esc(a[1])}</h3><p>{esc(a[5][0])}</p><p><a href="/articles/{a[0]}/" style="color:#E8B84A"><strong>Read more &rarr;</strong></a></p></article>' for a in facts)
     body = f'''
-<section class="hero"><div class="sun" aria-hidden="true"></div>
-<svg class="panels" viewBox="0 0 430 150" role="img" aria-label="Illustration of solar panels under the sun"><g fill="#0e2f27" stroke="#63A66B" stroke-width="2"><path d="M20 140l35-70h110l35 70z"/><path d="M200 140l35-70h110l35 70z"/></g><g stroke="#FAFAF6" stroke-width="1.4"><path d="M57 140l28-70M110 140V70M163 140l-28-70M37 105h146M237 140l28-70M290 140V70M343 140l-28-70M217 105h146"/></g></svg>
+<section class="hero">{photo_img("hero", cls="hero-img", eager=True)}<div class="hero-shade" aria-hidden="true"></div>
 <div class="wrap"><p class="eyebrow" style="color:#E8B84A">{esc(TAGLINE)}</p>
 <h1>Discover the Future of Solar Energy</h1>
 <p class="lede">Explore solar technology, energy storage, electric mobility, innovative products and the discoveries shaping tomorrow's energy world.</p>
@@ -606,12 +728,12 @@ def build_categories():
     for c in CAT_ORDER:
         name,short,desc,ic,subs = CATS[c]
         arts = arts_in_cat(c)
-        sub_cards = "".join(f'''<article class="card reveal"><h3><a href="/{c}/{s}/">{esc(n)}</a></h3><p>{esc(d)}</p>
+        sub_cards = "".join(f'''<article class="card reveal">{visual_photo(pick_photo(c, s), alt=PHOTOS[pick_photo(c, s)][1] + " - " + n)}<h3><a href="/{c}/{s}/">{esc(n)}</a></h3><p>{esc(d)}</p>
 <p class="meta">{len(arts_in_sub(c,s))} articles</p></article>''' for s,n,d in subs)
         related = [x for x in CAT_ORDER if x!=c][:3]
         body = f'''{crumbs([(name,None)])}<div class="wrap">
 <p class="eyebrow">Category</p><h1>{esc(name)}</h1><p class="lede">{esc(desc)}</p>
-<div class="visual v0" role="img" aria-label="{esc(name)} illustration" style="height:190px">{icon(ic,84)}</div>
+{visual_photo(CAT_PHOTOS[c][0], alt=PHOTOS[CAT_PHOTOS[c][0]][1] + " - " + name, height=260)}
 <section class="block">{section_head("Topics",f"Explore {name}")}<div class="grid">{sub_cards}</div></section>
 <section class="block">{section_head("Articles",f"Latest in {name}")}<div class="grid">{''.join(article_card(a,i) for i,a in enumerate(arts))}</div></section>
 {ad_slot()}
@@ -626,6 +748,7 @@ def build_categories():
             chips = "".join(f'<a class="chip" href="/{c}/{ss}/">{esc(nn)}</a>' for ss,nn,dd in subs)
             body = f'''{crumbs([(name,f"/{c}/"),(n,None)])}<div class="wrap">
 <p class="eyebrow">{esc(name)}</p><h1>{esc(n)}</h1><p class="lede">{esc(d)}</p>
+{banner(pick_photo(c, s), alt=PHOTOS[pick_photo(c, s)][1] + " - " + n)}
 <div class="prose narrow">
 <p>{esc(n)} sits within our {esc(name)} coverage because it raises questions readers ask before spending money or changing how their home, vehicle or business uses energy. This page collects the guidance that matters most: what the technology does, which specifications actually decide performance, where marketing claims tend to stretch, and how to verify current details with primary sources before you commit.</p>
 <p>Start with the fundamentals. Understand the energy flow, the components involved and the limits set by physics, climate and your own usage pattern. Then compare options on like-for-like terms: capacity, efficiency, warranty, safety listings and total cost of ownership, not headline numbers alone. Where prices, incentives or regulations are involved, treat any figure you read, including ours, as a prompt to check the official source for your state and utility, because programs change.</p>
@@ -669,7 +792,7 @@ def build_articles():
 <span class="tag">{esc(cat_name(cat))}</span> <span class="tag">{esc(sub_name(cat,sub))}</span>
 <h1>{esc(title)}</h1><p class="lede serif">{esc(desc)}</p>
 <p class="meta">By <a href="/authors/">Solar Discovery Editorial Team</a> &middot; Published {TODAY} &middot; {reading_time(a)} min read</p>
-<div class="visual v{idx%4}" role="img" aria-label="Illustration for {esc(title)}" style="height:220px">{icon(CATS[cat][3],92)}</div>
+{visual_photo(pick_photo(cat, sub, slug), alt=PHOTOS[pick_photo(cat, sub, slug)][1] + " - " + title, height=320)}
 <h2 id="overview">Overview</h2><p>{esc(desc)} This guide explains the subject in plain American English, separates what is settled from what depends on your location and equipment, and shows how to check current details with primary sources.</p>
 <p>{esc(points[0])}</p>
 <div class="callout"><strong>Editorial note:</strong> Solar Discovery does not invent statistics, prices, product specifications or reviews. Where a number matters, this article explains how it is derived and where to verify it.</div>
@@ -709,6 +832,7 @@ def build_articles():
 def calc_page(path,title,desc,form_html,notes):
     body = f'''{crumbs([("Calculators","/calculators/"),(title,None)])}<div class="wrap narrow">
 <p class="eyebrow">Calculator</p><h1>{esc(title)}</h1><p class="lede">{esc(desc)}</p>
+{banner("analytics" if "Savings" in title else "panel-field" if "Panel" in title else "substation" if "Battery" in title else "dashboard" if "Load" in title else "field-sunset", alt=title)}
 {form_html}
 <div class="callout"><strong>Assumptions and disclaimer:</strong> {esc(notes)} Results are estimates from your inputs only and vary by location, tariff, shading and equipment. They are not a guarantee of savings or performance.</div>
 <p>More tools: <a href="/calculators/">all calculators</a> &middot; <a href="/solar-glossary/">glossary</a> &middot; <a href="/solar-guides/">solar guides</a></p>
@@ -726,8 +850,8 @@ def build_tools():
      ("/calculators/tilt-angle-calculator/","Tilt Angle Helper","A latitude-based starting tilt for year-round, winter or summer production."),
     ]
     body = f'''{crumbs([("Calculators",None)])}<div class="wrap"><p class="eyebrow">Tools</p>
-<h1>Solar Calculators</h1><p class="lede">Free planning tools that use only the numbers you enter. Every result is labelled an estimate, with assumptions shown.</p>
-<div class="grid">{''.join(f'<article class="card reveal"><div class="visual v{i%4}" role="img" aria-label="{esc(t)} illustration">{icon("calc",64)}</div><h3><a href="{u}">{esc(t)}</a></h3><p>{esc(d)}</p></article>' for i,(u,t,d) in enumerate(cards))}</div>
+<h1>Solar Calculators</h1>{banner("analytics", alt="Laptop showing analytics charts - Solar Calculators")}<p class="lede">Free planning tools that use only the numbers you enter. Every result is labelled an estimate, with assumptions shown.</p>
+<div class="grid">{''.join(f'<article class="card reveal">{visual_photo(["analytics","panel-field","substation","dashboard","field-sunset"][i % 5], alt=PHOTOS[["analytics","panel-field","substation","dashboard","field-sunset"][i % 5]][1] + " - " + t)}<h3><a href="{u}">{esc(t)}</a></h3><p>{esc(d)}</p></article>' for i,(u,t,d) in enumerate(cards))}</div>
 <p>Also try the <a href="/battery-comparison/">battery comparison tool</a>, <a href="/product-finder/">product finder</a> and <a href="/myth-vs-fact/">Myth vs Fact</a>.</p>
 {newsletter()}</div>'''
     write_page("/calculators/", shell("Solar Calculators","Free solar savings, panel count, battery sizing, load and tilt calculators using only your inputs, with assumptions and disclaimers.","/calculators/",body,kind="tool",keywords="solar calculator savings payback battery panel"))
@@ -789,7 +913,7 @@ def build_tools():
      ("Flow battery","Capacity scales with tank size","Very long cycle life potential","Aqueous electrolytes in many designs","Large footprint, mainly bigger installations"),
     ]
     body = f'''{crumbs([("Battery Comparison",None)])}<div class="wrap"><p class="eyebrow">Tool</p>
-<h1>Battery Comparison</h1><p class="lede">Compare battery chemistries on generic, verifiable characteristics. We list no fake models and no invented prices; use manufacturer datasheets for specific products.</p>
+<h1>Battery Comparison</h1>{banner("substation", alt="Electrical substation equipment - Battery Comparison")}<p class="lede">Compare battery chemistries on generic, verifiable characteristics. We list no fake models and no invented prices; use manufacturer datasheets for specific products.</p>
 <div class="prose"><table><thead><tr><th scope="col">Chemistry</th><th scope="col">Usable capacity</th><th scope="col">Cycle life character</th><th scope="col">Safety character</th><th scope="col">Trade-off</th></tr></thead>
 <tbody>{''.join('<tr>'+''.join(f'<td>{esc(c)}</td>' for c in r)+'</tr>' for r in comp_rows)}</tbody></table></div>
 <p>Read <a href="/articles/types-of-solar-batteries-explained/">Types of Solar Batteries Explained</a> and <a href="/articles/how-long-do-solar-batteries-last/">How Long Do Solar Batteries Last</a>, then size storage with the <a href="/calculators/battery-sizer/">battery sizer</a>.</p>
@@ -799,9 +923,9 @@ def build_tools():
     finder_items = []
     uses = {"power-banks":"travel backup","phone-chargers":"travel","solar-backpacks":"hiking travel","solar-watches":"everyday","camping-equipment":"camping","solar-flashlights":"camping backup","solar-generators":"backup camping","portable-panels":"camping travel","security-cameras":"home","outdoor-gadgets":"home camping"}
     for s,n,d in CATS["solar-products"][4]:
-        finder_items.append(f'<article class="card finder-item" data-use="{uses.get(s,"home")}"><h3><a href="/solar-products/{s}/">{esc(n)}</a></h3><p>{esc(d)}</p><p class="meta">Good for: {esc(uses.get(s,"home"))}</p></article>')
+        finder_items.append(f'<article class="card finder-item" data-use="{uses.get(s,"home")}">{visual_photo(pick_photo("solar-products", s), alt=PHOTOS[pick_photo("solar-products", s)][1] + " - " + n)}<h3><a href="/solar-products/{s}/">{esc(n)}</a></h3><p>{esc(d)}</p><p class="meta">Good for: {esc(uses.get(s,"home"))}</p></article>')
     body = f'''{crumbs([("Product Finder",None)])}<div class="wrap"><p class="eyebrow">Tool</p>
-<h1>Solar Product Finder</h1><p class="lede">Filter editorial product categories by use. This finder lists categories and guidance, not fake products or prices.</p>
+<h1>Solar Product Finder</h1>{banner("camper", alt="Silver camper trailer at dusk - Solar Product Finder")}<p class="lede">Filter editorial product categories by use. This finder lists categories and guidance, not fake products or prices.</p>
 <div class="chips" role="group" aria-label="Filter by use">
 <button class="chip" data-filter="all" type="button">All</button><button class="chip" data-filter="camping" type="button">Camping</button>
 <button class="chip" data-filter="travel" type="button">Travel</button><button class="chip" data-filter="backup" type="button">Backup</button>
@@ -823,18 +947,19 @@ document.getElementById('finderNote').textContent=shown+' categories shown.';}})
      ("Batteries store solar energy for night use.","Fact. Storage shifts daytime production to evening and night, within capacity limits."),
      ("Shading a small part of an array can matter a lot.","Fact. Depending on wiring and electronics, partial shade can reduce output beyond the shaded area."),
     ]
-    cards = "".join(f'''<article class="card"><p class="eyebrow">Claim</p><h3>{esc(m)}</h3>
+    myth_imgs = ["panels-sky","field-sunset","grid","dashboard","substation","panels-trees"]
+    cards = "".join(f'''<article class="card">{visual_photo(myth_imgs[i % len(myth_imgs)])}<p class="eyebrow">Claim</p><h3>{esc(m)}</h3>
 <button class="btn green" type="button" onclick="this.nextElementSibling.hidden=false;this.hidden=true">Reveal verdict</button>
-<p hidden><strong>{esc(v.split('.')[0])}.</strong> {esc('. '.join(v.split('.')[1:]))}</p></article>''' for m,v in myths)
+<p hidden><strong>{esc(v.split('.')[0])}.</strong> {esc('. '.join(v.split('.')[1:]))}</p></article>''' for i,(m,v) in enumerate(myths))
     body = f'''{crumbs([("Did You Know?","/did-you-know/"),("Myth vs Fact",None)])}<div class="wrap">
-<p class="eyebrow">Interactive</p><h1>Myth vs Fact</h1><p class="lede">Read each claim, decide, then reveal the verdict.</p>
+<p class="eyebrow">Interactive</p><h1>Myth vs Fact</h1>{banner("stars", alt="Starry night sky over mountains - Myth vs Fact")}<p class="lede">Read each claim, decide, then reveal the verdict.</p>
 <div class="grid">{cards}</div><p>More in <a href="/articles/solar-myths-vs-facts/">Solar Myths vs Facts</a>.</p>{newsletter()}</div>'''
     write_page("/myth-vs-fact/", shell("Solar Myth vs Fact","Interactive solar myth checking: cloudy days, heat, outages, savings, batteries and shading.","/myth-vs-fact/",body,kind="tool",keywords="solar myths facts cloudy outage"))
 
 def build_glossary_search_states():
     items = "".join(f'<article class="card glossary-item"><h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for t,d in GLOSSARY)
     body = f'''{crumbs([("Solar Glossary",None)])}<div class="wrap"><p class="eyebrow">Reference</p>
-<h1>Solar Glossary</h1><p class="lede">{len(GLOSSARY)} solar and energy terms in plain language. Search to filter.</p>
+<h1>Solar Glossary</h1>{banner("panels-grass", alt="Solar panels seen from above on green grass - Solar Glossary")}<p class="lede">{len(GLOSSARY)} solar and energy terms in plain language. Search to filter.</p>
 <label for="glossarySearch"><strong>Filter terms</strong></label>
 <input id="glossarySearch" type="search" placeholder="Try: inverter, net metering, LiFePO4" style="width:100%;max-width:520px;padding:13px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:1rem;margin:10px 0 4px">
 <p class="meta" id="glossaryCount" aria-live="polite"></p>
@@ -844,7 +969,7 @@ document.querySelectorAll('.glossary-item').forEach(function(el){{var ok=el.text
 document.getElementById('glossaryCount').textContent=n+' terms shown.';}}gi.addEventListener('input',gf);gf();</script>'''
     write_page("/solar-glossary/", shell("Solar Glossary",f"{len(GLOSSARY)} solar energy terms defined in plain language, from photovoltaic and MPPT to net metering and payback.","/solar-glossary/",body,kind="tool",keywords="solar glossary terms definitions"))
     body = f'''{crumbs([("Search",None)])}<div class="wrap narrow"><p class="eyebrow">Search</p>
-<h1>Search Solar Discovery</h1><p class="lede">Search articles, categories, tools and state guides by title, keyword, category or state.</p>
+<h1>Search Solar Discovery</h1>{banner("panel-field", alt="A long row of blue solar panels in a field - Search")}<p class="lede">Search articles, categories, tools and state guides by title, keyword, category or state.</p>
 <label for="pageSearch"><strong>Your search</strong></label>
 <input id="pageSearch" type="search" placeholder="Try: battery, California, perovskite" style="width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:1.05rem;margin:10px 0">
 <div class="search-results" id="pageResults" aria-live="polite"></div>
@@ -853,9 +978,10 @@ document.getElementById('glossaryCount').textContent=n+' terms shown.';}}gi.addE
 <a class="chip" href="/calculators/">Calculators</a><a class="chip" href="/solar-incentives/">State Guides</a>
 <a class="chip" href="/solar-glossary/">Glossary</a></div></div>'''
     write_page("/search/", shell("Search","Search Solar Discovery articles, categories, calculators and state guides.","/search/",body,noindex=True,kind="search",keywords="search"))
-    state_cards = "".join(f'<article class="card reveal"><span class="tag">State guide</span><h3><a href="/solar-incentives/{s}/">Solar in {esc(n)}</a></h3><p>{esc(d)}</p><p class="meta">Last verified: {TODAY}</p></article>' for s,n,d in STATES)
+    state_imgs2 = ["house-lawn","desert-road","ocean","field-sunset","city","hills","lake","house-modern"]
+    state_cards = "".join(f'<article class="card reveal">{visual_photo(state_imgs2[i % len(state_imgs2)], alt=PHOTOS[state_imgs2[i % len(state_imgs2)]][1] + " - Solar in " + n)}<span class="tag">State guide</span><h3><a href="/solar-incentives/{s}/">Solar in {esc(n)}</a></h3><p>{esc(d)}</p><p class="meta">Last verified: {TODAY}</p></article>' for i,(s,n,d) in enumerate(STATES))
     body = f'''{crumbs([("USA Solar Guides",None)])}<div class="wrap"><p class="eyebrow">United States</p>
-<h1>Solar Incentives and State Guides</h1>
+<h1>Solar Incentives and State Guides</h1>{banner("usa-night", alt="Satellite view of the United States at night - State Guides")}
 <p class="lede">Solar economics in the USA are state and utility specific. These guides explain climate, net metering concepts and exactly how to verify current programs with official sources. We publish unique guides state by state rather than doorway pages for all fifty.</p>
 <div class="callout"><strong>How to verify:</strong> check the IRS for federal tax rules, your state energy office or public utilities commission for state programs, and your utility tariff for export compensation. Confirm eligibility, caps and deadlines in writing before signing a contract.</div>
 <div class="grid">{state_cards}</div>
@@ -865,7 +991,7 @@ document.getElementById('glossaryCount').textContent=n+' terms shown.';}}gi.addE
     for s,n,d in STATES:
         others = [x for x in STATES if x[0]!=s][:4]
         body = f'''{crumbs([("USA Solar Guides","/solar-incentives/"),(f"Solar in {n}",None)])}<div class="wrap narrow">
-<p class="eyebrow">State guide</p><h1>Solar in {esc(n)}</h1><p class="lede">{esc(d)}</p>
+<p class="eyebrow">State guide</p><h1>Solar in {esc(n)}</h1>{banner(["house-lawn","desert-road","ocean","field-sunset","city","hills","lake","house-modern"][[x[0] for x in STATES].index(s)], alt="Solar in " + n)}<p class="lede">{esc(d)}</p>
 <p class="meta">Last verified: {TODAY}. Programs change; re-verify before making decisions.</p>
 <div class="prose"><h2>Climate and production</h2>
 <p>Production in {esc(n)} depends on your exact location, roof orientation, tilt and shading. Use a location-specific solar resource tool such as NREL PVWatts with your address, and ask installers to show the production model and its assumptions in writing.</p>
@@ -910,11 +1036,11 @@ STATIC = [
 def build_static():
     for slug,title,desc,content in STATIC:
         body = f'''{crumbs([(title,None)])}<div class="wrap narrow"><p class="eyebrow">Information</p>
-<h1>{esc(title)}</h1><div class="prose">{content}</div><p class="meta">Last updated: {TODAY}</p>{newsletter()}</div>'''
+<h1>{esc(title)}</h1>{banner({"about":"hero","authors":"team","editorial-policy":"plans","corrections-policy":"dashboard","advertising-disclosure":"city","privacy-policy":"server","cookie-policy":"headphones","terms":"finance","disclaimer":"grid"}.get(slug,"hero"), alt=title)}<div class="prose">{content}</div><p class="meta">Last updated: {TODAY}</p>{newsletter()}</div>'''
         write_page(f"/{slug}/", shell(title,desc,f"/{slug}/",body,
             schema=breadcrumb_schema([(title,None)],f"/{slug}/"),kind="page",keywords=title))
     body = f'''{crumbs([("Contact",None)])}<div class="wrap narrow"><p class="eyebrow">Information</p>
-<h1>Contact Solar Discovery</h1>
+<h1>Contact Solar Discovery</h1>{banner("team", alt="Team working together with laptops - Contact")}
 <p class="lede">Contact details and form delivery are not connected yet. We do not publish a fake email address, phone number or postal address.</p>
 <form class="calc" data-demo aria-label="Contact form (not yet connected)">
 <label for="c-name">Your name</label><input id="c-name" type="text" autocomplete="name">
@@ -928,7 +1054,7 @@ def build_static():
     # HTML sitemap built after all pages: placeholder filled in finalize()
     # 404
     body = f'''<div class="wrap narrow" style="padding-top:40px"><p class="eyebrow">404</p>
-<h1>That page drifted behind a cloud</h1>
+<h1>That page drifted behind a cloud</h1>{banner("panels-sky", alt="Solar panel rows under a bright blue sky")}
 <p class="lede">The page you requested does not exist or has moved. Search the site or start from a popular category.</p>
 <form class="hero-search" action="/search/" method="get" role="search" style="border:1px solid var(--border)">
 <label class="meta" for="nf-q" style="position:absolute;left:-9999px">Search</label>
@@ -949,7 +1075,7 @@ def finalize():
         links = "".join(f'<li><a href="{p}">{esc(t)}</a></li>' for p,t in sorted(groups[kind],key=lambda x:x[1]))
         sections += f"<h2>{labels.get(kind,kind.title())}</h2><ul>{links}</ul>"
     body = f'''{crumbs([("Sitemap",None)])}<div class="wrap narrow"><p class="eyebrow">Information</p>
-<h1>Sitemap</h1><p class="lede">Every public page on Solar Discovery, grouped for browsing.</p><div class="prose">{sections}</div></div>'''
+<h1>Sitemap</h1>{banner("usa-night", alt="Satellite view of the United States at night - Sitemap")}<p class="lede">Every public page on Solar Discovery, grouped for browsing.</p><div class="prose">{sections}</div></div>'''
     write_page("/sitemap/", shell("Sitemap","A complete HTML sitemap of Solar Discovery categories, topics, articles, tools and information pages.","/sitemap/",body,kind="page",keywords="sitemap"))
     # Search index
     index = [{"title":t,"url":p,"category":labels.get(k,k.title()),"desc":d,"keywords":kw}
