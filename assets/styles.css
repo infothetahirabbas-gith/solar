@@ -100,3 +100,16 @@ html{scroll-padding-top:100px}
 .toc-details nav ul ul li{margin:5px 0}
 .toc-details nav a{color:var(--text);font-size:.94rem}
 @media(prefers-reduced-motion:reduce){.toc-arrow{transition:none}}
+/* FAQ accordion (Human-First prompt, FAQ correction) */
+.faq-item{border:1px solid var(--border);border-radius:14px;margin:10px 0;background:var(--surface)}
+.faq-item>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-weight:700;padding:14px 16px;min-height:44px}
+.faq-item>summary::-webkit-details-marker{display:none}
+.faq-item>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:14px}
+.faq-icon{flex:none;position:relative;width:16px;height:16px}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;background:currentColor;left:50%;top:50%}
+.faq-icon::before{width:16px;height:2px;transform:translate(-50%,-50%)}
+.faq-icon::after{width:2px;height:16px;transform:translate(-50%,-50%);transition:transform .2s ease}
+.faq-item[open] .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-answer{padding:0 16px 14px}
+.photo-credit{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+@media(prefers-reduced-motion:reduce){.faq-icon::after{transition:none}}
