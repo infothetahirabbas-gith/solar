@@ -112,9 +112,9 @@ def photo_img(key, cls="card-img", eager=False, alt=None):
     loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img class="{cls}" src="https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80" '
             f'alt="{esc(alt or default_alt)}" width="1200" height="675" {loading} decoding="async">')
-def visual_photo(key, alt=None, height=None):
+def visual_photo(key, alt=None, height=None, eager=False):
     style = f' style="height:{height}px"' if height else ""
-    return f'<div class="visual photo-visual"{style}>{photo_img(key, alt=alt)}</div>'
+    return f'<div class="visual photo-visual"{style}>{photo_img(key, alt=alt, eager=eager)}</div>'
 def pick_photo(cat, sub="", slug=""):
     text = (sub + " " + slug).lower()
     for kw, key in KEYWORD_PHOTOS:
@@ -494,6 +494,19 @@ html{scroll-padding-top:100px}
 .toc-details nav ul ul li{margin:5px 0}
 .toc-details nav a{color:var(--text);font-size:.94rem}
 @media(prefers-reduced-motion:reduce){.toc-arrow{transition:none}}
+/* FAQ accordion (Human-First prompt, FAQ correction) */
+.faq-item{border:1px solid var(--border);border-radius:14px;margin:10px 0;background:var(--surface)}
+.faq-item>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-weight:700;padding:14px 16px;min-height:44px}
+.faq-item>summary::-webkit-details-marker{display:none}
+.faq-item>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:14px}
+.faq-icon{flex:none;position:relative;width:16px;height:16px}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;background:currentColor;left:50%;top:50%}
+.faq-icon::before{width:16px;height:2px;transform:translate(-50%,-50%)}
+.faq-icon::after{width:2px;height:16px;transform:translate(-50%,-50%);transition:transform .2s ease}
+.faq-item[open] .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-answer{padding:0 16px 14px}
+.photo-credit{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+@media(prefers-reduced-motion:reduce){.faq-icon::after{transition:none}}
 """
 
 JS = """
@@ -577,14 +590,16 @@ def newest_first(arts):
     return sorted(arts, key=lambda a:(article_date_iso(a),order[a[0]]), reverse=True)
 def arts_in_cat(c): return newest_first([a for a in ARTICLES if a[2]==c])
 def arts_in_sub(c,s): return newest_first([a for a in ARTICLES if a[2]==c and a[3]==s])
-def article_photo_html(a, height=None):
+def article_photo_html(a, height=None, eager=False):
     rich = RICH_ARTICLES.get(a[0])
     if rich and rich.get("photo"):
-        pid, alt = rich["photo"]
+        pid, alt = rich["photo"][:2]
+        src = pid if pid.startswith("/") else f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80"
+        load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
         style = f' style="height:{height}px"' if height else ""
         return (f'<div class="visual photo-visual"{style}><img class="card-img" '
-                f'src="https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80" '
-                f'alt="{esc(alt)}" width="1200" height="675" loading="lazy" decoding="async"></div>')
+                f'src="{src}" '
+                f'alt="{esc(alt)}" width="1200" height="675" {load} decoding="async"></div>')
     return visual_photo(pick_photo(a[2], a[3], a[0]),
                         alt=PHOTOS[pick_photo(a[2], a[3], a[0])][1] + " - " + a[1], height=height)
 def reading_time(a):
@@ -863,7 +878,7 @@ def build_rich_article(idx,a):
         toc_items.append((f"#{slugify(h)}", h, subs))
         if n==1: sections += ad_slot()
     faqs = rich["faqs"]
-    faq_html = "".join(f'<h3 id="faq-{i}">{esc(q)}</h3><p>{ans}</p>' for i,(q,ans) in enumerate(faqs,1))
+    faq_html = "".join(f'<details class="faq-item" id="faq-{i}"><summary><span>{esc(q)}</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-answer"><p>{ans}</p></div></details>' for i,(q,ans) in enumerate(faqs,1))
     toc_items += [("#faq","Frequently asked questions",[(f"#faq-{i}",q) for i,(q,_) in enumerate(faqs,1)]),
                   ("#conclusion","Conclusion",[]),("#references","References",[])]
     toc = toc_html(toc_items)
@@ -874,13 +889,14 @@ def build_rich_article(idx,a):
     prevnext += f'<a href="/articles/{next_a[0]}/">Next: {esc(next_a[1])} &rarr;</a>' if next_a else '<span></span>'
     prevnext += '</nav>'
     pid = rich["photo"][0] if rich.get("photo") else None
-    og = f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80" if pid else None
+    og = (BASE+pid if pid.startswith("/") else f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80") if pid else None
+    credit = f'<p class="photo-credit">{esc(rich["photo"][2])}</p>' if rich.get("photo") and len(rich["photo"])>2 else "" 
     body = f'''{crumbs([(cat_name(cat),f"/{cat}/"),(sub_name(cat,sub),f"/{cat}/{sub}/"),(title,None)])}
 <div class="wrap"><div class="article-layout"><article class="prose">
 <span class="tag">{esc(cat_name(cat))}</span> <span class="tag">{esc(sub_name(cat,sub))}</span>
 <h1>{esc(title)}</h1><p class="lede serif">{esc(desc)}</p>
 <p class="meta">By <a href="/authors/">Solar Discovery Editorial Team</a> &middot; Published {rich["date"]} &middot; {reading_time(a)} min read</p>
-{article_photo_html(a, height=320)}
+{article_photo_html(a, height=320, eager=True)}{credit}
 {intro}
 <div class="callout"><strong>Editorial note:</strong> Solar Discovery does not invent statistics, prices, product specifications or reviews. Where a number matters, this article explains how it is derived and where to verify it.</div>
 {sections}
@@ -924,7 +940,7 @@ def build_articles():
          ("What factors change the result in practice?", points[2]+" "+points[3]),
          ("Where can I verify current details?", "Use the primary sources listed in the references below, and for prices, incentives or regulations, check the official federal, state and utility pages that apply to your address. Programs and tariffs change, so a figure without a date and source should not drive a decision."),
         ]
-        faq_html = "".join(f'<h3 id="faq-{i}">{esc(q)}</h3><p>{esc(ans)}</p>' for i,(q,ans) in enumerate(faqs,1))
+        faq_html = "".join(f'<details class="faq-item" id="faq-{i}"><summary><span>{esc(q)}</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-answer"><p>{esc(ans)}</p></div></details>' for i,(q,ans) in enumerate(faqs,1))
         toc = toc_html([("#overview","Overview",[]),
                         ("#key-ideas","Key ideas",[(f"#key-idea-{i}",p.split(",")[0].rstrip(".")) for i,p in enumerate(points,1)]),
                         ("#comparison","Comparison and considerations",[]),
@@ -941,7 +957,7 @@ def build_articles():
 <span class="tag">{esc(cat_name(cat))}</span> <span class="tag">{esc(sub_name(cat,sub))}</span>
 <h1>{esc(title)}</h1><p class="lede serif">{esc(desc)}</p>
 <p class="meta">By <a href="/authors/">Solar Discovery Editorial Team</a> &middot; Published {TODAY} &middot; {reading_time(a)} min read</p>
-{visual_photo(pick_photo(cat, sub, slug), alt=PHOTOS[pick_photo(cat, sub, slug)][1] + " - " + title, height=320)}
+{visual_photo(pick_photo(cat, sub, slug), alt=PHOTOS[pick_photo(cat, sub, slug)][1] + " - " + title, height=320, eager=True)}
 <h2 id="overview">Overview</h2><p>{esc(desc)} This guide explains the subject in plain American English, separates what is settled from what depends on your location and equipment, and shows how to check current details with primary sources.</p>
 <p>{esc(points[0])}</p>
 <div class="callout"><strong>Editorial note:</strong> Solar Discovery does not invent statistics, prices, product specifications or reviews. Where a number matters, this article explains how it is derived and where to verify it.</div>
@@ -1231,8 +1247,9 @@ def finalize():
              for p,t,d,k,kw in PAGES if k not in ("search","404")]
     # XML sitemaps
     art_dates = {f"/articles/{a[0]}/": article_date_iso(a) for a in ARTICLES}
+    latest_mod = max(art_dates.values()) if art_dates else "2026-12-26"
     def urlset(paths):
-        urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{art_dates.get(p,'2026-12-26')}</lastmod></url>" for p in paths)
+        urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{art_dates.get(p,latest_mod)}</lastmod></url>" for p in paths)
         return f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
     all_paths = [p for p,t,d,k,kw in PAGES if k not in ("search","404")]
     art_paths = [p for p,t,d,k,kw in PAGES if k=="article"]
@@ -1240,10 +1257,24 @@ def finalize():
     page_paths = [p for p in all_paths if p not in art_paths and p not in cat_paths]
     for name,paths in [("sitemap-articles.xml",art_paths),("sitemap-categories.xml",cat_paths),("sitemap-pages.xml",page_paths)]:
         with open(os.path.join(ROOT,name),"w",encoding="utf-8") as f: f.write(urlset(paths))
-    idx = "".join(f"<sitemap><loc>{BASE}/{n}</loc><lastmod>2026-12-26</lastmod></sitemap>"
+    idx = "".join(f"<sitemap><loc>{BASE}/{n}</loc><lastmod>{latest_mod}</lastmod></sitemap>"
                   for n in ["sitemap-articles.xml","sitemap-categories.xml","sitemap-pages.xml"])
     with open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{idx}</sitemapindex>')
+    csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+           "img-src 'self' data: https://images.unsplash.com https://thumb.wikimedia.org; "
+           "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'")
+    redirects = [{"source": r["photo"][0], "destination": r["photo_src"], "permanent": False}
+                 for r in RICH_ARTICLES.values() if r.get("photo_src") and r.get("photo", [""])[0].startswith("/assets/thumbnails/")]
+    vercel = {"cleanUrls": True, "trailingSlash": True, "redirects": redirects,
+              "headers": [{"source": "/(.*)", "headers": [
+                  {"key": "Content-Security-Policy", "value": csp},
+                  {"key": "X-Content-Type-Options", "value": "nosniff"},
+                  {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+                  {"key": "X-Frame-Options", "value": "SAMEORIGIN"},
+                  {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()"}]}]}
+    with open(os.path.join(ROOT,"vercel.json"),"w",encoding="utf-8") as f:
+        f.write(json.dumps(vercel, indent=2))
     with open(os.path.join(ROOT,"robots.txt"),"w",encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nDisallow: /search/\nSitemap: {BASE}/sitemap.xml\n")
     os.makedirs(os.path.join(ROOT,"assets"),exist_ok=True)
