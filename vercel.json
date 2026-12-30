@@ -1,0 +1,53 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/assets/thumbnails/solar-panels-in-snow-winter.jpg",
+      "destination": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Solar_panels_in_the_snow_%289250%29.jpg/1280px-Solar_panels_in_the_snow_%289250%29.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/home-solar-battery-storage-units-wall.jpg",
+      "destination": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Enphase_home_battery_storage_units_on_a_wall%2C_Croatia_2026.jpg/1280px-Enphase_home_battery_storage_units_on_a_wall%2C_Croatia_2026.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/portable-power-station-solar-generator.jpg",
+      "destination": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Allpowers_S300_portable_solar_generator_P1110363.jpg/960px-Allpowers_S300_portable_solar_generator_P1110363.jpg",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/agrivoltaics-sheep-grazing-under-solar-panels.jpg",
+      "destination": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Sheep_under_solar_panels_1.jpg/1280px-Sheep_under_solar_panels_1.jpg",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com https://thumb.wikimedia.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}
