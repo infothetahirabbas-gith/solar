@@ -4,9 +4,9 @@ Last generated: December 26, 2026
 
 ## Built and verified locally
 
-- Pages in sitemap: 176
+- Pages in sitemap: 186
 - Categories: 9; subcategory topic pages: 86
-- Articles: 50 (Solar Energy 8, Batteries 6, Vehicles 6, Products 5, Appliances 4, Technology 6, Renewable Energy 4, Guides 6, Did You Know 5)
+- Articles: 60 total (50 launch articles plus daily programme articles from December 30, 2026)
 - Calculators: 5 working (savings, panel count, battery sizer, daily load, tilt helper)
 - Glossary terms: 50
 - State guides: 8 (CA, TX, FL, AZ, NY, NV, CO, NJ)
