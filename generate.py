@@ -479,6 +479,21 @@ form.calc label{display:block;font-weight:600;margin:14px 0 5px}form.calc input,
 @media(max-width:820px){.article-layout{grid-template-columns:1fr}aside.side{position:static}.foot-grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hero .wrap{padding:48px 20px 44px}}
 @media(max-width:480px){.foot-grid{grid-template-columns:1fr}.brand small{display:none}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* Collapsible Table of Contents (Human-First prompt section 13) */
+html{scroll-padding-top:100px}
+.prose h2[id],.prose h3[id]{scroll-margin-top:100px}
+.toc-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-weight:700;font-family:Manrope,Inter,system-ui,sans-serif;padding:4px 0;min-height:44px}
+.toc-details>summary::-webkit-details-marker{display:none}
+.toc-details>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.toc-arrow{flex:none;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease;margin-right:4px}
+.toc-details[open] .toc-arrow{transform:rotate(225deg)}
+.toc-details nav ul{list-style:none;margin:8px 0 0;padding:0}
+.toc-details nav li{margin:8px 0}
+.toc-details nav ul ul{margin:4px 0 8px 16px}
+.toc-details nav ul ul li{margin:5px 0}
+.toc-details nav a{color:var(--text);font-size:.94rem}
+@media(prefers-reduced-motion:reduce){.toc-arrow{transition:none}}
 """
 
 JS = """
@@ -798,13 +813,29 @@ def build_categories():
                 kind="subcategory", keywords=n+" "+name+" "+d))
 
 
-def render_blocks(blocks):
+def toc_html(items):
+    lis = ""
+    for href,label,subs in items:
+        sub = ""
+        if subs:
+            sub = "<ul>" + "".join(f'<li><a href="{h}">{esc(l)}</a></li>' for h,l in subs) + "</ul>"
+        lis += f'<li><a href="{href}">{esc(label)}</a>{sub}</li>'
+    return ('<details class="toc-details"><summary aria-label="Table of Contents, expand or collapse">'
+            '<span>Table of Contents</span><span class="toc-arrow" aria-hidden="true"></span></summary>'
+            f'<nav aria-label="Table of Contents"><ul>{lis}</ul></nav></details>')
+
+def render_blocks(blocks, id_prefix=None, subs=None):
     out = []
     for b in blocks:
         if isinstance(b,str):
             out.append(f"<p>{b}</p>")
         elif b[0]=="h3":
-            out.append(f"<h3>{esc(b[1])}</h3>")
+            if id_prefix and subs is not None:
+                hid = f"{id_prefix}-{len(subs)+1}"
+                subs.append((f"#{hid}", b[1]))
+                out.append(f'<h3 id="{hid}">{esc(b[1])}</h3>')
+            else:
+                out.append(f"<h3>{esc(b[1])}</h3>")
         elif b[0] in ("ul","ol"):
             items = "".join(f"<li>{i}</li>" for i in b[1])
             out.append(f"<{b[0]}>{items}</{b[0]}>")
@@ -824,15 +855,18 @@ def build_rich_article(idx,a):
     related = (same + [x for x in newest_first(ARTICLES) if x[2]!=cat])[:4]
     prev_a = ARTICLES[idx-1] if idx>0 else None
     next_a = ARTICLES[idx+1] if idx<len(ARTICLES)-1 else None
-    toc_items = [(slugify(h),h) for h,_ in rich["sections"]] + [("faq","Frequently asked questions"),("conclusion","Conclusion"),("references","References")]
-    toc = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i,t in toc_items)
     intro = "".join(f"<p>{p}</p>" for p in rich["intro"])
-    sections = ""
+    sections = ""; toc_items = []
     for n,(h,blocks) in enumerate(rich["sections"]):
-        sections += f'<h2 id="{slugify(h)}">{esc(h)}</h2>' + render_blocks(blocks)
+        subs = []
+        sections += f'<h2 id="{slugify(h)}">{esc(h)}</h2>' + render_blocks(blocks, slugify(h), subs)
+        toc_items.append((f"#{slugify(h)}", h, subs))
         if n==1: sections += ad_slot()
     faqs = rich["faqs"]
-    faq_html = "".join(f"<h3>{esc(q)}</h3><p>{ans}</p>" for q,ans in faqs)
+    faq_html = "".join(f'<h3 id="faq-{i}">{esc(q)}</h3><p>{ans}</p>' for i,(q,ans) in enumerate(faqs,1))
+    toc_items += [("#faq","Frequently asked questions",[(f"#faq-{i}",q) for i,(q,_) in enumerate(faqs,1)]),
+                  ("#conclusion","Conclusion",[]),("#references","References",[])]
+    toc = toc_html(toc_items)
     refs_list = rich.get("refs",[]) + [r for r in REFERENCES if r not in rich.get("refs",[])]
     refs = "".join(f'<li><a href="{u}" rel="noopener">{esc(n)}</a></li>' for n,u in refs_list)
     prevnext = '<nav class="prevnext" aria-label="Article navigation">'
@@ -858,7 +892,7 @@ def build_rich_article(idx,a):
 {prevnext}
 <section class="block">{section_head("More to explore","Related Articles")}<div class="grid">{''.join(article_card(r,i) for i,r in enumerate(related))}</div></section>
 </article>
-<aside class="side"><nav class="toc" aria-label="Table of contents"><h3>On this page</h3><ul>{toc}</ul></nav>
+<aside class="side"><div class="toc">{toc}</div>
 <div class="toc" style="margin-top:18px"><h3>Related</h3><ul>{''.join(f'<li><a href="/articles/{r[0]}/">{esc(r[1])}</a></li>' for r in related)}</ul></div>
 {ad_slot("Advertisement")}</aside></div>{newsletter()}</div>'''
     schema = [{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,
@@ -882,10 +916,7 @@ def build_articles():
         related = (same + [x for x in ARTICLES if x[2]!=cat])[:4]
         prev_a = ARTICLES[idx-1] if idx>0 else None
         next_a = ARTICLES[idx+1] if idx<len(ARTICLES)-1 else None
-        toc_items = [("overview","Overview"),("key-ideas","Key ideas"),("comparison","Comparison and considerations"),
-                     ("practical-steps","Practical next steps"),("faq","Frequently asked questions"),("conclusion","Conclusion"),("references","References")]
-        toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i,t in toc_items)
-        key_sections = "".join(f'<h3>{esc(p.split(",")[0].rstrip("."))}</h3><p>{esc(p)}</p>' for p in points)
+        key_sections = "".join(f'<h3 id="key-idea-{i}">{esc(p.split(",")[0].rstrip("."))}</h3><p>{esc(p)}</p>' for i,p in enumerate(points,1))
         rows = "".join(f'<tr><td>{esc(label)}</td><td>{esc(p)}</td></tr>' for label,p in
                        zip(["How it works","What decides performance","Limits to plan around","How to verify"],points))
         faqs = [
@@ -893,7 +924,13 @@ def build_articles():
          ("What factors change the result in practice?", points[2]+" "+points[3]),
          ("Where can I verify current details?", "Use the primary sources listed in the references below, and for prices, incentives or regulations, check the official federal, state and utility pages that apply to your address. Programs and tariffs change, so a figure without a date and source should not drive a decision."),
         ]
-        faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(ans)}</p>" for q,ans in faqs)
+        faq_html = "".join(f'<h3 id="faq-{i}">{esc(q)}</h3><p>{esc(ans)}</p>' for i,(q,ans) in enumerate(faqs,1))
+        toc = toc_html([("#overview","Overview",[]),
+                        ("#key-ideas","Key ideas",[(f"#key-idea-{i}",p.split(",")[0].rstrip(".")) for i,p in enumerate(points,1)]),
+                        ("#comparison","Comparison and considerations",[]),
+                        ("#practical-steps","Practical next steps",[]),
+                        ("#faq","Frequently asked questions",[(f"#faq-{i}",q) for i,(q,_) in enumerate(faqs,1)]),
+                        ("#conclusion","Conclusion",[]),("#references","References",[])])
         refs = "".join(f'<li><a href="{u}" rel="noopener">{esc(n)}</a></li>' for n,u in REFERENCES)
         prevnext = '<nav class="prevnext" aria-label="Article navigation">'
         prevnext += f'<a href="/articles/{prev_a[0]}/">&larr; Previous: {esc(prev_a[1])}</a>' if prev_a else '<span></span>'
@@ -928,7 +965,7 @@ def build_articles():
 {prevnext}
 <section class="block">{section_head("More to explore","Related Articles")}<div class="grid">{''.join(article_card(r,i) for i,r in enumerate(related))}</div></section>
 </article>
-<aside class="side"><nav class="toc" aria-label="Table of contents"><h3>On this page</h3><ul>{toc}</ul></nav>
+<aside class="side"><div class="toc">{toc}</div>
 <div class="toc" style="margin-top:18px"><h3>Related</h3><ul>{''.join(f'<li><a href="/articles/{r[0]}/">{esc(r[1])}</a></li>' for r in related)}</ul></div>
 {ad_slot("Advertisement")}</aside></div>{newsletter()}</div>'''
         schema = [{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,
