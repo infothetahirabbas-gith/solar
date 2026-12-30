@@ -293,6 +293,13 @@ ARTICLES = [
 ]
 assert len(ARTICLES)==50, len(ARTICLES)
 
+# Daily programme articles (Day 1, 2026-12-30 onward): tuples + rich content
+try:
+    from daily_articles import DAILY_ARTICLES, RICH_ARTICLES
+except ImportError:
+    DAILY_ARTICLES, RICH_ARTICLES = [], {}
+ARTICLES = ARTICLES + DAILY_ARTICLES
+
 GLOSSARY = [
 ("Photovoltaic (PV)","Technology that converts light directly into electricity using semiconductor materials."),
 ("Solar cell","The basic unit that converts sunlight into direct current electricity."),
@@ -548,9 +555,37 @@ def sub_name(c,s):
     for ss,n,d in CATS[c][4]:
         if ss==s: return n
     return s
-def arts_in_cat(c): return [a for a in ARTICLES if a[2]==c]
-def arts_in_sub(c,s): return [a for a in ARTICLES if a[2]==c and a[3]==s]
+def article_date_iso(a): return RICH_ARTICLES.get(a[0],{}).get("iso","2026-12-26")
+def article_date(a): return RICH_ARTICLES.get(a[0],{}).get("date",TODAY)
+def newest_first(arts):
+    order = {a[0]:i for i,a in enumerate(ARTICLES)}
+    return sorted(arts, key=lambda a:(article_date_iso(a),order[a[0]]), reverse=True)
+def arts_in_cat(c): return newest_first([a for a in ARTICLES if a[2]==c])
+def arts_in_sub(c,s): return newest_first([a for a in ARTICLES if a[2]==c and a[3]==s])
+def article_photo_html(a, height=None):
+    rich = RICH_ARTICLES.get(a[0])
+    if rich and rich.get("photo"):
+        pid, alt = rich["photo"]
+        style = f' style="height:{height}px"' if height else ""
+        return (f'<div class="visual photo-visual"{style}><img class="card-img" '
+                f'src="https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80" '
+                f'alt="{esc(alt)}" width="1200" height="675" loading="lazy" decoding="async"></div>')
+    return visual_photo(pick_photo(a[2], a[3], a[0]),
+                        alt=PHOTOS[pick_photo(a[2], a[3], a[0])][1] + " - " + a[1], height=height)
 def reading_time(a):
+    rich = RICH_ARTICLES.get(a[0])
+    if rich:
+        text = " ".join(rich.get("intro",[])) + " " + rich.get("conclusion","")
+        for h,blocks in rich.get("sections",[]):
+            text += " " + h
+            for b in blocks:
+                if isinstance(b,str): text += " " + b
+                elif b[0] in ("ul","ol"): text += " " + " ".join(b[1])
+                elif b[0]=="table": text += " " + " ".join(b[1]) + " " + " ".join(c for r in b[2] for c in r)
+                else: text += " " + str(b[1])
+        text += " " + " ".join(q+" "+ans for q,ans in rich.get("faqs",[]))
+        words = len(re.sub(r"<[^>]+>"," ",text).split())
+        return max(3, round(words/200))
     words = len((a[4]+" "+" ".join(a[5])).split())*3
     return max(3, round(words/200))
 
@@ -624,7 +659,7 @@ def breadcrumb_schema(items, path):
         els.append({"@type":"ListItem","position":i,"name":t,"item":BASE+(u or path)})
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":els}
 
-def shell(title, desc, path, body, schema=None, noindex=False, kind="page", keywords=""):
+def shell(title, desc, path, body, schema=None, noindex=False, kind="page", keywords="", og_image=None):
     PAGES.append((path,title,desc,kind,keywords))
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     schemas = [{"@context":"https://schema.org","@type":"Organization","name":SITE,"url":BASE+"/","slogan":TAGLINE},
@@ -638,7 +673,7 @@ def shell(title, desc, path, body, schema=None, noindex=False, kind="page", keyw
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{og_image or 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/styles.css">{ld}</head>
 <body><a class="skip" href="#main">Skip to content</a>{header()}<main id="main">{body}</main>{footer()}
 <script src="/assets/app.js" defer></script></body></html>'''
@@ -655,9 +690,9 @@ def write_page(path, content):
 
 def article_card(a, i=0):
     slug,title,cat,sub,desc,points = a
-    return f'''<article class="card reveal">{visual_photo(pick_photo(cat, sub, slug), alt=PHOTOS[pick_photo(cat, sub, slug)][1] + " - " + title)}
+    return f'''<article class="card reveal">{article_photo_html(a)}
 <span class="tag">{esc(cat_name(cat))}</span><h3><a href="/articles/{slug}/">{esc(title)}</a></h3>
-<p>{esc(desc)}</p><p class="meta">{TODAY} &middot; {reading_time(a)} min read</p></article>'''
+<p>{esc(desc)}</p><p class="meta">{article_date(a)} &middot; {reading_time(a)} min read</p></article>'''
 
 def cat_card(c, i=0):
     name,short,desc,ic,subs = CATS[c]
@@ -673,7 +708,7 @@ def section_head(eyebrow, title, link=None, link_text="View all"):
 def build_home():
     by_slug = {a[0]:a for a in ARTICLES}
     featured = [by_slug[s] for s in ["what-is-solar-energy-and-how-does-it-work","types-of-solar-batteries-explained","are-solar-powered-cars-practical","what-is-perovskite-solar-technology"]]
-    latest = ARTICLES[8:12]
+    latest = newest_first(ARTICLES)[:8]
     batteries = arts_in_cat("solar-batteries")[:3]
     vehicles = arts_in_cat("solar-vehicles")[:3]
     products = arts_in_cat("solar-products")[:3]
@@ -684,7 +719,7 @@ def build_home():
     def grid(items): return '<div class="grid">' + "".join(article_card(a,i) for i,a in enumerate(items)) + '</div>'
     state_imgs = ["house-lawn","desert-road","ocean","field-sunset","city","hills","lake","house-modern"]
     state_cards = "".join(f'<article class="card reveal">{visual_photo(state_imgs[i % len(state_imgs)], alt=PHOTOS[state_imgs[i % len(state_imgs)]][1] + " - Solar in " + n)}<span class="tag">State guide</span><h3><a href="/solar-incentives/{s}/">Solar in {esc(n)}</a></h3><p>{esc(d.split(". ")[0])}.</p><p class="meta">Last verified: {TODAY}</p></article>' for i,(s,n,d) in enumerate(STATES))
-    fact_cards = "".join(f'<article class="card fact reveal">{visual_photo(pick_photo(a[2], a[3], a[0]))}<span class="tag">Did You Know?</span><h3>{esc(a[1])}</h3><p>{esc(a[5][0])}</p><p><a href="/articles/{a[0]}/" style="color:#E8B84A"><strong>Read more &rarr;</strong></a></p></article>' for a in facts)
+    fact_cards = "".join(f'<article class="card fact reveal">{article_photo_html(a)}<span class="tag">Did You Know?</span><h3>{esc(a[1])}</h3><p>{esc(a[5][0])}</p><p><a href="/articles/{a[0]}/" style="color:#E8B84A"><strong>Read more &rarr;</strong></a></p></article>' for a in facts)
     body = f'''
 <section class="hero">{photo_img("hero", cls="hero-img", eager=True)}<div class="hero-shade" aria-hidden="true"></div>
 <div class="wrap"><p class="eyebrow" style="color:#E8B84A">{esc(TAGLINE)}</p>
@@ -696,7 +731,7 @@ def build_home():
 <label class="meta" for="hero-q" style="position:absolute;left:-9999px">Search</label>
 <input id="hero-q" name="q" type="search" placeholder="Search batteries, panels, states, guides">
 <button class="btn green" type="submit">Search</button></form>
-<p class="meta" style="color:#cfe3d3;margin-top:16px">{len(ARTICLES)} launch articles &middot; 9 categories &middot; 5 calculators &middot; {len(GLOSSARY)} glossary terms</p>
+<p class="meta" style="color:#cfe3d3;margin-top:16px">{len(ARTICLES)} articles &middot; 9 categories &middot; 5 calculators &middot; {len(GLOSSARY)} glossary terms</p>
 </div></section>
 <div class="wrap">
 <section class="block">{section_head("Featured","Featured Stories","/solar-energy/")}{grid(featured)}</section>
@@ -762,10 +797,87 @@ def build_categories():
                 schema=breadcrumb_schema([(name,f"/{c}/"),(n,None)],f"/{c}/{s}/"),
                 kind="subcategory", keywords=n+" "+name+" "+d))
 
+
+def render_blocks(blocks):
+    out = []
+    for b in blocks:
+        if isinstance(b,str):
+            out.append(f"<p>{b}</p>")
+        elif b[0]=="h3":
+            out.append(f"<h3>{esc(b[1])}</h3>")
+        elif b[0] in ("ul","ol"):
+            items = "".join(f"<li>{i}</li>" for i in b[1])
+            out.append(f"<{b[0]}>{items}</{b[0]}>")
+        elif b[0]=="table":
+            head = "".join(f'<th scope="col">{esc(h)}</th>' for h in b[1])
+            rows = "".join("<tr>"+"".join(f"<td>{c}</td>" for c in r)+"</tr>" for r in b[2])
+            out.append(f"<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>")
+        elif b[0]=="callout":
+            out.append(f'<div class="callout">{b[1]}</div>')
+    return "".join(out)
+
+def build_rich_article(idx,a):
+    slug,title,cat,sub,desc,points = a
+    rich = RICH_ARTICLES[slug]
+    path = f"/articles/{slug}/"
+    same = [x for x in arts_in_cat(cat) if x[0]!=slug]
+    related = (same + [x for x in newest_first(ARTICLES) if x[2]!=cat])[:4]
+    prev_a = ARTICLES[idx-1] if idx>0 else None
+    next_a = ARTICLES[idx+1] if idx<len(ARTICLES)-1 else None
+    toc_items = [(slugify(h),h) for h,_ in rich["sections"]] + [("faq","Frequently asked questions"),("conclusion","Conclusion"),("references","References")]
+    toc = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i,t in toc_items)
+    intro = "".join(f"<p>{p}</p>" for p in rich["intro"])
+    sections = ""
+    for n,(h,blocks) in enumerate(rich["sections"]):
+        sections += f'<h2 id="{slugify(h)}">{esc(h)}</h2>' + render_blocks(blocks)
+        if n==1: sections += ad_slot()
+    faqs = rich["faqs"]
+    faq_html = "".join(f"<h3>{esc(q)}</h3><p>{ans}</p>" for q,ans in faqs)
+    refs_list = rich.get("refs",[]) + [r for r in REFERENCES if r not in rich.get("refs",[])]
+    refs = "".join(f'<li><a href="{u}" rel="noopener">{esc(n)}</a></li>' for n,u in refs_list)
+    prevnext = '<nav class="prevnext" aria-label="Article navigation">'
+    prevnext += f'<a href="/articles/{prev_a[0]}/">&larr; Previous: {esc(prev_a[1])}</a>' if prev_a else '<span></span>'
+    prevnext += f'<a href="/articles/{next_a[0]}/">Next: {esc(next_a[1])} &rarr;</a>' if next_a else '<span></span>'
+    prevnext += '</nav>'
+    pid = rich["photo"][0] if rich.get("photo") else None
+    og = f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80" if pid else None
+    body = f'''{crumbs([(cat_name(cat),f"/{cat}/"),(sub_name(cat,sub),f"/{cat}/{sub}/"),(title,None)])}
+<div class="wrap"><div class="article-layout"><article class="prose">
+<span class="tag">{esc(cat_name(cat))}</span> <span class="tag">{esc(sub_name(cat,sub))}</span>
+<h1>{esc(title)}</h1><p class="lede serif">{esc(desc)}</p>
+<p class="meta">By <a href="/authors/">Solar Discovery Editorial Team</a> &middot; Published {rich["date"]} &middot; {reading_time(a)} min read</p>
+{article_photo_html(a, height=320)}
+{intro}
+<div class="callout"><strong>Editorial note:</strong> Solar Discovery does not invent statistics, prices, product specifications or reviews. Where a number matters, this article explains how it is derived and where to verify it.</div>
+{sections}
+<h2 id="faq">Frequently asked questions</h2>{faq_html}
+<h2 id="conclusion">Conclusion</h2><p>{rich["conclusion"]}</p>
+<h2 id="references">References</h2><p>Primary sources for verification:</p><ul>{refs}</ul>
+<div class="card"><h3>About the author</h3><p><strong>Solar Discovery Editorial Team.</strong> Our editors research and write educational explainers about solar energy. We do not claim personal testing or credentials we do not hold, and we correct errors openly. See our <a href="/editorial-policy/">Editorial Policy</a> and <a href="/corrections-policy/">Corrections Policy</a> to report an issue.</p>
+<p><button class="btn green" data-copy type="button">Copy link to share</button></p></div>
+{prevnext}
+<section class="block">{section_head("More to explore","Related Articles")}<div class="grid">{''.join(article_card(r,i) for i,r in enumerate(related))}</div></section>
+</article>
+<aside class="side"><nav class="toc" aria-label="Table of contents"><h3>On this page</h3><ul>{toc}</ul></nav>
+<div class="toc" style="margin-top:18px"><h3>Related</h3><ul>{''.join(f'<li><a href="/articles/{r[0]}/">{esc(r[1])}</a></li>' for r in related)}</ul></div>
+{ad_slot("Advertisement")}</aside></div>{newsletter()}</div>'''
+    schema = [{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,
+               "author":{"@type":"Organization","name":"Solar Discovery Editorial Team"},
+               "publisher":{"@type":"Organization","name":SITE},"datePublished":rich["iso"],
+               "image":og,"mainEntityOfPage":BASE+path},
+              {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+                  {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"<[^>]+>","",ans)}} for q,ans in faqs]},
+              breadcrumb_schema([(cat_name(cat),f"/{cat}/"),(sub_name(cat,sub),f"/{cat}/{sub}/"),(title,None)],path)]
+    write_page(path, shell(title, desc, path, body, schema=schema, kind="article",
+                           keywords=rich.get("keywords", title+" "+cat_name(cat)+" "+sub_name(cat,sub)),
+                           og_image=og))
+
 def build_articles():
     for idx,a in enumerate(ARTICLES):
         slug,title,cat,sub,desc,points = a
         path = f"/articles/{slug}/"
+        if slug in RICH_ARTICLES:
+            build_rich_article(idx,a); continue
         same = [x for x in arts_in_cat(cat) if x[0]!=slug]
         related = (same + [x for x in ARTICLES if x[2]!=cat])[:4]
         prev_a = ARTICLES[idx-1] if idx>0 else None
@@ -1081,8 +1193,9 @@ def finalize():
     index = [{"title":t,"url":p,"category":labels.get(k,k.title()),"desc":d,"keywords":kw}
              for p,t,d,k,kw in PAGES if k not in ("search","404")]
     # XML sitemaps
+    art_dates = {f"/articles/{a[0]}/": article_date_iso(a) for a in ARTICLES}
     def urlset(paths):
-        urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>2026-12-26</lastmod></url>" for p in paths)
+        urls = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{art_dates.get(p,'2026-12-26')}</lastmod></url>" for p in paths)
         return f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
     all_paths = [p for p,t,d,k,kw in PAGES if k not in ("search","404")]
     art_paths = [p for p,t,d,k,kw in PAGES if k=="article"]
@@ -1115,7 +1228,7 @@ A premium educational publication about solar energy for readers in the United S
 ## What is built
 
 - Static site generated by `generate.py` (Python 3, no dependencies, no build step at deploy time).
-- 9 categories, {sub_count} subcategory topic pages, {len(ARTICLES)} launch articles, {len(GLOSSARY)} glossary terms.
+- 9 categories, {sub_count} subcategory topic pages, {len(ARTICLES)} articles, {len(GLOSSARY)} glossary terms.
 - 5 working calculators (savings, panel count, battery sizer, daily load, tilt helper), battery comparison, product finder, myth vs fact, searchable glossary, site search.
 - USA state guides for 8 states with verification steps and last-verified dates.
 - SEO: unique titles and meta descriptions, canonicals, Open Graph, JSON-LD (Organization, WebSite, Article, FAQPage, BreadcrumbList), sitemap index with article/category/page sitemaps, robots.txt, custom 404, noindex search page.
@@ -1144,7 +1257,7 @@ Last generated: {TODAY}
 
 - Pages in sitemap: {page_count}
 - Categories: 9; subcategory topic pages: {sub_count}
-- Articles: {len(ARTICLES)} (Solar Energy 8, Batteries 6, Vehicles 6, Products 5, Appliances 4, Technology 6, Renewable Energy 4, Guides 6, Did You Know 5)
+- Articles: {len(ARTICLES)} total (50 launch articles plus daily programme articles from December 30, 2026)
 - Calculators: 5 working (savings, panel count, battery sizer, daily load, tilt helper)
 - Glossary terms: {len(GLOSSARY)}
 - State guides: 8 (CA, TX, FL, AZ, NY, NV, CO, NJ)
@@ -1269,7 +1382,7 @@ Nothing here is connected yet. No IDs are invented in code.
 
 ## Known limitations
 
-Static launch: no CMS, accounts, comments, newsletter delivery, contact delivery or analytics. Search is client-side over a generated index. Canonicals use a placeholder origin until the real domain is set. Content library is the 50-article launch set; subcategories without a dedicated article yet carry substantive guidance and honestly labelled related articles.
+Static launch: no CMS, accounts, comments, newsletter delivery, contact delivery or analytics. Search is client-side over a generated index. Canonicals use a placeholder origin until the real domain is set. Content library is the 50-article launch set plus daily programme articles from December 30, 2026 (daily_articles.py); subcategories without a dedicated article yet carry substantive guidance and honestly labelled related articles.
 """
     files = {"README.md":readme,"DEVELOPMENT_STATUS.md":status}
     for name,content in files.items():
@@ -1280,9 +1393,9 @@ Static launch: no CMS, accounts, comments, newsletter delivery, contact delivery
         with open(os.path.join(docs,name),"w",encoding="utf-8") as f: f.write(content)
 
 def main():
-    # Clean generated output but keep generate.py itself
+    # Clean generated output but keep generator sources
     for entry in os.listdir(ROOT):
-        if entry == "generate.py": continue
+        if entry in ("generate.py","daily_articles.py"): continue
         p = os.path.join(ROOT,entry)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     build_home(); build_categories(); build_articles(); build_tools(); build_glossary_search_states(); build_static()

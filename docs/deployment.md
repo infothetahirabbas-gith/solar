@@ -8,4 +8,4 @@
 
 ## Known limitations
 
-Static launch: no CMS, accounts, comments, newsletter delivery, contact delivery or analytics. Search is client-side over a generated index. Canonicals use a placeholder origin until the real domain is set. Content library is the 50-article launch set; subcategories without a dedicated article yet carry substantive guidance and honestly labelled related articles.
+Static launch: no CMS, accounts, comments, newsletter delivery, contact delivery or analytics. Search is client-side over a generated index. Canonicals use a placeholder origin until the real domain is set. Content library is the 50-article launch set plus daily programme articles from December 30, 2026 (daily_articles.py); subcategories without a dedicated article yet carry substantive guidance and honestly labelled related articles.
