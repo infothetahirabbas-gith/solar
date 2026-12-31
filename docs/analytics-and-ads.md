@@ -2,7 +2,7 @@
 
 Nothing here is connected yet. No IDs are invented in code.
 
-## AdSense placement map (placeholders in the static build)
+## AdSense placement map (future placements, none shown in the static build)
 
 - Homepage: one reserved slot after Latest Solar Discoveries.
 - Category pages: one reserved slot after the article grid.

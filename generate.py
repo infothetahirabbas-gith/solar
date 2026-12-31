@@ -130,7 +130,7 @@ def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 # ---------------- Categories: slug -> (name, short nav, description, icon, [(subslug, subname, subdesc)])
 CATS = {
-"solar-energy": ("Solar Energy","Solar Energy","How sunlight becomes electricity, and how panels, systems and solar farms work across the United States.","sun",[
+"solar-energy": ("Solar Energy","Energy","How sunlight becomes electricity, and how panels, systems and solar farms work across the United States.","sun",[
  ("basics","Solar Basics","Core ideas behind sunlight, panels and home energy."),
  ("solar-panels","Solar Panels","Panel types, wattage, efficiency and how to compare them."),
  ("residential-solar","Residential Solar","Rooftop systems for houses, explained step by step."),
@@ -152,7 +152,7 @@ CATS = {
  ("grid-storage","Grid-Scale Storage","Utility batteries that balance supply and demand."),
  ("battery-technology","Battery Technology","Cells, packs, inverters and battery management."),
  ("comparisons","Battery Comparisons","Side-by-side ways to judge storage options.")]),
-"solar-vehicles": ("Solar Vehicles","Solar Vehicles","Solar cars, electric vehicles and solar-assisted mobility, with the distinctions made clear.","car",[
+"solar-vehicles": ("Solar Vehicles","Vehicles","Solar cars, electric vehicles and solar-assisted mobility, with the distinctions made clear.","car",[
  ("solar-cars","Solar Cars","Vehicles designed to drive on sunlight itself."),
  ("electric-cars","Electric Cars","Conventional EVs charged from the grid or home solar."),
  ("solar-assisted-vehicles","Solar-Assisted Vehicles","Cars that use solar for range support and accessories."),
@@ -164,7 +164,7 @@ CATS = {
  ("electric-scooters","Electric Scooters","Short-trip scooters and safe charging."),
  ("ev-charging","EV Charging","Home, workplace and public charging explained."),
  ("battery-systems","Battery Systems","Packs, charging curves and battery care.")]),
-"solar-products": ("Solar Products","Solar Products","Everyday gadgets that harvest sunlight, from chargers to camping gear.","gadget",[
+"solar-products": ("Solar Products","Products","Everyday gadgets that harvest sunlight, from chargers to camping gear.","gadget",[
  ("power-banks","Solar Power Banks","Pocket batteries with small built-in panels."),
  ("phone-chargers","Solar Phone Chargers","Charging phones from sunlight, realistically."),
  ("solar-backpacks","Solar Backpacks","Panels woven into everyday carry."),
@@ -195,7 +195,7 @@ CATS = {
  ("solar-trackers","Solar Tracking","Mounts that follow the sun across the sky."),
  ("space-solar","Space-Based Solar","Collecting sunlight in orbit, beaming it to Earth."),
  ("emerging-innovations","Emerging Innovations","New materials, manufacturing and recycling ideas.")]),
-"renewable-energy": ("Renewable Energy","Renewable Energy","Wind, water, geothermal, hydrogen and hybrid systems alongside solar.","leaf",[
+"renewable-energy": ("Renewable Energy","Renewables","Wind, water, geothermal, hydrogen and hybrid systems alongside solar.","leaf",[
  ("wind","Wind Energy","Turbines from backyard scale to offshore farms."),
  ("hydropower","Hydropower","Electricity from moving water."),
  ("geothermal","Geothermal Energy","Heat from the Earth for power and buildings."),
@@ -205,7 +205,7 @@ CATS = {
  ("microgrids","Microgrids","Local grids that can island from the main grid."),
  ("energy-storage","Clean Storage","Batteries and other ways to store clean power."),
  ("off-grid-energy","Off-Grid Energy","Independent power for remote places.")]),
-"solar-guides": ("Solar Guides","Solar Guides","Costs, buying, financing education, incentives and state guides for US readers.","guide",[
+"solar-guides": ("Solar Guides","Guides","Costs, buying, financing education, incentives and state guides for US readers.","guide",[
  ("installation-costs","Installation Costs","What drives the price of a solar installation."),
  ("battery-costs","Battery Costs","What storage costs depend on, and how to compare."),
  ("buying-guides","Buying Guides","How to choose panels, batteries and installers."),
@@ -216,7 +216,7 @@ CATS = {
  ("state-guides","State Guides","Solar conditions and programs by US state."),
  ("maintenance","Maintenance Guides","Care routines that keep systems performing."),
  ("savings","Savings Calculations","How solar savings estimates are built.")]),
-"did-you-know": ("Did You Know?","Did You Know?","Facts, discoveries, myths and unusual applications from the world of solar energy.","spark",[
+"did-you-know": ("Did You Know?","Discover","Facts, discoveries, myths and unusual applications from the world of solar energy.","spark",[
  ("solar-facts","Amazing Facts","Short, checkable facts about sunlight and solar power."),
  ("discoveries","Discoveries","Moments that changed what solar can do."),
  ("solar-in-space","Solar in Space","Panels on satellites, stations and rovers."),
@@ -403,16 +403,17 @@ a{color:var(--green);text-decoration:none}[data-theme=dark] a{color:#9fd0a8}a:ho
 .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--accent)}
 .lede{font-size:1.18rem;color:var(--muted);max-width:46em}.serif{font-family:Lora,Georgia,serif;font-style:italic}
 header.site{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--border)}
-.bar{display:flex;align-items:center;gap:18px;padding:12px 0}
-.brand{display:flex;align-items:center;gap:10px;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:1.25rem;color:var(--text)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;flex:none;white-space:nowrap;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:1.25rem;color:var(--text)}
 .brand:hover{text-decoration:none}.logo-mark{width:42px;height:42px;flex:none}.brand small{display:block;font-size:.66rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-nav.main{margin-left:auto}nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
-nav.main>ul>li{position:relative}nav.main a.top{display:block;padding:9px 10px;font-weight:600;font-size:.94rem;color:var(--text);border-radius:8px}
+nav.main{margin-left:auto;min-width:0}nav.main ul{display:flex;gap:2px;flex-wrap:nowrap;list-style:none;margin:0;padding:0;align-items:center}
+nav.main>ul>li{position:relative}nav.main a.top{display:block;padding:9px 7px;font-weight:600;font-size:.9rem;white-space:nowrap;color:var(--text);border-radius:8px}
 nav.main a.top:hover{background:var(--grey);text-decoration:none}
 .drop{position:absolute;left:0;top:100%;min-width:250px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:10px;display:none}
 nav.main li:hover .drop,nav.main li:focus-within .drop{display:block}
+nav.main>ul>li:nth-last-child(-n+2) .drop{left:auto;right:0}
 .drop a{display:block;padding:7px 10px;border-radius:8px;color:var(--text);font-size:.93rem}.drop a:hover{background:var(--grey);text-decoration:none}
-.icon-btn{background:var(--grey);border:1px solid var(--border);color:var(--text);border-radius:10px;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem}
+.icon-btn{flex:none;background:var(--grey);border:1px solid var(--border);color:var(--text);border-radius:10px;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem}
 .burger{display:none}
 .hero{background:linear-gradient(135deg,var(--green) 0%,#1c5a47 55%,#2e7d5b 100%);color:#FAFAF6;border-radius:0 0 28px 28px;overflow:hidden;position:relative}
 .hero .wrap{padding:72px 20px 64px;position:relative;z-index:2}.hero h1{color:#fff;max-width:14em}.hero .lede{color:#dfeee2}
@@ -445,14 +446,11 @@ section.block{padding:52px 0 8px}.sec-head{display:flex;justify-content:space-be
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}.chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 15px;font-weight:600;color:var(--text)}
 .chip:hover{border-color:var(--accent);text-decoration:none}
 .crumbs{font-size:.88rem;color:var(--muted);padding:18px 0 0}.crumbs a{color:var(--muted)}
-.ad-slot{border:1.5px dashed var(--border);border-radius:14px;min-height:110px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin:30px 0;background:var(--grey)}
-.newsletter{background:var(--green);color:#eaf4ec;border-radius:22px;padding:36px;margin:44px 0}.newsletter h2{color:#fff}
-.newsletter form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.newsletter input[type=email]{flex:1;min-width:230px;padding:13px 16px;border-radius:999px;border:0;font-size:1rem}
 footer.site{background:var(--green);color:#d9e8dc;margin-top:64px;padding:54px 0 30px}footer.site a{color:#d9e8dc}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}footer.site h3{color:#fff;font-size:1rem}
 footer.site ul{list-style:none;padding:0;margin:0}footer.site li{margin:7px 0}
 .article-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:42px;align-items:start}
-aside.side{position:sticky;top:92px}.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+aside.side{position:sticky;top:92px;max-height:calc(100vh - 112px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.toc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
 .toc ul{list-style:none;padding:0;margin:0}.toc li{margin:8px 0}.toc a{color:var(--text);font-size:.94rem}
 .prose p{margin:0 0 1.05em}.prose h2{margin-top:1.5em}.prose table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--surface)}
 .prose th,.prose td{border:1px solid var(--border);padding:11px 13px;text-align:left;vertical-align:top}.prose th{background:var(--grey)}
@@ -475,8 +473,9 @@ form.calc label{display:block;font-weight:600;margin:14px 0 5px}form.calc input,
 .fact{background:linear-gradient(135deg,var(--green),#2e7d5b);color:#eef6ef;border:0}.fact h3{color:#fff}.fact .tag{background:rgba(255,255,255,.16);color:#fff}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--gold);padding:10px;z-index:99}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media(max-width:1080px){nav.main{display:none}.burger{display:inline-flex;margin-left:auto}}
-@media(max-width:820px){.article-layout{grid-template-columns:1fr}aside.side{position:static}.foot-grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hero .wrap{padding:48px 20px 44px}}
+@media(max-width:1280px){.brand small{display:none}.brand{font-size:1.15rem}.logo-mark{width:38px;height:38px}}
+@media(max-width:1120px){nav.main{display:none}.burger{display:inline-flex;margin-left:auto}}
+@media(max-width:820px){.article-layout{grid-template-columns:1fr}aside.side{position:static;max-height:none;overflow:visible}.foot-grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hero .wrap{padding:48px 20px 44px}}
 @media(max-width:480px){.foot-grid{grid-template-columns:1fr}.brand small{display:none}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
@@ -543,8 +542,6 @@ if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavi
 var yr=document.getElementById('year');if(yr)yr.textContent=new Date().getFullYear();
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
  if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){b.textContent='Link copied';});});});
-document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
- var n=f.querySelector('.form-note');if(n)n.textContent='This form is not connected yet, so nothing was sent. See the contact page for status.';});});
 })();
 """
 
@@ -624,7 +621,7 @@ def header():
     for (c,) in NAV:
         name,short,desc,ic,subs = CATS[c]
         drop = "".join(f'<a href="/{c}/{s}/">{esc(n)}</a>' for s,n,d in subs)
-        items.append(f'<li><a class="top" href="/{c}/" aria-haspopup="true">{esc(short)}</a><div class="drop">{drop}<a href="/{c}/"><strong>View all {esc(name)}</strong></a></div></li>')
+        items.append(f'<li><a class="top" href="/{c}/" aria-haspopup="true" aria-label="{esc(name)}">{esc(short)}</a><div class="drop">{drop}<a href="/{c}/"><strong>View all {esc(name)}</strong></a></div></li>')
     mobile = ['<a href="/"><strong>Home</strong></a>']
     for c in CAT_ORDER:
         name,short,desc,ic,subs = CATS[c]
@@ -643,7 +640,7 @@ def header():
 <div class="search-box"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Search Solar Discovery</h2>
 <button class="icon-btn" id="searchClose" aria-label="Close search">&#10005;</button></div>
 <label class="meta" for="overlaySearch">Search articles, categories, tools and states</label>
-<input id="overlaySearch" type="search" placeholder="Try: battery, perovskite, California" autocomplete="off">
+<input id="overlaySearch" type="search" autocomplete="off">
 <div class="search-results" id="overlayResults" aria-live="polite"></div></div></div>'''
 
 def footer():
@@ -665,19 +662,14 @@ def footer():
 <button class="icon-btn" id="toTop" aria-label="Back to top">&#8593;</button>'''
 
 def newsletter():
-    return '''<div class="newsletter reveal"><p class="eyebrow" style="color:#E8B84A">Newsletter</p>
-<h2>Solar discoveries, in your inbox</h2>
-<p>A periodic digest of new guides, technology explainers and state updates. The newsletter service is not connected yet, so signups are not being collected or stored at this time.</p>
-<form data-demo aria-label="Newsletter signup (not yet connected)">
-<label class="meta" for="nl-email" style="color:#d9e8dc">Email address</label>
-<input id="nl-email" type="email" placeholder="you@example.com" autocomplete="email">
-<button class="btn" type="submit">Notify me at launch</button>
-<label style="display:flex;gap:8px;align-items:flex-start;width:100%"><input type="checkbox" style="margin-top:5px">
-<span>I agree to receive the Solar Discovery newsletter and understand I can unsubscribe at any time. See the <a href="/privacy-policy/" style="color:#E8B84A">Privacy Policy</a>.</span></label>
-<p class="form-note" aria-live="polite"></p></form></div>'''
+    # No newsletter provider is connected, so no signup box is shown.
+    # Restore a real form here only when a provider with double opt-in exists.
+    return ""
 
 def ad_slot(label="Advertisement"):
-    return f'<div class="ad-slot" role="complementary" aria-label="{label} placeholder">{label} placeholder, reserved space</div>'
+    # No advertising network is connected, so no ad box is shown.
+    # Render a real, labelled ad unit here only when an account exists.
+    return ""
 
 def crumbs(items):
     parts = ['<a href="/">Home</a>'] + [f'<a href="{u}">{esc(t)}</a>' if u else f'<span aria-current="page">{esc(t)}</span>' for t,u in items]
@@ -759,7 +751,7 @@ def build_home():
 <a class="btn ghost" href="/solar-technology/">Discover Innovations</a></p>
 <form class="hero-search" action="/search/" method="get" role="search" aria-label="Search Solar Discovery">
 <label class="meta" for="hero-q" style="position:absolute;left:-9999px">Search</label>
-<input id="hero-q" name="q" type="search" placeholder="Search batteries, panels, states, guides">
+<input id="hero-q" name="q" type="search">
 <button class="btn green" type="submit">Search</button></form>
 <p class="meta" style="color:#cfe3d3;margin-top:16px">{len(ARTICLES)} articles &middot; 9 categories &middot; 5 calculators &middot; {len(GLOSSARY)} glossary terms</p>
 </div></section>
@@ -906,11 +898,12 @@ def build_rich_article(idx,a):
 <div class="card"><h3>About the author</h3><p><strong>Solar Discovery Editorial Team.</strong> Our editors research and write educational explainers about solar energy. We do not claim personal testing or credentials we do not hold, and we correct errors openly. See our <a href="/editorial-policy/">Editorial Policy</a> and <a href="/corrections-policy/">Corrections Policy</a> to report an issue.</p>
 <p><button class="btn green" data-copy type="button">Copy link to share</button></p></div>
 {prevnext}
-<section class="block">{section_head("More to explore","Related Articles")}<div class="grid">{''.join(article_card(r,i) for i,r in enumerate(related))}</div></section>
 </article>
 <aside class="side"><div class="toc">{toc}</div>
 <div class="toc" style="margin-top:18px"><h3>Related</h3><ul>{''.join(f'<li><a href="/articles/{r[0]}/">{esc(r[1])}</a></li>' for r in related)}</ul></div>
-{ad_slot("Advertisement")}</aside></div>{newsletter()}</div>'''
+</aside></div>
+<section class="block">{section_head("More to explore","Related Articles")}<div class="grid">{''.join(article_card(r,i) for i,r in enumerate(related))}</div></section>
+{newsletter()}</div>'''
     schema = [{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,
                "author":{"@type":"Organization","name":"Solar Discovery Editorial Team"},
                "publisher":{"@type":"Organization","name":SITE},"datePublished":rich["iso"],
@@ -979,11 +972,12 @@ def build_articles():
 <div class="card"><h3>About the author</h3><p><strong>Solar Discovery Editorial Team.</strong> Our editors research and write educational explainers about solar energy. We do not claim personal testing or credentials we do not hold, and we correct errors openly. See our <a href="/editorial-policy/">Editorial Policy</a> and <a href="/corrections-policy/">Corrections Policy</a> to report an issue.</p>
 <p><button class="btn green" data-copy type="button">Copy link to share</button></p></div>
 {prevnext}
-<section class="block">{section_head("More to explore","Related Articles")}<div class="grid">{''.join(article_card(r,i) for i,r in enumerate(related))}</div></section>
 </article>
 <aside class="side"><div class="toc">{toc}</div>
 <div class="toc" style="margin-top:18px"><h3>Related</h3><ul>{''.join(f'<li><a href="/articles/{r[0]}/">{esc(r[1])}</a></li>' for r in related)}</ul></div>
-{ad_slot("Advertisement")}</aside></div>{newsletter()}</div>'''
+</aside></div>
+<section class="block">{section_head("More to explore","Related Articles")}<div class="grid">{''.join(article_card(r,i) for i,r in enumerate(related))}</div></section>
+{newsletter()}</div>'''
         schema = [{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,
                    "author":{"@type":"Organization","name":"Solar Discovery Editorial Team"},
                    "publisher":{"@type":"Organization","name":SITE},"datePublished":"2026-12-26",
@@ -1023,12 +1017,12 @@ def build_tools():
     calc_page("/calculators/solar-savings-calculator/","Solar Savings Calculator",
       "Estimate annual production, bill offset, savings and simple payback from your monthly bill, price per kWh, system size, expected production and installed cost.",
       '''<form class="calc" onsubmit="savingsCalc(event)">
-<label for="bill">Monthly electricity bill (USD)</label><input id="bill" type="number" min="0" step="any" required placeholder="e.g. 180">
-<label for="rate">Price per kWh (USD)</label><input id="rate" type="number" min="0" step="any" required placeholder="e.g. 0.22">
-<label for="size">System size (kW)</label><input id="size" type="number" min="0" step="any" required placeholder="e.g. 7">
-<label for="prod">Estimated production per kW per year (kWh)</label><input id="prod" type="number" min="0" step="any" required placeholder="From a solar resource tool for your address">
-<label for="cost">Installation cost before incentives (USD)</label><input id="cost" type="number" min="0" step="any" required placeholder="From a written quote">
-<label for="batt">Optional battery cost (USD)</label><input id="batt" type="number" min="0" step="any" placeholder="Optional">
+<label for="bill">Monthly electricity bill (USD)</label><input id="bill" type="number" min="0" step="any" required title="Example: 180">
+<label for="rate">Price per kWh (USD)</label><input id="rate" type="number" min="0" step="any" required title="Example: 0.22">
+<label for="size">System size (kW)</label><input id="size" type="number" min="0" step="any" required title="Example: 7">
+<label for="prod">Estimated production per kW per year (kWh)</label><input id="prod" type="number" min="0" step="any" required>
+<label for="cost">Installation cost before incentives (USD)</label><input id="cost" type="number" min="0" step="any" required>
+<label for="batt">Optional battery cost (USD)</label><input id="batt" type="number" min="0" step="any">
 <p style="margin-top:18px"><button class="btn green" type="submit">Calculate estimate</button></p>
 <div class="result" id="savingsResult" aria-live="polite"><p class="meta">Your estimate will appear here.</p></div></form>''',
       "This tool assumes exported energy is valued at your retail rate up to your usage, which may not match your utility export rules. Incentives, rate changes, maintenance and financing costs are excluded unless you include them in the cost inputs.")
@@ -1038,7 +1032,7 @@ def build_tools():
 <label for="dailyUse">Daily energy use to cover (kWh)</label><input id="dailyUse" type="number" min="0" step="any" required>
 <label for="panelWatt">Panel wattage (W)</label><input id="panelWatt" type="number" min="0" step="any" required>
 <label for="sunHours">Peak sun hours per day</label><input id="sunHours" type="number" min="0" step="any" required>
-<label for="lossPct">System losses (percent)</label><input id="lossPct" type="number" min="0" max="99" step="any" required placeholder="e.g. 15">
+<label for="lossPct">System losses (percent)</label><input id="lossPct" type="number" min="0" max="99" step="any" required title="Example: 15">
 <p style="margin-top:18px"><button class="btn green" type="submit">Calculate estimate</button></p>
 <div class="result" id="panelResult" aria-live="polite"><p class="meta">Your estimate will appear here.</p></div></form>''',
       "Peak sun hours vary by season and location. Use a solar resource tool for your address and consider winter production if the system must perform year-round.")
@@ -1053,7 +1047,7 @@ def build_tools():
 <div class="result" id="batteryResult" aria-live="polite"><p class="meta">Your estimate will appear here.</p></div></form>''',
       "Capacity in kWh is only half the design. Inverter continuous and surge power, charge rates and temperature limits must also match your loads.")
     rows = "".join(f'''<div class="load-row" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;align-items:end">
-<div><label for="ln{i}">Appliance</label><input id="ln{i}" type="text" placeholder="e.g. Refrigerator"></div>
+<div><label for="ln{i}">Appliance</label><input id="ln{i}" type="text" title="Example: Refrigerator"></div>
 <div><label for="lw{i}">Watts</label><input id="lw{i}" class="lw" type="number" min="0" step="any" value="0"></div>
 <div><label for="lh{i}">Hours/day</label><input id="lh{i}" class="lh" type="number" min="0" step="any" value="0"></div>
 <div><label for="lq{i}">Quantity</label><input id="lq{i}" class="lq" type="number" min="0" step="any" value="1"></div></div>''' for i in range(6))
@@ -1066,7 +1060,7 @@ def build_tools():
     calc_page("/calculators/tilt-angle-calculator/","Tilt Angle Helper",
       "A latitude-based starting point for panel tilt, with winter and summer variants.",
       '''<form class="calc" onsubmit="tiltCalc(event)">
-<label for="lat">Latitude (degrees, negative for southern hemisphere)</label><input id="lat" type="number" min="-90" max="90" step="any" required placeholder="e.g. 39">
+<label for="lat">Latitude (degrees, negative for southern hemisphere)</label><input id="lat" type="number" min="-90" max="90" step="any" required title="Example: 39">
 <p style="margin-top:18px"><button class="btn green" type="submit">Calculate tilt</button></p>
 <div class="result" id="tiltResult" aria-live="polite"><p class="meta">Your result will appear here.</p></div></form>''',
       "Roof pitch often decides tilt on houses. Structural, wind and snow requirements and local code always take priority over an energy optimum.")
@@ -1126,7 +1120,7 @@ def build_glossary_search_states():
     body = f'''{crumbs([("Solar Glossary",None)])}<div class="wrap"><p class="eyebrow">Reference</p>
 <h1>Solar Glossary</h1>{banner("panels-grass", alt="Solar panels seen from above on green grass - Solar Glossary")}<p class="lede">{len(GLOSSARY)} solar and energy terms in plain language. Search to filter.</p>
 <label for="glossarySearch"><strong>Filter terms</strong></label>
-<input id="glossarySearch" type="search" placeholder="Try: inverter, net metering, LiFePO4" style="width:100%;max-width:520px;padding:13px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:1rem;margin:10px 0 4px">
+<input id="glossarySearch" type="search" style="width:100%;max-width:520px;padding:13px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:1rem;margin:10px 0 4px">
 <p class="meta" id="glossaryCount" aria-live="polite"></p>
 <div class="grid">{items}</div>{newsletter()}</div>
 <script>var gi=document.getElementById('glossarySearch');function gf(){{var q=gi.value.toLowerCase(),n=0;
@@ -1136,7 +1130,7 @@ document.getElementById('glossaryCount').textContent=n+' terms shown.';}}gi.addE
     body = f'''{crumbs([("Search",None)])}<div class="wrap narrow"><p class="eyebrow">Search</p>
 <h1>Search Solar Discovery</h1>{banner("panel-field", alt="A long row of blue solar panels in a field - Search")}<p class="lede">Search articles, categories, tools and state guides by title, keyword, category or state.</p>
 <label for="pageSearch"><strong>Your search</strong></label>
-<input id="pageSearch" type="search" placeholder="Try: battery, California, perovskite" style="width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:1.05rem;margin:10px 0">
+<input id="pageSearch" type="search" style="width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:1.05rem;margin:10px 0">
 <div class="search-results" id="pageResults" aria-live="polite"></div>
 <h2>Popular starting points</h2><div class="chips">
 <a class="chip" href="/solar-energy/">Solar Energy</a><a class="chip" href="/solar-batteries/">Batteries</a>
@@ -1186,11 +1180,11 @@ STATIC = [
 ("editorial-policy","Editorial Policy","How Solar Discovery researches, writes, reviews and updates content.",
  "<p>Our editorial standards:</p><ul><li>Primary sources first: government agencies, national laboratories, standards bodies and manufacturer datasheets.</li><li>No fabricated statistics, prices, savings claims, incentives, product specifications, reviews or testimonials.</li><li>Costs and incentives content explains factors and verification steps; readers confirm current figures with official sources.</li><li>Editor's Picks are labelled as editorial selection, never as measured popularity, until real analytics exist.</li><li>Calculators use only reader-entered inputs and label results as estimates with assumptions.</li><li>Safety: electrical, roofing and battery work is directed to licensed professionals and local code.</li><li>Updates: pages show publication dates; state guides show last-verified dates.</li></ul>"),
 ("corrections-policy","Corrections Policy","How to report an error and how Solar Discovery corrects the record.",
- "<p>Accuracy matters more than pride. If you spot an error, contact us through the <a href=\"/contact/\">contact page</a> once form delivery is connected, noting the page URL and the claim in question.</p><p>Material corrections are made in the article and, where the error could have misled readers, noted on the page. Minor typographical fixes are made silently. We do not quietly rewrite history on substantive claims.</p>"),
+ "<p>Accuracy matters more than pride. If you spot an error, see the <a href=\"/contact/\">contact page</a> for current contact status, noting the page URL and the claim in question.</p><p>Material corrections are made in the article and, where the error could have misled readers, noted on the page. Minor typographical fixes are made silently. We do not quietly rewrite history on substantive claims.</p>"),
 ("advertising-disclosure","Advertising Disclosure","How advertising and affiliate relationships work on Solar Discovery.",
- "<p>Solar Discovery is designed to be advertising-ready. At launch, ad slots are placeholders only: no advertising network account is connected and no ads are being served.</p><p>If advertising or affiliate links are added later, they will be labelled clearly, kept visually separate from editorial content, and never allowed to change our conclusions. We do not publish fake reviews, and any future product coverage will disclose relationships and methodology.</p>"),
+ "<p>Solar Discovery currently carries no advertising: no advertising network account is connected and no ads are being served on this site.</p><p>If advertising or affiliate links are added later, they will be labelled clearly, kept visually separate from editorial content, and never allowed to change our conclusions. We do not publish fake reviews, and any future product coverage will disclose relationships and methodology.</p>"),
 ("privacy-policy","Privacy Policy","What data Solar Discovery collects at launch, and what it does not.",
- "<p>At launch this is a static educational website. We do not operate user accounts, and the newsletter and contact forms are not yet connected, so form submissions are not collected or stored.</p><p>Your browser may store a theme preference locally on your device. If analytics, advertising or newsletter services are connected later, this policy will be updated before collection begins, naming the providers and purposes.</p><p>For privacy questions, see the <a href=\"/contact/\">contact page</a> for current status.</p>"),
+ "<p>This is a static educational website. We do not operate user accounts, and we do not collect newsletter signups or contact form submissions.</p><p>Your browser may store a theme preference locally on your device. If analytics, advertising or newsletter services are added later, this policy will be updated before collection begins, naming the providers and purposes.</p><p>For privacy questions, see the <a href=\"/contact/\">contact page</a> for current status.</p>"),
 ("cookie-policy","Cookie Policy","Cookies and local storage on Solar Discovery.",
  "<p>At launch, Solar Discovery sets no advertising or analytics cookies. A dark-mode preference may be stored in your browser's local storage on your device.</p><p>If analytics or advertising is added later, consent controls and this policy will be updated first.</p>"),
 ("terms","Terms of Use","The terms governing use of Solar Discovery.",
@@ -1206,24 +1200,19 @@ def build_static():
             schema=breadcrumb_schema([(title,None)],f"/{slug}/"),kind="page",keywords=title))
     body = f'''{crumbs([("Contact",None)])}<div class="wrap narrow"><p class="eyebrow">Information</p>
 <h1>Contact Solar Discovery</h1>{banner("team", alt="Team working together with laptops - Contact")}
-<p class="lede">Contact details and form delivery are not connected yet. We do not publish a fake email address, phone number or postal address.</p>
-<form class="calc" data-demo aria-label="Contact form (not yet connected)">
-<label for="c-name">Your name</label><input id="c-name" type="text" autocomplete="name">
-<label for="c-email">Your email</label><input id="c-email" type="email" autocomplete="email">
-<label for="c-topic">Topic</label><select id="c-topic"><option>Correction</option><option>Editorial question</option><option>Advertising</option><option>Other</option></select>
-<label for="c-msg">Message</label><input id="c-msg" type="text">
-<p style="margin-top:18px"><button class="btn green" type="submit">Send message</button></p>
-<p class="form-note" aria-live="polite">This form is not yet connected, so messages cannot be sent yet.</p></form>
-<p>For corrections, see the <a href="/corrections-policy/">Corrections Policy</a>.</p>{newsletter()}</div>'''
-    write_page("/contact/", shell("Contact","Contact Solar Discovery. Form delivery is not connected yet and no fake contact details are published.","/contact/",body,kind="page",keywords="contact"))
-    # HTML sitemap built after all pages: placeholder filled in finalize()
+<p class="lede">A monitored contact inbox is not available yet, so this page does not offer a message form. We do not publish a fake email address, phone number or postal address.</p>
+<p>When a real, monitored contact route is ready, it will be published on this page. Until then, please use the guides below: most reader questions are answered in our explainers, calculators and state guides.</p>
+<div class="chips"><a class="chip" href="/solar-glossary/">Solar Glossary</a><a class="chip" href="/calculators/">Calculators</a><a class="chip" href="/solar-incentives/">USA State Guides</a><a class="chip" href="/search/">Search</a></div>
+<p>For how errors are handled, see the <a href="/corrections-policy/">Corrections Policy</a> and our <a href="/editorial-policy/">Editorial Policy</a>.</p>{newsletter()}</div>'''
+    write_page("/contact/", shell("Contact","Contact Solar Discovery. A monitored contact inbox is not available yet and no fake contact details are published.","/contact/",body,kind="page",keywords="contact"))
+    # HTML sitemap is built in finalize() after all pages
     # 404
     body = f'''<div class="wrap narrow" style="padding-top:40px"><p class="eyebrow">404</p>
 <h1>That page drifted behind a cloud</h1>{banner("panels-sky", alt="Solar panel rows under a bright blue sky")}
 <p class="lede">The page you requested does not exist or has moved. Search the site or start from a popular category.</p>
 <form class="hero-search" action="/search/" method="get" role="search" style="border:1px solid var(--border)">
 <label class="meta" for="nf-q" style="position:absolute;left:-9999px">Search</label>
-<input id="nf-q" name="q" type="search" placeholder="Search Solar Discovery"><button class="btn green" type="submit">Search</button></form>
+<input id="nf-q" name="q" type="search"><button class="btn green" type="submit">Search</button></form>
 <div class="chips">{''.join(f'<a class="chip" href="/{c}/">{esc(CATS[c][0])}</a>' for c in CAT_ORDER)}</div>
 <p><a class="btn green" href="/">Back to homepage</a></p></div>'''
     write_page("/404.html", shell("Page Not Found","The requested page could not be found on Solar Discovery. Search or browse categories.","/404.html",body,noindex=True,kind="404"))
@@ -1301,7 +1290,7 @@ A premium educational publication about solar energy for readers in the United S
 - USA state guides for 8 states with verification steps and last-verified dates.
 - SEO: unique titles and meta descriptions, canonicals, Open Graph, JSON-LD (Organization, WebSite, Article, FAQPage, BreadcrumbList), sitemap index with article/category/page sitemaps, robots.txt, custom 404, noindex search page.
 - Design: Deep Forest Green #123D32, Solar Green #63A66B, Warm White #FAFAF6, Charcoal #202722, Solar Gold #E8B84A, Soft Grey #EEF1ED. Manrope headings, Inter body, Lora editorial emphasis, with system fallbacks. Dark/light toggle, sticky header with dropdowns, mobile menu, search overlay, scroll reveal, reading progress, reduced-motion respected.
-- AdSense-ready placeholder slots only. No ad account, analytics ID or newsletter backend is connected, and none is faked.
+- No advertising slots and no newsletter signup are shown until real accounts are connected; none is faked.
 
 ## Regenerate
 
@@ -1335,10 +1324,10 @@ Last generated: {TODAY}
 ## Not implemented (pending real credentials, never faked)
 
 - Live: GitHub repo infothetahirabbas-gith/solar (main, auto-deploy) and Vercel production https://solar-discovery-steel.vercel.app, plain-URL verified December 26, 2026.
-- Custom domain: not connected yet. Canonicals use the production Vercel origin in `generate.py` (BASE); update and regenerate when a custom domain is connected.
+- Custom domain: none connected. Canonicals use the production Vercel origin in `generate.py` (BASE); update and regenerate when a custom domain is connected.
 - Server CMS, PostgreSQL database, authentication and roles (Administrator, Editor, Author, Contributor): data model and Prisma draft in `docs/`.
-- Newsletter backend and double opt-in: signup UI is labelled not connected.
-- Contact form delivery: form UI is labelled not connected; no fake email, phone or address is published.
+- Newsletter backend and double opt-in: no signup UI is shown until a provider is connected.
+- Contact form delivery: no form is shown until delivery is connected; no fake email, phone or address is published.
 - GA4, Google Search Console, AdSense, GTM, Bing Webmaster: integration points documented in `docs/analytics-and-ads.md`; no IDs invented.
 - Analytics dashboard: none. Editor's Picks are labelled editorial selection, not popularity.
 
@@ -1391,7 +1380,7 @@ model NewsletterSubscriber { id String @id @default(cuid()); email String @uniqu
 model AdPlacement { id String @id @default(cuid()); key String @unique; pageType String; position String; enabled Boolean @default(false); slotId String? }
 model Setting { key String @id; value String; updatedAt DateTime @updatedAt }
 """
-    env_example = """# Placeholder names only. Never commit real secrets.
+    env_example = """# Variable names only. Never commit real secrets.
 DATABASE_URL=
 AUTH_SECRET=
 NEXT_PUBLIC_SITE_URL=
@@ -1420,7 +1409,7 @@ CONTACT_FORM_PROVIDER_API_KEY=
 
 Nothing here is connected yet. No IDs are invented in code.
 
-## AdSense placement map (placeholders in the static build)
+## AdSense placement map (future placements, none shown in the static build)
 
 - Homepage: one reserved slot after Latest Solar Discoveries.
 - Category pages: one reserved slot after the article grid.
@@ -1450,7 +1439,7 @@ Nothing here is connected yet. No IDs are invented in code.
 
 ## Known limitations
 
-Static launch: no CMS, accounts, comments, newsletter delivery, contact delivery or analytics. Search is client-side over a generated index. Canonicals use a placeholder origin until the real domain is set. Content library is the 50-article launch set plus daily programme articles from December 30, 2026 (daily_articles.py); subcategories without a dedicated article yet carry substantive guidance and honestly labelled related articles.
+Static launch: no CMS, accounts, comments, newsletter delivery, contact delivery or analytics. Search is client-side over a generated index. Canonicals use the production Vercel origin until a custom domain is set. Content library is the 50-article launch set plus daily programme articles from December 30, 2026 (daily_articles.py); subcategories without a dedicated article yet carry substantive guidance and honestly labelled related articles.
 """
     files = {"README.md":readme,"DEVELOPMENT_STATUS.md":status}
     for name,content in files.items():
