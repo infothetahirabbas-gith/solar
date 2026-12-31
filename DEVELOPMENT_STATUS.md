@@ -16,10 +16,10 @@ Last generated: December 26, 2026
 ## Not implemented (pending real credentials, never faked)
 
 - Live: GitHub repo infothetahirabbas-gith/solar (main, auto-deploy) and Vercel production https://solar-discovery-steel.vercel.app, plain-URL verified December 26, 2026.
-- Custom domain: not connected yet. Canonicals use the production Vercel origin in `generate.py` (BASE); update and regenerate when a custom domain is connected.
+- Custom domain: none connected. Canonicals use the production Vercel origin in `generate.py` (BASE); update and regenerate when a custom domain is connected.
 - Server CMS, PostgreSQL database, authentication and roles (Administrator, Editor, Author, Contributor): data model and Prisma draft in `docs/`.
-- Newsletter backend and double opt-in: signup UI is labelled not connected.
-- Contact form delivery: form UI is labelled not connected; no fake email, phone or address is published.
+- Newsletter backend and double opt-in: no signup UI is shown until a provider is connected.
+- Contact form delivery: no form is shown until delivery is connected; no fake email, phone or address is published.
 - GA4, Google Search Console, AdSense, GTM, Bing Webmaster: integration points documented in `docs/analytics-and-ads.md`; no IDs invented.
 - Analytics dashboard: none. Editor's Picks are labelled editorial selection, not popularity.
 

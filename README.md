@@ -12,7 +12,7 @@ A premium educational publication about solar energy for readers in the United S
 - USA state guides for 8 states with verification steps and last-verified dates.
 - SEO: unique titles and meta descriptions, canonicals, Open Graph, JSON-LD (Organization, WebSite, Article, FAQPage, BreadcrumbList), sitemap index with article/category/page sitemaps, robots.txt, custom 404, noindex search page.
 - Design: Deep Forest Green #123D32, Solar Green #63A66B, Warm White #FAFAF6, Charcoal #202722, Solar Gold #E8B84A, Soft Grey #EEF1ED. Manrope headings, Inter body, Lora editorial emphasis, with system fallbacks. Dark/light toggle, sticky header with dropdowns, mobile menu, search overlay, scroll reveal, reading progress, reduced-motion respected.
-- AdSense-ready placeholder slots only. No ad account, analytics ID or newsletter backend is connected, and none is faked.
+- No advertising slots and no newsletter signup are shown until real accounts are connected; none is faked.
 
 ## Regenerate
 
