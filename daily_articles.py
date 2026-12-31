@@ -78,3 +78,361 @@ _REF_ADD = {
 for _slug, _ref in _REF_ADD.items():
     if _ref not in RICH_ARTICLES[_slug]["refs"]:
         RICH_ARTICLES[_slug]["refs"].append(_ref)
+
+# Day 2: December 31, 2026. Spotlight category: Solar Batteries.
+DAILY_ARTICLES += [
+ ("how-many-solar-panels-does-a-house-need","How Many Solar Panels Does a House Need?","solar-energy","residential-solar","Count from your yearly kilowatt-hours and your local sun, not from square footage. Here is the method, a worked example and the roof-fit check most calculators skip.",["Yearly electricity use in kilowatt-hours, not home size, sets the system size you need.","Panel count equals system size divided by panel wattage, so higher-watt panels mean fewer panels.","Local peak sun hours change the answer by several panels for the same house in different states.","Usable, unshaded roof area can cap the system below the count your usage suggests."]),
+ ("ac-coupled-vs-dc-coupled-solar-batteries","AC-Coupled vs DC-Coupled Solar Batteries: Which Fits Your Home?","solar-batteries","comparisons","Where the battery connects, before or after the solar inverter, decides efficiency, retrofit cost and flexibility. The right choice depends mostly on whether solar is already on your roof.",["DC-coupled batteries share a hybrid inverter with the panels and convert solar power fewer times.","AC-coupled batteries have their own inverter, so they bolt onto existing solar without replacing equipment.","The efficiency gap applies only to energy that passes through the battery, not to all solar generation.","Microinverter roofs are AC by design, so their batteries are AC-coupled too."]),
+ ("can-you-add-a-battery-to-existing-solar-panels","Can You Add a Battery to Existing Solar Panels?","solar-batteries","home-batteries","Yes, in almost every case. Your current inverter decides the route, and permits, panel capacity and utility rules decide the details. Here is what to check before you sign.",["An AC-coupled battery leaves your existing solar inverter untouched and is the usual retrofit route.","A hybrid inverter already in place makes adding a matching battery the simplest job of all.","Adding storage needs a permit and a new utility interconnection approval in most places.","Size the battery to evening use and backup goals, not to the size of the solar array."]),
+ ("how-long-does-it-take-to-charge-an-electric-car-at-home","How Long Does It Take to Charge an Electric Car at Home?","solar-vehicles","ev-charging","On a typical Level 2 home charger, most electric cars refill a day of driving in one to three hours and a near-empty battery overnight. A regular outlet is far slower, and sometimes still enough.",["Charging time is energy needed divided by the power your car actually accepts.","Level 1 adds roughly 5 miles of range per hour; Level 2 adds roughly 25, per the U.S. Department of Energy.","Most drivers refill only the miles they drove, not a full battery, every night.","The car's onboard charger, not just the wall unit, caps Level 2 speed."]),
+ ("solar-phone-chargers-explained","Solar Phone Chargers Explained: What They Can and Cannot Do","solar-products","phone-chargers","A folding solar panel can charge a phone in a few hours of good sun, but the USB port, not the panel rating, sets the speed. Here is the honest math before you buy.",["A phone battery holds roughly 15 to 20 watt-hours, so small panels need hours, not minutes.","Many USB ports cap output near 10 to 15 watts however large the panel is.","Charging a power bank first, then the phone in shade, protects the phone from heat.","Cloud, shade and a flat panel cut output sharply; aiming the panel matters."]),
+ ("how-do-solar-pool-heaters-work","How Do Solar Pool Heaters Work?","solar-appliances","water-heaters","Pool water runs through sun-warmed collectors and returns a few degrees warmer. No electricity is generated, and a pool cover often matters as much as the collectors.",["A solar pool heater is thermal equipment: collectors, filter, pump and a flow control valve.","Unglazed collectors suit swimming-season heating; glazed collectors hold heat in colder air.","Collector area is sized against the pool surface area, commonly half to all of it.","An uncovered pool loses heat fast, so a cover is part of the system, not an accessory."]),
+ ("microinverters-vs-string-inverters-vs-power-optimizers","Microinverters vs String Inverters vs Power Optimizers","solar-technology","emerging-innovations","All three turn panel DC into home AC. They differ in shade behavior, monitoring, failure impact and battery options, and your roof should make the decision.",["A string inverter is the lowest-cost choice for a simple, unshaded roof plane.","Microinverters isolate each panel, so shade or a fault costs one panel, not a string.","Power optimizers add panel-level control while keeping one central inverter.","Inverter choice also decides how a future battery connects, so plan storage early."]),
+ ("how-does-hydropower-work","How Does Hydropower Work?","renewable-energy","hydropower","Moving water spins a turbine, and a generator turns that motion into electricity. Head and flow set the power, and pumped storage lets hydro act like a giant battery for solar and wind.",["Hydropower converts the energy of falling or flowing water into electricity.","Impoundment, diversion and pumped storage are the three facility types the Department of Energy lists.","Pumped storage stores energy from other sources by pumping water uphill, then releasing it.","Dams bring real trade-offs for fish, sediment and downstream water that honest guides name."]),
+ ("how-to-read-a-solar-quote","How to Read a Solar Quote, Line by Line","solar-guides","buying-guides","A solar proposal mixes equipment, labor, financing and a forecast. Separate those four things, check price per watt and the production assumptions, and quotes become comparable.",["Price per watt, from the cash price, is the fairest first comparison between quotes.","Equipment lines should name exact panel and inverter models, not just brands.","Production and savings claims rest on assumptions you can ask for in writing.","Financing can cost more than equipment differences, so compare total cost, not monthly payment."]),
+ ("who-invented-the-solar-panel","Who Invented the Solar Panel? The Three-Step Answer","did-you-know","solar-inventions","No single person did. Becquerel found the effect in 1839, Fritts built early selenium cells in 1883, and a Bell Labs team made the first practical silicon cell in 1954.",["Edmond Becquerel discovered the photovoltaic effect in 1839.","Charles Fritts described the first selenium solar cells in 1883, under 1 percent efficient.","Daryl Chapin, Calvin Fuller and Gerald Pearson demonstrated the practical silicon cell in April 1954.","Sources differ on that cell's exact efficiency, and honest history says so."]),
+]
+
+RICH_ARTICLES.update({
+"how-many-solar-panels-does-a-house-need": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1584276433295-4b49a252e5ee","Workers installing solar panels on a rooftop"),
+ "keywords":"how many solar panels house need system size kW peak sun hours roof space",
+ "intro":["There is no single panel count for a house, because houses do not use electricity by the square foot. People, heating systems, air conditioners and cars use it. Two homes of the same size can need very different systems, which is why any answer that starts with floor area should make you careful.",
+          "The reliable method has three steps. Find your yearly use in kilowatt-hours, convert it to a system size using your local sun, then divide by panel wattage. A fourth step, checking that the panels fit your usable roof, is the one many calculators skip."],
+ "sections":[
+  ("Step 1: Find your real yearly use",[
+   "Add up twelve months of electric bills and total the kilowatt-hours, not the dollars. One summer or winter month will mislead you, because heating and cooling swing use through the year. If your utility offers an online account, it usually shows a yearly total and a month-by-month chart.",
+   "Then decide what share of that use you want solar to cover. Covering 100 percent on paper is common, but it is a choice, not a rule. If your utility pays little for exported energy, a slightly smaller system that you use yourself can be worth more per panel. Our guide to <a href=\"/articles/net-metering-vs-net-billing-explained/\">net metering vs net billing</a> explains why export rules change sizing."]),
+  ("Step 2: Turn usage into system size",[
+   "A kilowatt of panels makes different energy in different places. The National Renewable Energy Laboratory built PVWatts, a free estimator that models production for your address, roof direction and tilt. Run your own address there rather than trusting a national average, and read our explainer on <a href=\"/articles/how-much-electricity-can-a-solar-panel-produce/\">how much electricity a panel produces</a> for the terms it uses.",
+   "The arithmetic is simple: system size in kilowatts equals yearly kilowatt-hours divided by the yearly kilowatt-hours one kilowatt produces where you live. A home using 10,000 kWh a year in a place yielding about 1,400 kWh per kilowatt needs roughly a 7 kW system. The same home in a cloudier city needs a larger system for the same energy."]),
+  ("Step 3: Turn system size into a panel count",[
+   "Divide system watts by panel watts. A 7,000 watt system built with 400 watt panels needs about 18 panels. With 350 watt panels it needs 20. Panel wattage is printed on the datasheet, and quotes should name the exact model, as our <a href=\"/articles/how-to-read-a-solar-quote/\">solar quote guide</a> explains.",
+   ("table",["Yearly use","Example system size","Panels at 400 W","What changes it"],[
+     ["6,000 kWh","About 4 to 5 kW","10 to 13","Gas heat, mild climate, no EV"],
+     ["10,000 kWh","About 7 to 8 kW","18 to 20","Typical all-electric loads in average sun"],
+     ["14,000 kWh","About 10 to 11 kW","25 to 28","Electric heat, pool, or an EV charged at home"]]),
+   "Treat that table as a worked example with stated assumptions, not a promise. Your PVWatts yield, roof direction and shade move the count by several panels."]),
+  ("Step 4: Check the roof can hold them",[
+   "A typical residential panel covers roughly 17 to 22 square feet, and fire code setbacks, vents, chimneys and shaded areas remove more space. The usable area is what counts, not the whole roof. Direction and tilt matter too; our guide to <a href=\"/articles/roof-orientation-tilt-and-shading/\">roof orientation, tilt and shading</a> shows how much each costs.",
+   "If the count does not fit, you have honest options: higher-watt panels, a second roof face, a ground mount, or covering a smaller share of use. What you should not do is squeeze panels into shade to hit a number from a calculator."]),
+  ("Plan for loads you do not have yet",[
+   "An electric car, a heat pump or a pool pump can add thousands of kilowatt-hours a year. If one is likely within a few years, tell the designer now. Adding panels later means new permits and possibly a new inverter, while a slightly larger first system is usually simpler. Our <a href=\"/calculators/\">solar calculators</a> let you test counts from your own inputs before you talk to installers."]),
+ ],
+ "faqs":[
+  ("How many solar panels does a 2,000 square foot home need?","It depends on use, not size. A gas-heated 2,000 square foot home using 6,000 kWh a year may need about 11 to 13 panels of 400 watts, while an all-electric home the same size using 14,000 kWh may need 25 or more. Start from twelve months of bills."),
+  ("How many panels make a 5 kW system?","Divide 5,000 watts by panel wattage. With 400 watt panels that is 12.5, so 12 or 13 panels. Lower-watt panels raise the count for the same system size."),
+  ("How much roof space do solar panels need?","Plan on roughly 17 to 22 square feet per panel plus setbacks and clearances. An 18-panel system needs on the order of 350 to 400 square feet of usable, mostly unshaded roof."),
+  ("Can solar panels power a whole house?","On a yearly energy basis, often yes, if the roof fits enough panels. Moment by moment, a grid-connected home still draws grid power at night unless it has a battery, because panels only generate in daylight."),
+  ("Should I size for 100 percent of my use?","Not always. Where export credits are low, covering slightly less and using more of your own solar can pay better. Where net metering is generous, full offset is more attractive. Check your utility tariff before deciding.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/"),("U.S. Energy Information Administration (EIA)","https://www.eia.gov/")],
+ "conclusion":"Size from kilowatt-hours and local sun, divide by panel wattage, then prove the panels fit your usable roof. That order protects you from square-footage guesses and from quotes built on the wrong usage. Run your address in PVWatts, test counts in our <a href=\"/calculators/\">calculators</a>, and explore more <a href=\"/solar-energy/\">Solar Energy</a> coverage before you sign anything."},
+
+"ac-coupled-vs-dc-coupled-solar-batteries": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1544724569-5f546fd6f2b5","Rows of circuit breakers and wiring inside an electrical panel"),
+ "keywords":"AC coupled DC coupled battery hybrid inverter clipping retrofit efficiency",
+ "intro":["Solar panels make direct current, batteries store direct current, and your home runs on alternating current. Somewhere in the system, conversions happen. AC-coupled and DC-coupled describe where the battery joins that chain, and that one decision shapes efficiency, cost and how easily storage can be added later.",
+          "The short answer: DC coupling suits new solar-plus-storage builds, and AC coupling suits adding a battery to solar you already own. The longer answer below explains why, and how much the famous efficiency gap really matters."],
+ "sections":[
+  ("What the two arrangements are",[
+   "In a DC-coupled system, panels and battery share one hybrid inverter. Solar DC can charge the battery directly, and the inverter converts to AC once, when the home or grid needs it. In an AC-coupled system, the battery has its own inverter and connects on the AC side, alongside the existing solar inverter. Solar power is converted to AC, back to DC to store, and to AC again to use.",
+   "Neither arrangement changes the battery chemistry or its usable capacity. It changes the path energy takes, and which equipment you must buy or replace. Our overview of <a href=\"/articles/how-do-home-battery-backup-systems-work/\">home battery backup systems</a> covers the rest of the hardware."]),
+  ("Efficiency, in honest proportion",[
+   "Each conversion loses a little energy, so DC coupling is more efficient for solar energy that is stored and used later. Sales material often stops there. The missing context is that the loss applies only to energy that passes through the battery. Solar power you use as it is generated never touches the battery under either arrangement, so the yearly difference is a few percent of a share of your generation, not of all of it.",
+   "Grid charging narrows the gap further, because both arrangements convert AC to DC to charge. If a quote claims a precise round-trip percentage, ask which equipment and test conditions it came from. Model datasheets, not coupling labels, decide real numbers."]),
+  ("Clipping capture: the DC advantage nobody mentions",[
+   "Arrays are often oversized relative to the inverter, so at midday peaks the inverter limits, or clips, some DC power. A DC-coupled battery sits before that limit and can absorb energy that would otherwise be clipped. An AC-coupled battery only sees power after the solar inverter, so clipped energy is gone.",
+   "Whether this matters depends on your DC-to-AC ratio and climate. In strong-sun regions with heavily oversized arrays it is a real gain. On a modest array it may be near zero."]),
+  ("Retrofits, microinverters and independence",[
+   "AC coupling wins on flexibility. It adds storage without touching a working solar inverter, which is why it is the usual route in our guide to <a href=\"/articles/can-you-add-a-battery-to-existing-solar-panels/\">adding a battery to existing solar</a>. Roofs with microinverters already deliver AC from each panel, so their batteries are AC-coupled by design; see our <a href=\"/articles/microinverters-vs-string-inverters-vs-power-optimizers/\">inverter comparison</a>.",
+   "Separate inverters also fail separately. A failed hybrid inverter in a DC-coupled system can stop both solar and storage until it is replaced, while an AC-coupled battery or solar inverter can often keep the other half running."]),
+  ("Which should you choose?",[
+   ("table",["Situation","Usual better route","Why"],[
+     ["Solar and battery installed together","DC-coupled hybrid","One inverter, fewer conversions, clipping capture"],
+     ["Solar already installed and working","AC-coupled","Adds storage without replacing a good inverter"],
+     ["Microinverters on the roof","AC-coupled","Power already arrives as AC"],
+     ["Existing inverter near end of life","DC-coupled hybrid","You were replacing it anyway"],
+     ["Battery likely later, solar now","Hybrid inverter now","Small premium now avoids a swap later"]]),
+   "Whichever route you pick, confirm outage behavior in writing: can the system keep solar running while disconnected from the grid, so the battery recharges during a multi-day outage? Coupling alone does not answer that."]),
+ ],
+ "faqs":[
+  ("Is a DC-coupled battery always more efficient?","For stored solar energy, generally yes, because it converts fewer times. The yearly gain is smaller than sales claims suggest, because only battery throughput is affected, and grid charging is similar either way."),
+  ("Can a DC-coupled battery be added to existing solar?","Usually only by replacing the existing inverter with a hybrid model, unless your current inverter is already hybrid and battery-ready. That cost is why AC coupling dominates retrofits."),
+  ("What coupling works with microinverters?","AC coupling. Microinverters convert each panel to AC on the roof, so a battery connects on the AC side with its own inverter."),
+  ("Does coupling decide backup power in an outage?","No. Backup needs transfer equipment that disconnects the home safely, plus a battery and inverter rated for your loads. Ask how the specific system behaves islanded, whatever its coupling."),
+  ("Which is cheaper?","For a new build, one hybrid inverter is often cheaper than two inverters. For a retrofit, keeping a working inverter and adding an AC-coupled battery is usually cheaper. Compare written quotes for your roof, not general claims.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"Choose by situation, not by slogan. New build: DC-coupled hybrid deserves a serious look. Existing solar or microinverters: AC-coupled is usually the sensible path. Compare equipment on our <a href=\"/battery-comparison/\">battery comparison</a> page and browse more <a href=\"/solar-batteries/\">Solar Batteries</a> coverage."},
+
+"can-you-add-a-battery-to-existing-solar-panels": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1621905251189-08b45d6a269e","Electrician in a yellow hard hat working on wall-mounted electrical equipment"),
+ "keywords":"add battery existing solar panels retrofit AC coupled hybrid inverter permit interconnection",
+ "intro":["Yes. Almost any grid-connected solar system can take a battery, including systems installed years ago by a company you no longer use. The panels stay. What changes is equipment near your electrical panel, plus paperwork with your utility.",
+          "Three things decide cost and complexity: the inverter you already have, the state of your electrical panel, and your utility rules for storage. Check those before comparing battery brands."],
+ "sections":[
+  ("Start with your inverter",[
+   "If your system already has a hybrid, battery-ready inverter, adding a matching battery is the simplest route. If it has a standard string inverter or microinverters, the usual answer is an AC-coupled battery with its own inverter, leaving the solar side untouched. Replacing a working inverter with a hybrid model is the third route, and it mainly makes sense when the old inverter is near end of life. Our <a href=\"/articles/ac-coupled-vs-dc-coupled-solar-batteries/\">AC vs DC coupling guide</a> compares the routes.",
+   "Find the inverter make and model on its label or your monitoring app, and give that exact information to every installer who quotes. A quote written without it is a guess."]),
+  ("Size to evenings and outages, not to the array",[
+   "A battery earns its keep by covering evening and overnight use, shifting solar you would otherwise export, or carrying chosen loads through an outage. Look at your hourly usage if your utility or monitoring provides it. A home that exports heavily at midday and buys back at night is the classic candidate, especially under time-of-use rates or net billing.",
+   "For backup, list the loads that must run: refrigerator, lights, internet, medical devices, a well pump or heating controls. Energy in kilowatt-hours decides how long they run; inverter power in kilowatts decides what can start at once. Our <a href=\"/articles/how-long-will-a-solar-battery-last-in-a-winter-outage/\">winter outage runtime guide</a> works through the math, and the <a href=\"/calculators/\">battery sizer</a> applies it to your numbers."]),
+  ("Permits, panel capacity and utility approval",[
+   "Adding storage is electrical work. Expect a permit, an inspection, and a new interconnection approval from your utility, because the battery changes how your home interacts with the grid. Some utilities also have rules on whether batteries may charge from the grid or export, and those rules affect value under your tariff.",
+   "Older electrical panels may need an upgrade or a backup loads panel so essential circuits can run islanded. That work belongs in the written quote with its own price line, not as a surprise. Our <a href=\"/articles/how-to-read-a-solar-quote/\">quote-reading guide</a> lists the lines to demand."]),
+  ("Incentives: verify, do not assume",[
+   "Federal and state incentives for storage have changed over time, and eligibility depends on dates, equipment and how the system is owned. Do not let a proposal subtract an incentive it does not name. Check the current rules at the IRS and your state energy office, and keep contracts, invoices and permission-to-operate documents for whatever you claim. Our overview of <a href=\"/articles/how-solar-incentives-work/\">how solar incentives work</a> explains the categories."]),
+  ("Questions to ask before signing",[
+   ("ul",["Which exact battery and inverter models, and are they listed as compatible with my existing equipment?",
+          "Will solar keep charging the battery during a multi-day outage, and which circuits are backed up?",
+          "What permit, inspection and utility approvals are included, and who files them?",
+          "Does my tariff change when storage is added, and can the battery charge from the grid?",
+          "What do the battery warranty terms promise on capacity and years, in writing?"]),
+   "A good installer answers these without pressure. Walk away from same-day-only pricing and from savings charts that hide their assumptions."]),
+ ],
+ "faqs":[
+  ("Do I need more solar panels when I add a battery?","Only if your panels are already fully used in daytime. If you export a lot at midday, that surplus can charge the battery. If you export little, the battery will often sit partly empty unless you add panels or charge from the grid where allowed."),
+  ("Will a battery power my home in an outage?","Only if the system includes transfer equipment that disconnects your home from the grid and a backup panel for chosen circuits. A battery installed only for bill savings may not provide backup. Confirm islanded operation in writing."),
+  ("Can another company add a battery to my system?","Yes. Installers routinely add storage to systems they did not build. Bring your inverter model, array size, utility bill and any system documents to the survey."),
+  ("How long does a battery retrofit take?","The physical installation is often a day or two of work at the panel and battery location, with no roof work in most AC-coupled retrofits. Permits, inspections and utility approval usually take longer than the installation itself."),
+  ("Does adding a battery affect net metering?","It can. Some tariffs treat storage charging and export in specific ways, and adding a battery may require a new interconnection agreement. Ask your utility how added storage is treated on your current rate before you sign.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("Internal Revenue Service (IRS)","https://www.irs.gov/"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"Adding a battery to existing solar is normal work: identify your inverter, size to evenings and backup goals, and get permits, utility rules and warranty terms in writing. Start with our <a href=\"/battery-comparison/\">battery comparison</a> and more <a href=\"/solar-batteries/\">Solar Batteries</a> guides."},
+
+"how-long-does-it-take-to-charge-an-electric-car-at-home": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1617704548623-340376564e68","Blue Tesla electric car parked in front of a Tesla sign on a wall"),
+ "keywords":"how long charge electric car home Level 1 Level 2 miles per hour onboard charger",
+ "intro":["For most drivers, home charging is measured in miles replaced overnight, not in full batteries. A typical Level 2 home charger adds roughly 25 miles of range per hour, so a day of driving comes back in an hour or two, and even a near-empty battery is full by morning. A regular household outlet adds roughly 5 miles per hour, which is slow but sometimes enough.",
+          "Those range-per-hour figures come from the U.S. Department of Energy Alternative Fuels Data Center. Your car, battery size and circuit move the real number, and the math below shows how."],
+ "sections":[
+  ("The one formula behind every charging time",[
+   "Time equals energy needed divided by charging power. Energy is measured in kilowatt-hours and power in kilowatts. A car that needs 30 kWh on a 7.2 kW Level 2 charger takes a little over four hours before losses. Add roughly a tenth for charging losses, because some energy becomes heat; fueleconomy.gov notes wall energy is always a bit more than battery energy gained.",
+   "Two limits apply at once: what the charger can supply and what the car accepts. Level 2 charging is AC power, and the car's onboard charger converts it to DC for the battery. A powerful wall unit cannot push a car past its onboard limit."]),
+  ("Level 1: the regular outlet",[
+   "Level 1 uses a standard 120 volt outlet and the cordset supplied with many cars, typically around 1.2 to 1.9 kW. At roughly 5 miles per hour, a ten-hour night restores about 50 miles. That covers short commutes and most plug-in hybrids easily, and it needs no installation.",
+   "Its limits are real. A large battery taken from low to full can take well over a day, and winter heating loads slow net progress. Level 1 works when daily miles are modest and the car sits plugged in for long stretches."]),
+  ("Level 2: the home standard",[
+   "Level 2 uses 208 or 240 volts, like a dryer circuit. Home units commonly deliver about 7.2 kW, with higher-power units near 11.5 kW where the car and panel allow. At roughly 25 miles per hour, most cars refill from low in about 4 to 10 hours depending on battery size, which is why overnight charging is the normal pattern.",
+   ("table",["Situation","Energy to add","Level 1, about 1.4 kW","Level 2, about 7.2 kW"],[
+     ["40 miles of driving, efficient car","About 12 kWh","About 9 hours","Under 2 hours"],
+     ["Half of a 60 kWh battery","30 kWh","About a day","About 4 to 5 hours"],
+     ["Near-empty 80 kWh battery","About 72 kWh","Two days or more","About 10 hours"]]),
+   "Times are worked examples before losses. Your car's efficiency in kilowatt-hours per 100 miles, listed at fueleconomy.gov, converts miles to energy for your model."]),
+  ("What slows charging down",[
+   "Cold batteries charge more slowly and accept regenerative braking less freely, one reason winter range falls; our guide to <a href=\"/articles/why-electric-cars-lose-range-in-winter/\">winter EV range loss</a> covers the fixes, starting with preconditioning while plugged in. Charging also slows near full, which matters for DC fast charging on trips far more than at home.",
+   "Electrical limits matter too. A Level 2 unit needs a dedicated circuit sized by an electrician under the National Electrical Code, and older panels may need load management or an upgrade. Get the circuit work quoted in writing, like any solar work."]),
+  ("Charging from your own solar",[
+   "Home charging pairs well with rooftop solar because the car is a large, flexible load. Charging while panels produce uses your own energy directly; charging overnight uses the grid unless you have storage. Our explainer on <a href=\"/articles/can-solar-panels-charge-an-electric-car/\">charging an EV with solar panels</a> sizes that honestly, and smart chargers can follow solar output or time-of-use prices where utilities offer them."]),
+ ],
+ "faqs":[
+  ("How many miles per hour does a home charger add?","About 5 miles per hour on Level 1 and about 25 miles per hour on a typical Level 2 unit, per the Department of Energy. Efficient cars gain more miles per kilowatt-hour, and powerful Level 2 units with cars that accept them gain more."),
+  ("Do I need to charge to full every night?","No. Most drivers replace only the miles they drove. Many manufacturers also suggest daily charge limits below full for battery longevity; follow your owner's manual."),
+  ("Is Level 1 charging enough?","If you drive under about 40 miles a day and park at home for ten hours or more, often yes. Long commutes, large batteries and cold climates push most owners to Level 2."),
+  ("Why is my Level 2 charging slower than the box rating?","The car's onboard charger may accept less than the wall unit supplies, the unit may be set to a lower current for your circuit, or the battery may be cold or nearly full. Check the car's charge limit setting first."),
+  ("How long does DC fast charging take?","On road trips, DC fast chargers can add roughly 100 to 200 miles or more in 30 minutes for cars that accept high power, per the Department of Energy. It is a travel tool, not a home option.")],
+ "refs":[("U.S. Department of Energy, Alternative Fuels Data Center","https://afdc.energy.gov/"),("FuelEconomy.gov, U.S. Department of Energy and EPA","https://www.fueleconomy.gov/"),("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office")],
+ "conclusion":"Divide energy needed by accepted power and the mystery disappears: Level 1 suits light daily miles, Level 2 refills almost anything overnight. Match the charger to your miles and panel, then explore more <a href=\"/solar-vehicles/\">Solar Vehicles</a> coverage, including <a href=\"/articles/can-solar-panels-charge-an-electric-car/\">solar EV charging</a>."},
+
+"solar-phone-chargers-explained": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1583863788434-e58a36330cf0","White phone charger brick and coiled cable on a light surface"),
+ "keywords":"solar phone charger folding panel USB watts watt hours power bank",
+ "intro":["A solar phone charger is a small folding panel with a USB port. It has no meaningful storage of its own: sunlight becomes phone charge only while the sun shines. In strong sun a decent panel charges a modern phone in a few hours. In cloud, shade or lying flat, it can take most of a day or fail to keep up at all.",
+          "The surprise for most buyers is that the panel rating is rarely the limit. The USB port is. Understanding watt-hours and port limits turns marketing watts into honest expectations."],
+ "sections":[
+  ("Watt-hours: the unit that decides time",[
+   "Phone batteries hold roughly 15 to 20 watt-hours. Charging time is energy divided by power, plus losses. If 8 watts actually reach the phone, a 16 watt-hour battery needs about two hours of that steady power, and real sun is rarely steady. That is why honest answers are ranges tied to conditions, not single numbers.",
+   "Power banks are bigger targets. A 10,000 milliamp-hour bank stores about 37 watt-hours, so the same panel needs roughly twice as long to fill it as to charge a phone. Our guide to <a href=\"/articles/solar-power-banks-explained/\">solar power banks</a> explains the milliamp-hour trap in detail."]),
+  ("The USB port ceiling",[
+   "Many folding panels feed a 5 volt USB port. At 2.4 amps that port cannot pass more than 12 watts, whether the panel is rated 20 watts or 40. USB-C ports with higher negotiated power raise the ceiling, but only if the phone and cable support it. Read the port specification, not just the panel watts on the box.",
+   ("table",["Panel rating","What usually limits you","Realistic phone charge in strong sun"],[
+     ["About 10 W","The panel itself","Roughly 3 to 5 hours"],
+     ["About 20 W","Often the USB port","Roughly 2 to 3 hours"],
+     ["About 28 W and up","Port limit and phone acceptance","Roughly 2 to 3 hours, better in weak sun"]]),
+   "These are worked ranges with the assumptions above, not test results for any product. A larger panel still helps on cloudy days and for filling power banks, where the port ceiling binds less."]),
+  ("Why real output falls short of the rating",[
+   "Panel ratings assume strong, direct sun at a good angle. Lay the panel flat, tilt it away from the sun, or let a shadow cross part of it, and output drops sharply. Heat, haze and short winter days cut it further. Aiming the panel at the sun and re-aiming every hour or so is free performance.",
+   "Phones also protect themselves. If input power flickers as clouds pass, some phones repeatedly restart charging or slow down. Charging a power bank from the panel, then the phone from the bank in shade, avoids both the flicker and the heat of a phone baking beside the panel."]),
+  ("Solar charger, solar power bank, or both?",[
+   "A power bank with a small built-in panel is mostly a power bank; the tiny panel adds a trickle, useful in emergencies, not a refill strategy. A folding panel plus a separate bank is the flexible pair for camping and outages. For a backpack with a panel, see our explainer on <a href=\"/articles/what-is-a-solar-charging-backpack/\">solar charging backpacks</a>, and for larger portable panels, the <a href=\"/articles/portable-solar-panels-buying-guide/\">portable panels buying guide</a>."]),
+  ("Buying checklist",[
+   ("ul",["Port type and maximum output in watts, stated by the manufacturer",
+          "Panel rating with test conditions, and folded size and weight you will actually carry",
+          "Cable quality and a spare cable, because cables fail before panels do",
+          "Water resistance rating for outdoor use, and a warranty with a real contact route",
+          "No built-in battery claims that confuse panel watts with stored watt-hours"])]),
+ ],
+ "faqs":[
+  ("How long does a solar charger take to charge a phone?","In strong, direct sun, roughly 2 to 3 hours with a panel around 20 watts or more, and 3 to 5 hours with a 10 watt panel, for a typical phone battery. Cloud and poor aiming can double those times."),
+  ("Will a solar phone charger work on a cloudy day?","It produces some power, but far less. Heavy overcast can drop output to a trickle that barely offsets the phone's own use. Treat cloudy charging as emergency top-up, not a plan."),
+  ("Can a solar charger damage my phone?","A regulated USB output from a reputable maker should not. The bigger risks are heat from leaving the phone in direct sun and poor-quality cables. Charge a power bank in the sun and the phone in shade where you can."),
+  ("What watt solar charger do I need?","For phone-only use in good sun, about 20 watts of panel with a port that can deliver at least 10 to 12 watts is a sensible floor. For power banks or weak sun, larger panels earn their weight."),
+  ("Is a solar power bank better than a solar charger?","They solve different problems. The bank stores energy for night and cloud; the panel makes energy in sun. The pair together beats either alone for trips and outages.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"Judge solar phone chargers by watt-hours, port limits and sun conditions, not box watts. A roughly 20 watt folding panel plus a power bank covers most trips and outages honestly. Explore more <a href=\"/solar-products/\">Solar Products</a> guides before you buy."},
+
+"how-do-solar-pool-heaters-work": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1572331165267-854da2b10ccc","Outdoor swimming pool with lounge chairs and umbrellas at sunset"),
+ "keywords":"solar pool heater unglazed glazed collector sizing pool cover heat pump",
+ "intro":["A solar pool heater does not make electricity. It moves pool water through dark collectors warmed by the sun and returns it a few degrees warmer, pass after pass, until the pool reaches a comfortable temperature. It is one of the simplest solar systems on a house, and one of the easiest to oversell.",
+          "The Department of Energy lists four main parts: a solar collector, a filter, a pump and a flow control valve. Your existing pool pump and filter usually do their normal jobs; the heater adds collectors and a valve that decides when water takes the sunny detour."],
+ "sections":[
+  ("The loop, step by step",[
+   "The pump draws water from the pool and pushes it through the filter. A diverting valve then sends it either straight back to the pool or up through the collectors, where sunlight warms it in narrow channels. A controller compares collector and pool temperatures and circulates through the collectors only when they are meaningfully warmer, so the system does not cool the pool on a cold, windy afternoon.",
+   "At night in hot climates the same loop can even cool an overheated pool by circulating through the collectors after dark, a trick the Department of Energy notes in its guidance."]),
+  ("Unglazed vs glazed collectors",[
+   "Unglazed collectors are mats of heavy-duty rubber or plastic treated against ultraviolet light, with no glass cover. They are the usual pool choice: lower cost, and well matched to warming water a modest amount above air temperature during swimming season. Glazed collectors put copper tubing on an aluminum plate under tempered glass, hold heat better in cold air, and cost more; they can also serve domestic hot water, covered in our <a href=\"/articles/how-do-solar-water-heaters-work/\">solar water heaters guide</a>.",
+   "Both types need freeze protection where temperatures fall below freezing while the system holds water. Drain-back design and controller settings are installer questions to get in writing."]),
+  ("Sizing: collector area against pool surface",[
+   "Pool heating is an area game. Guidance commonly sizes unglazed collector area at roughly half to all of the pool water surface area, with the upper end for cooler, windier sites or longer seasons. A small collector on a large pool disappoints no matter how sunny the brochure photograph is.",
+   "Roof direction, tilt and shade apply here just as they do to panels. Ground racks are an option where the roof is wrong, at the cost of yard space and longer pipe runs."]),
+  ("The cover is half the system",[
+   "An uncovered pool loses most of its heat at the surface, through evaporation and night radiation. A cover, used whenever the pool is idle, often extends the season more cheaply than extra collectors. Any quote that sizes collectors without asking about a cover is sizing half a system.",
+   "This is also where comparisons with heat pumps belong. A heat pump pool heater works on demand and in cloud, using electricity; solar works when the sun does, with no fuel cost beyond pumping. Our <a href=\"/articles/solar-water-heater-vs-heat-pump-water-heater/\">solar vs heat pump water heater</a> comparison explains the underlying trade-off."]),
+  ("Costs and claims: check the date",[
+   "Older Department of Energy guidance quoted installed cost and payback ranges that many websites still repeat as if current. Prices, labor and energy costs have moved since those figures were published. Treat any cost or payback number without a date and source as advertising, get local written quotes, and ask what season length and target temperature the estimate assumes."]),
+ ],
+ "faqs":[
+  ("How warm will a solar pool heater make my pool?","It depends on collector area, sun, wind and cover use. Properly sized systems commonly extend the swimming season and hold comfortable temperatures in sunny weather, but they heat gradually over days, not on demand before a party."),
+  ("Does a solar pool heater need electricity?","The collectors make heat, not electricity. The pool pump and controls use electricity, as they already do for filtration. There is no inverter or battery in a standard system."),
+  ("How big should the collectors be?","A common rule is unglazed collector area of roughly half to all of the pool surface area, more for cooler or windier sites. Your installer should show the sizing basis for your pool and season."),
+  ("Can it heat the pool in winter?","Unglazed collectors are swimming-season equipment in most climates and need freeze protection. Glazed collectors and heat pumps handle colder conditions better. Be skeptical of year-round promises without local references."),
+  ("Solar or heat pump for pool heating?","Choose solar for low running cost and season extension where roof or ground space fits enough collectors. Choose a heat pump for on-demand heating and cloudy or cold weather, accepting electricity cost. A cover helps either choice.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("ENERGY STAR","https://www.energystar.gov/"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"Size collectors to the pool surface, insist on a cover in the plan, and date-check every cost claim. Done that way, solar pool heating is simple, quiet and cheap to run. Browse more <a href=\"/solar-appliances/\">Solar Appliances</a> coverage for the rest of the home."},
+
+"microinverters-vs-string-inverters-vs-power-optimizers": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1518770660439-4636190af475","Close-up of a computer circuit board with chips and capacitors"),
+ "keywords":"microinverter string inverter power optimizer MLPE shade monitoring rapid shutdown",
+ "intro":["Every solar system needs an inverter to turn panel DC into the AC your home uses. The choice is where that conversion happens: once, centrally, for a string of panels; at every panel; or panel by panel for optimization with one central inverter. Your roof, shade and battery plans should decide, not brand loyalty.",
+          "Microinverters and power optimizers together are called module-level power electronics. They cost more than a basic string inverter and buy panel-level behavior. Whether that behavior is worth paying for depends on the roof in front of you."],
+ "sections":[
+  ("String inverters: simple and lowest cost",[
+   "Panels wired in series feed one central inverter, usually on a wall near the electrical panel. It is the budget architecture and the easiest to service, because the inverter is one accessible box. Its weakness is mismatch: in a basic string, shade or a fault on one panel drags down its neighbors, and monitoring is at system or string level rather than per panel.",
+   "For a single unshaded roof plane, that weakness may never matter, and the savings are real. String inverters also pair naturally with DC-coupled batteries through hybrid models, as our <a href=\"/articles/ac-coupled-vs-dc-coupled-solar-batteries/\">coupling guide</a> explains."]),
+  ("Microinverters: independence at every panel",[
+   "A small inverter under each panel converts DC to AC on the roof and tracks that panel's best operating point. Shade, dirt or a failure costs one panel's output, monitoring is per panel, and adding panels later is straightforward. There is no single inverter whose failure stops the array.",
+   "The trade-offs are upfront cost, more electronics on a hot roof, and roof access when one unit needs replacement. Because power arrives as AC, batteries for microinverter systems are AC-coupled."]),
+  ("Power optimizers: the middle path",[
+   "An optimizer at each panel conditions its DC output and reports panel-level data, while a central string inverter does the conversion. You get most of the shade and monitoring benefit with one main inverter to service, at a cost between the other two.",
+   "The central inverter remains a single point of failure and a likely replacement item during the system's life, while optimizers themselves carry long warranties from major makers. Read both warranty documents, not the brochure summary."]),
+  ("Side by side",[
+   ("table",["Factor","String inverter","Power optimizers","Microinverters"],[
+     ["Shade behavior","String limited by weakest panel","Per-panel optimization","Fully independent panels"],
+     ["Monitoring","System or string level","Per panel","Per panel"],
+     ["Single point of failure","Yes, the inverter","Yes, the central inverter","No, distributed"],
+     ["Expansion","Limited by inverter sizing","Moderate","Easiest"],
+     ["Battery route","Hybrid DC or AC","Usually hybrid or AC","AC-coupled"],
+     ["Best for","Simple unshaded roofs","Moderate shade, battery plans","Complex or shaded roofs"]]),
+   "Warranty lengths and prices vary by model and market, so compare written quotes for the same array. A premium architecture on an unshaded roof buys little; a basic string under trees can lose energy every day. Our guide to <a href=\"/articles/roof-orientation-tilt-and-shading/\">orientation, tilt and shading</a> helps you judge your roof honestly."]),
+  ("Safety and code, briefly",[
+   "Modern electrical code requires rapid shutdown so firefighters can de-energize rooftop conductors. All three architectures can comply: microinverters inherently, optimizers through built-in functions, and string systems with added shutdown devices. Ask which equipment provides it in your quote and confirm it is in the price, using our <a href=\"/articles/how-to-read-a-solar-quote/\">quote checklist</a>."]),
+ ],
+ "faqs":[
+  ("Which inverter is best for a shaded roof?","Microinverters or power optimizers, because each panel operates independently and shade losses stay local. On a simple unshaded plane, a string inverter usually delivers similar energy for less money."),
+  ("Do microinverters last longer than string inverters?","Microinverters and optimizers commonly carry longer manufacturer warranties than string inverters, but a string inverter is cheaper and easier to replace. Compare the actual warranty documents and replacement cost in your quotes."),
+  ("Can I add panels later?","Easiest with microinverters, possible with optimizers within inverter limits, and most constrained with a string inverter sized for the original array. Tell your designer about expansion plans now."),
+  ("Which works best with a battery?","Hybrid string inverters suit DC-coupled batteries; microinverter systems use AC-coupled batteries; optimizers work with either depending on the central inverter. Decide storage plans before inverter architecture."),
+  ("What is module-level power electronics?","The umbrella term for microinverters and power optimizers: electronics at each panel that optimize, monitor or convert that panel's output individually.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"Let the roof decide: string for simple and sunny, module-level electronics for shade and complexity, and battery plans settled before architecture. Explore more <a href=\"/solar-technology/\">Solar Technology</a> explainers and compare installers with our <a href=\"/articles/how-to-choose-a-solar-installer/\">installer guide</a>."},
+
+"how-does-hydropower-work": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1433086966358-54859d0ed716","Waterfall flowing under a bridge in a green forest gorge"),
+ "keywords":"how hydropower works impoundment diversion pumped storage head flow turbine",
+ "intro":["Hydropower turns moving water into electricity. Water flows through a channel called a penstock, pushes turbine blades, and the spinning turbine drives a generator. The sun drives the water cycle that refills rivers and reservoirs, which is why hydro sits comfortably in a solar publication: it is stored sunlight, delivered by gravity.",
+          "Two numbers decide how much power a site can make. Head is the vertical fall of the water, and flow is how much water moves. Double either one and, all else equal, you roughly double the power."],
+ "sections":[
+  ("The three types of hydropower plants",[
+   "The U.S. Department of Energy lists three facility types. Impoundment plants use a dam to store river water in a reservoir and release it through turbines as needed; this is the most common large type. Diversion, or run-of-river, plants channel part of a river through a canal or penstock to use the natural fall of the riverbed, with little storage. Pumped storage, covered below, stores energy rather than generating it net.",
+   "Small systems exist too, from community projects to micro hydro on streams and irrigation canals, where existing water infrastructure does part of the work."]),
+  ("Pumped storage: hydro as a giant battery",[
+   "A pumped storage facility has two reservoirs at different elevations. When electricity is plentiful and cheap, it pumps water uphill. When demand peaks, it releases the water back down through turbines. The Department of Energy describes it as working like a giant battery, storing energy from solar, wind and other sources for later use.",
+   "It loses some energy in the round trip, as every storage technology does. Its value is scale and duration: it can shift large amounts of midday solar into the evening, complementing the home batteries in our <a href=\"/articles/how-do-home-battery-backup-systems-work/\">battery backup guide</a> at grid scale."]),
+  ("Why hydro pairs well with solar",[
+   "Solar output follows the sun; reservoir hydro can be dispatched when operators choose, within water and environmental limits. Together they cover each other's weak hours better than either alone, which is the same logic behind <a href=\"/articles/hybrid-solar-and-storage-systems/\">hybrid solar and storage systems</a> and <a href=\"/articles/microgrids-explained/\">microgrids</a>, at national scale.",
+   "Run-of-river plants are less flexible, because output follows the river. Drought cuts generation at any plant that depends on inflow, a limit worth naming in dry years."]),
+  ("Honest trade-offs",[
+   "Dams flood land, change water temperature and sediment flow, and can block fish migration. Modern projects add fish passage and environmental flow rules, but they do not erase the impact. Reservoirs also lose water to evaporation and slowly fill with sediment over decades.",
+   "Balanced against that, hydro plants run for generations with no fuel cost and no air pollution in operation, and they provide flood control, water supply and recreation at many sites. Honest energy education holds both halves at once, as our <a href=\"/articles/solar-vs-wind-energy/\">solar vs wind comparison</a> tries to do for those technologies."]),
+ ],
+ "faqs":[
+  ("Is hydropower renewable?","Yes. The water cycle, driven by the sun, refills rivers and reservoirs. Individual projects still carry environmental trade-offs, and drought can reduce output in a given year."),
+  ("What is head in hydropower?","Head is the vertical distance water falls from the reservoir surface to the turbine. Together with flow rate, it determines available power."),
+  ("How does pumped storage act like a battery?","It uses surplus electricity to pump water to an upper reservoir, storing energy as height, then releases the water through turbines when power is needed. It stores energy; it does not create it net."),
+  ("Does hydropower work at night?","Impoundment and pumped storage plants can generate at night from stored water, which is exactly why they complement solar. Run-of-river output depends on the river's flow at the time."),
+  ("What is micro hydropower?","Small-scale generation, often defined at 100 kilowatts or less, using streams, canals or existing water infrastructure. Permits and water rights still apply.")],
+ "refs":[("U.S. Department of Energy: Types of Hydropower Plants","https://www.energy.gov/cmei/water/types-hydropower-plants"),("U.S. Energy Information Administration: Hydropower","https://www.eia.gov/kids/energy-sources/hydropower/")],
+ "conclusion":"Head and flow make the power, reservoirs make the timing, and pumped storage makes hydro solar's grid-scale partner. Explore more <a href=\"/renewable-energy/\">Renewable Energy</a> coverage, including <a href=\"/articles/geothermal-energy-basics/\">geothermal basics</a>."},
+
+"how-to-read-a-solar-quote": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1454165804606-c3d57bc86b40","People reviewing documents and laptops together at a table"),
+ "keywords":"read solar quote price per watt production estimate assumptions red flags checklist",
+ "intro":["A solar quote is four documents wearing one coat: an equipment list, a labor and permitting price, a financing offer and a forecast of future electricity. Sales presentations blend them into one monthly number. Your job is to separate them again, because each part can hide a different problem.",
+          "You do not need a benchmark price from the internet, which ages quickly. You need a method that works at any market price: price per watt, named equipment, stated assumptions and total financing cost."],
+ "sections":[
+  ("Start with price per watt",[
+   "Divide the gross cash price by the system size in DC watts. A 9,500 watt system quoted at 28,500 dollars is 3.00 dollars per watt. That single figure makes differently sized proposals comparable, provided you use the cash price before incentives and before financing, and the DC size rather than the inverter's AC rating.",
+   "Ask what the price includes. Electrical panel upgrades, roof work, trenching and monitoring subscriptions are common exclusions that make a cheap quote expensive later. Our guide to <a href=\"/articles/how-much-do-solar-panels-cost-in-the-usa/\">solar panel costs</a> explains the cost drivers behind the number."]),
+  ("Equipment lines must name models",[
+   "A real proposal names panel make, model and wattage, inverter type and model, mounting system and any battery model. Brand-only lines let an installer substitute cheaper equipment after signing. Check the panel datasheet for rated efficiency and the performance warranty, and the inverter choice against our <a href=\"/articles/microinverters-vs-string-inverters-vs-power-optimizers/\">inverter comparison</a>.",
+   "There are usually three warranties: panel product, panel performance over decades, and the installer's workmanship warranty. Read who honors each one and what happens if the installer closes."]),
+  ("Test the production and savings forecast",[
+   "Every quote promises first-year kilowatt-hours. Divide by system size to get production per kilowatt, and compare quotes for the same roof: if one promises far more per kilowatt, its assumptions differ. Ask which design tool modeled it, what shade measurement was taken, and what system losses were assumed. You can sanity-check with PVWatts, the free estimator from the National Renewable Energy Laboratory.",
+   "Savings forecasts add three more assumptions: your electricity rate, what exported energy earns, and how fast rates rise. Ask for all three in writing. A projection that needs steep yearly rate increases forever is selling the chart, not the system. Our explainer on <a href=\"/articles/how-solar-savings-are-calculated/\">how solar savings are calculated</a> shows the math with assumptions exposed."]),
+  ("Incentives and financing: verify both",[
+   "If a proposal subtracts an incentive, it should name the program. Federal and state rules change, and eligibility depends on dates and ownership. Verify current rules at the IRS and your state energy office before counting any credit, and be wary of loan payments sized around money that may not arrive.",
+   "For loans, compare total cost: amount financed, interest rate, term, fees and total of payments. A loan price well above the cash price usually hides a dealer fee. Monthly payment alone is the easiest number to manipulate and the least informative."]),
+  ("Red flags that mean stop",[
+   ("ul",["A price that expires today, or pressure to sign before reading",
+          "A monthly payment with no total contract price",
+          "Unnamed equipment or equipment to be determined later",
+          "Savings built on unnamed incentives or extreme rate escalation",
+          "No production estimate basis, and no written production guarantee terms",
+          "Cancellation rights and cooling-off periods missing from the contract"]),
+   "Get at least three written quotes for the same scope, and use our <a href=\"/articles/how-to-choose-a-solar-installer/\">installer guide</a> for licensing and reference checks before you choose."]),
+ ],
+ "faqs":[
+  ("What is a fair solar price per watt?","It varies by region, roof and equipment, and published benchmarks age fast. Compute price per watt for several local quotes on the same scope; a quote far from the others, in either direction, owes you an explanation of what is included."),
+  ("Why do solar quotes differ so much?","System size, equipment tier, roof complexity, electrical work, financing fees and forecast assumptions all differ. Separating equipment, labor, financing and forecast usually explains the gap."),
+  ("What should a solar quote include?","Named equipment models, system size in kW DC and AC, gross cash price and price per watt, first-year production estimate with its basis, warranties, permit and interconnection handling, exclusions, and full financing terms if borrowed."),
+  ("How do I check a production estimate?","Divide promised kilowatt-hours by system kilowatts and compare across quotes, then run your address in PVWatts with your roof direction and tilt. Large gaps mean different shade or loss assumptions; ask which."),
+  ("Should I compare monthly payments?","Only after comparing total cost. A lower payment can come from a longer term, a larger financed amount or a dealer fee. Total of payments and cash price per watt tell the truth.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("Internal Revenue Service (IRS)","https://www.irs.gov/"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"Separate equipment, labor, financing and forecast; compute price per watt; demand assumptions in writing. That method protects you at any market price. Test numbers in our <a href=\"/calculators/\">calculators</a> and browse more <a href=\"/solar-guides/\">Solar Guides</a> before signing."},
+
+"who-invented-the-solar-panel": {
+ "date":"December 31, 2026","iso":"2026-12-31",
+ "photo":("photo-1566093097221-ac2335b09e70","Close-up of blue solar panels tilted toward the sun beside green trees"),
+ "keywords":"who invented solar panel Becquerel Fritts Bell Labs 1954 photovoltaic effect history",
+ "intro":["Ask who invented the solar panel and you will get several correct answers, because it was not invented in one moment. The honest answer has three steps: a French physicist found the effect, an American inventor built the first cells, and a Bell Labs team in New Jersey made the first practical silicon cell.",
+          "Each step deserves its name and date, and the sources are good enough that we can give them without legend. Where sources disagree, this article says so."],
+ "sections":[
+  ("1839: Becquerel discovers the effect",[
+   "Alexandre-Edmond Becquerel, working with metal electrodes in an electrolyte solution, noticed that light produced small electric currents. He had found the photovoltaic effect, the physical basis of every solar cell, though neither he nor anyone else could yet build a useful device from it. The American Physical Society history of the solar cell starts the story here.",
+   "Later in the century, researchers showed that solid materials such as selenium also responded to light, moving the effect out of liquid cells and toward devices."]),
+  ("1883: Fritts builds the first cells",[
+   "American inventor Charles Fritts described the first solar cells made from selenium wafers, coated with a thin layer of gold. They converted less than 1 percent of sunlight into electricity, far too little for practical power, but they proved a solid device could generate current from light with no moving parts.",
+   "If the question is who made the first solar cell of any kind, Fritts is the usual answer. Selenium cells found niche uses, such as light meters, while the search for an efficient material continued."]),
+  ("1954: Bell Labs makes it practical",[
+   "At Bell Telephone Laboratories in Murray Hill, New Jersey, Daryl Chapin needed a power source for telephone equipment in humid remote locations where dry batteries degraded quickly. Physicist Gerald Pearson and chemist Calvin Fuller were working on silicon semiconductors, and together the three built a silicon cell that converted enough sunlight to run everyday electrical equipment. Bell Labs announced it on April 25, 1954, demonstrating a small solar-powered Ferris wheel and a radio transmitter.",
+   "Sources differ on the exact efficiency: the Department of Energy timeline describes early cells around 4 percent improving toward 11 percent, while other accounts describe the demonstrated cell at about 6 percent. The safe statement is a few percent, several times better than selenium, and the disagreement is a good reminder to check primary timelines."]),
+  ("Why satellites came first",[
+   "Early silicon cells were expensive, so the first customers were those with no alternative: spacecraft, where sunlight is free and refueling is impossible. Our explainer on <a href=\"/articles/how-does-solar-energy-power-spacecraft/\">solar power for spacecraft</a> follows that path. Manufacturing scale and decades of research then brought costs down to rooftops, the subject of <a href=\"/articles/discoveries-that-changed-solar-energy/\">discoveries that changed solar energy</a>."]),
+ ],
+ "faqs":[
+  ("Who invented solar panels and when?","No single person. Edmond Becquerel discovered the photovoltaic effect in 1839, Charles Fritts built the first selenium cells in 1883, and Daryl Chapin, Calvin Fuller and Gerald Pearson at Bell Labs demonstrated the first practical silicon cell in 1954."),
+  ("What country invented the solar panel?","The effect was discovered in France, and both the first selenium cells and the first practical silicon cell were American work, the latter at Bell Labs in New Jersey."),
+  ("How efficient was the first practical solar cell?","A few percent. Sources describe the 1954 Bell Labs cell between about 4 and 6 percent, with later improvements toward 11 percent in the Department of Energy timeline."),
+  ("Why did solar panels take so long to spread?","Early cells were inefficient and expensive. Spacecraft adopted them first because cost mattered less than reliability; mass manufacturing and research later made rooftop solar practical."),
+  ("What does photovoltaic mean?","Photo means light and voltaic refers to electricity, after Alessandro Volta. Photovoltaic devices convert light directly into electricity in a semiconductor, with no heat engine or moving parts.")],
+ "refs":[("American Physical Society: First Practical Silicon Solar Cell","https://www.aps.org/apsnews/2009/04/bell-labs-silicon-solar-cell"),("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("U.S. Energy Information Administration (EIA)","https://www.eia.gov/")],
+ "conclusion":"Becquerel found the effect, Fritts built the first cells, and Chapin, Fuller and Pearson made solar practical in 1954. Three names, three dates, no legend required. Explore more <a href=\"/did-you-know/\">Did You Know?</a> stories, including <a href=\"/articles/amazing-solar-energy-facts/\">amazing solar energy facts</a>."},
+})
