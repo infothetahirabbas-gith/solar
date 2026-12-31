@@ -179,6 +179,14 @@ RICH_ARTICLES.update({
   ("Size to evenings and outages, not to the array",[
    "A battery earns its keep by covering evening and overnight use, shifting solar you would otherwise export, or carrying chosen loads through an outage. Look at your hourly usage if your utility or monitoring provides it. A home that exports heavily at midday and buys back at night is the classic candidate, especially under time-of-use rates or net billing.",
    "For backup, list the loads that must run: refrigerator, lights, internet, medical devices, a well pump or heating controls. Energy in kilowatt-hours decides how long they run; inverter power in kilowatts decides what can start at once. Our <a href=\"/articles/how-long-will-a-solar-battery-last-in-a-winter-outage/\">winter outage runtime guide</a> works through the math, and the <a href=\"/calculators/\">battery sizer</a> applies it to your numbers."]),
+  ("Retrofit options at a glance",[
+   "Use this table to match your existing system to the usual retrofit path before you request quotes. Local permit, interconnection and export rules vary by country, state and utility, so confirm the rules for your address before signing.",
+   ("table",["Your current system","Usual battery path","What to check first"],[
+    ["Grid-tied string inverter, no backup panel","AC-coupled battery with its own inverter and transfer equipment","Main panel capacity, backup loads panel, utility approval"],
+    ["Hybrid inverter already installed","DC-coupled battery on the hybrid inverter, if the model supports it","Battery compatibility list, firmware, warranty terms"],
+    ["Microinverters on each panel","AC-coupled battery, because panel output is already AC","Monitoring integration and export settings"],
+    ["Off-grid or backup-first system","Battery sized to overnight and outage loads, not array size","Usable kilowatt-hours, inverter surge power, reserve settings"]]),
+   "The cheapest battery on paper can become the expensive option if it needs a panel upgrade or cannot run your backup loads. Compare installed quotes on the same scope."]),
   ("Permits, panel capacity and utility approval",[
    "Adding storage is electrical work. Expect a permit, an inspection, and a new interconnection approval from your utility, because the battery changes how your home interacts with the grid. Some utilities also have rules on whether batteries may charge from the grid or export, and those rules affect value under your tariff.",
    "Older electrical panels may need an upgrade or a backup loads panel so essential circuits can run islanded. That work belongs in the written quote with its own price line, not as a surprise. Our <a href=\"/articles/how-to-read-a-solar-quote/\">quote-reading guide</a> lists the lines to demand."]),
@@ -290,6 +298,13 @@ RICH_ARTICLES.update({
   ("Sizing: collector area against pool surface",[
    "Pool heating is an area game. Guidance commonly sizes unglazed collector area at roughly half to all of the pool water surface area, with the upper end for cooler, windier sites or longer seasons. A small collector on a large pool disappoints no matter how sunny the brochure photograph is.",
    "Roof direction, tilt and shade apply here just as they do to panels. Ground racks are an option where the roof is wrong, at the cost of yard space and longer pipe runs."]),
+  ("Collector choice at a glance",[
+   "Climate decides the collector more than brand does. Unglazed collectors suit warm, seasonal pool heating; glazed collectors hold heat better when air is cold or the season is long.",
+   ("table",["Collector type","Best fit","Watch out for"],[
+    ["Unglazed plastic or rubber mat","Warm climates and summer-only pools","Heat loss on cold, windy days"],
+    ["Glazed flat-plate collector","Cooler climates and longer swimming seasons","Higher cost and freeze protection design"],
+    ["Evacuated tube collector","Cold climates where higher temperatures are needed","Cost, stagnation heat and roof loading"]]),
+   "Size collector area against pool surface and use a cover at night. Without a cover, much of the heat you collected leaves before morning."]),
   ("The cover is half the system",[
    "An uncovered pool loses most of its heat at the surface, through evaporation and night radiation. A cover, used whenever the pool is idle, often extends the season more cheaply than extra collectors. Any quote that sizes collectors without asking about a cover is sizing half a system.",
    "This is also where comparisons with heat pumps belong. A heat pump pool heater works on demand and in cloud, using electricity; solar works when the sun does, with no fuel cost beyond pumping. Our <a href=\"/articles/solar-water-heater-vs-heat-pump-water-heater/\">solar vs heat pump water heater</a> comparison explains the underlying trade-off."]),
@@ -358,6 +373,13 @@ RICH_ARTICLES.update({
   ("Why hydro pairs well with solar",[
    "Solar output follows the sun; reservoir hydro can be dispatched when operators choose, within water and environmental limits. Together they cover each other's weak hours better than either alone, which is the same logic behind <a href=\"/articles/hybrid-solar-and-storage-systems/\">hybrid solar and storage systems</a> and <a href=\"/articles/microgrids-explained/\">microgrids</a>, at national scale.",
    "Run-of-river plants are less flexible, because output follows the river. Drought cuts generation at any plant that depends on inflow, a limit worth naming in dry years."]),
+  ("The three plant types compared",[
+   "Hydropower is not one design. The table below separates the three main types by how they use water and what they are good for.",
+   ("table",["Plant type","How it works","Strength","Limit"],[
+    ["Run-of-river","Uses natural river flow with little or no large reservoir","Lower storage footprint","Output follows river flow and season"],
+    ["Reservoir (impoundment)","Stores water behind a dam and releases it through turbines","Dispatchable power and flood control where designed for it","Land, ecosystem and community impacts"],
+    ["Pumped storage","Pumps water uphill when power is cheap, releases it when demand is high","Grid-scale storage that pairs with solar and wind","Net energy consumer, needs two reservoirs and head"]]),
+   "For solar-heavy grids, pumped storage matters most: it can absorb midday surplus and return power in the evening peak."]),
   ("Honest trade-offs",[
    "Dams flood land, change water temperature and sediment flow, and can block fish migration. Modern projects add fish passage and environmental flow rules, but they do not erase the impact. Reservoirs also lose water to evaporation and slowly fill with sediment over decades.",
    "Balanced against that, hydro plants run for generations with no fuel cost and no air pollution in operation, and they provide flood control, water supply and recreation at many sites. Honest energy education holds both halves at once, as our <a href=\"/articles/solar-vs-wind-energy/\">solar vs wind comparison</a> tries to do for those technologies."]),
@@ -390,6 +412,16 @@ RICH_ARTICLES.update({
   ("Incentives and financing: verify both",[
    "If a proposal subtracts an incentive, it should name the program. Federal and state rules change, and eligibility depends on dates and ownership. Verify current rules at the IRS and your state energy office before counting any credit, and be wary of loan payments sized around money that may not arrive.",
    "For loans, compare total cost: amount financed, interest rate, term, fees and total of payments. A loan price well above the cash price usually hides a dealer fee. Monthly payment alone is the easiest number to manipulate and the least informative."]),
+  ("Quote checklist: line by line",[
+   "This checklist follows United States quote practice, where prices are in dollars and incentives may involve the IRS and state programs. Readers in other countries should apply the same checks with local currency, taxes and incentive rules, never mixed.",
+   ("table",["Quote line","Check to run","Red flag"],[
+    ["Gross cash price","Divide by DC watts to get price per watt","Only a monthly payment is shown"],
+    ["Equipment","Panel, inverter and battery make and model named","Brand only, or to be determined later"],
+    ["Production forecast","Kilowatt-hours per kilowatt compared across quotes and PVWatts","Far higher than rival quotes with no basis stated"],
+    ["Incentives","Program named, eligibility and dates verified","Credit subtracted with no program named"],
+    ["Financing","Total of payments, rate, term and fees compared with cash price","Dealer fee hidden in a higher financed price"],
+    ["Warranties","Product, performance and workmanship holders named","No answer on who honors each warranty"]]),
+   "A quote that survives every row is comparable. A quote that fails a row owes you a written explanation before you sign."]),
   ("Red flags that mean stop",[
    ("ul",["A price that expires today, or pressure to sign before reading",
           "A monthly payment with no total contract price",
@@ -424,6 +456,13 @@ RICH_ARTICLES.update({
   ("1954: Bell Labs makes it practical",[
    "At Bell Telephone Laboratories in Murray Hill, New Jersey, Daryl Chapin needed a power source for telephone equipment in humid remote locations where dry batteries degraded quickly. Physicist Gerald Pearson and chemist Calvin Fuller were working on silicon semiconductors, and together the three built a silicon cell that converted enough sunlight to run everyday electrical equipment. Bell Labs announced it on April 25, 1954, demonstrating a small solar-powered Ferris wheel and a radio transmitter.",
    "Sources differ on the exact efficiency: the Department of Energy timeline describes early cells around 4 percent improving toward 11 percent, while other accounts describe the demonstrated cell at about 6 percent. The safe statement is a few percent, several times better than selenium, and the disagreement is a good reminder to check primary timelines."]),
+  ("The three-step timeline",[
+   "The table below keeps the credit honest: discovery, first device and first practical cell were three different achievements in two countries.",
+   ("table",["Year","Person or team","Place","What changed"],[
+    ["1839","Alexandre-Edmond Becquerel","France","Discovered the photovoltaic effect in an electrolyte cell"],
+    ["1883","Charles Fritts","United States","Built selenium solar cells, under 1 percent efficient"],
+    ["1954","Daryl Chapin, Calvin Fuller and Gerald Pearson","Bell Labs, New Jersey, United States","Demonstrated the first practical silicon solar cell"]]),
+   "Efficiency figures for 1954 differ between sources, from about 4 to 6 percent for the demonstrated cell. The timeline dates and names are the settled part."]),
   ("Why satellites came first",[
    "Early silicon cells were expensive, so the first customers were those with no alternative: spacecraft, where sunlight is free and refueling is impossible. Our explainer on <a href=\"/articles/how-does-solar-energy-power-spacecraft/\">solar power for spacecraft</a> follows that path. Manufacturing scale and decades of research then brought costs down to rooftops, the subject of <a href=\"/articles/discoveries-that-changed-solar-energy/\">discoveries that changed solar energy</a>."]),
  ],
