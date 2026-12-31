@@ -107,10 +107,14 @@ KEYWORD_PHOTOS = [
  ("emerging","drone"),("hybrid","wind-solar"),("clean","wind-hills"),("technology","engineer"),
  ("home","house-modern"),("outdoor","campfire"),("phone","headphones"),("power-banks","headphones"),
 ]
+def photo_filename(key):
+    # Descriptive local filename for a stock photo (correct-all 31 Dec 2026):
+    # served by vercel.json redirect to the verified CDN original.
+    return "/assets/thumbnails/" + re.sub(r"[^a-z0-9]+", "-", PHOTOS[key][1].lower()).strip("-") + ".jpg"
 def photo_img(key, cls="card-img", eager=False, alt=None):
     pid, default_alt = PHOTOS[key]
     loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img class="{cls}" src="https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80" '
+    return (f'<img class="{cls}" src="{photo_filename(key)}" '
             f'alt="{esc(alt or default_alt)}" width="1200" height="675" {loading} decoding="async">')
 def visual_photo(key, alt=None, height=None, eager=False):
     style = f' style="height:{height}px"' if height else ""
@@ -587,18 +591,29 @@ def newest_first(arts):
     return sorted(arts, key=lambda a:(article_date_iso(a),order[a[0]]), reverse=True)
 def arts_in_cat(c): return newest_first([a for a in ARTICLES if a[2]==c])
 def arts_in_sub(c,s): return newest_first([a for a in ARTICLES if a[2]==c and a[3]==s])
-def article_photo_html(a, height=None, eager=False):
+def article_thumb(a):
+    """Descriptive local thumbnail filename for every article (correct-all 31 Dec 2026).
+    Returns (local_path, alt, cdn_destination_or_None). The local path is served by a
+    vercel.json redirect to the verified CDN photo, so filenames and og:image are
+    descriptive and unique per article instead of raw CDN photo IDs."""
     rich = RICH_ARTICLES.get(a[0])
     if rich and rich.get("photo"):
         pid, alt = rich["photo"][:2]
-        src = pid if pid.startswith("/") else f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80"
-        load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
-        style = f' style="height:{height}px"' if height else ""
-        return (f'<div class="visual photo-visual"{style}><img class="card-img" '
-                f'src="{src}" '
-                f'alt="{esc(alt)}" width="1200" height="675" {load} decoding="async"></div>')
-    return visual_photo(pick_photo(a[2], a[3], a[0]),
-                        alt=PHOTOS[pick_photo(a[2], a[3], a[0])][1] + " - " + a[1], height=height)
+        if pid.startswith("/"):
+            return pid, alt, rich.get("photo_src")
+        return f"/assets/thumbnails/{a[0]}.jpg", alt, f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80"
+    key = pick_photo(a[2], a[3], a[0])
+    pid, alt = PHOTOS[key]
+    return (f"/assets/thumbnails/{a[0]}.jpg", alt + " - " + a[1],
+            f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80")
+
+def article_photo_html(a, height=None, eager=False):
+    src, alt, _dest = article_thumb(a)
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    style = f' style="height:{height}px"' if height else ""
+    return (f'<div class="visual photo-visual"{style}><img class="card-img" '
+            f'src="{src}" '
+            f'alt="{esc(alt)}" width="1200" height="675" {load} decoding="async"></div>')
 def reading_time(a):
     rich = RICH_ARTICLES.get(a[0])
     if rich:
@@ -695,7 +710,7 @@ def shell(title, desc, path, body, schema=None, noindex=False, kind="page", keyw
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{og_image or 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80'}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{og_image or BASE + '/assets/thumbnails/solar-panels-in-a-green-field-under-a-partly-cloudy-sky.jpg'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/styles.css">{ld}</head>
 <body><a class="skip" href="#main">Skip to content</a>{header()}<main id="main">{body}</main>{footer()}
 <script src="/assets/app.js" defer></script></body></html>'''
@@ -880,8 +895,7 @@ def build_rich_article(idx,a):
     prevnext += f'<a href="/articles/{prev_a[0]}/">&larr; Previous: {esc(prev_a[1])}</a>' if prev_a else '<span></span>'
     prevnext += f'<a href="/articles/{next_a[0]}/">Next: {esc(next_a[1])} &rarr;</a>' if next_a else '<span></span>'
     prevnext += '</nav>'
-    pid = rich["photo"][0] if rich.get("photo") else None
-    og = (BASE+pid if pid.startswith("/") else f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w=1200&q=80") if pid else None
+    og = BASE + article_thumb(a)[0]
     credit = f'<p class="photo-credit">{esc(rich["photo"][2])}</p>' if rich.get("photo") and len(rich["photo"])>2 else "" 
     body = f'''{crumbs([(cat_name(cat),f"/{cat}/"),(sub_name(cat,sub),f"/{cat}/{sub}/"),(title,None)])}
 <div class="wrap"><div class="article-layout"><article class="prose">
@@ -950,7 +964,7 @@ def build_articles():
 <span class="tag">{esc(cat_name(cat))}</span> <span class="tag">{esc(sub_name(cat,sub))}</span>
 <h1>{esc(title)}</h1><p class="lede serif">{esc(desc)}</p>
 <p class="meta">By <a href="/authors/">Solar Discovery Editorial Team</a> &middot; Published {TODAY} &middot; {reading_time(a)} min read</p>
-{visual_photo(pick_photo(cat, sub, slug), alt=PHOTOS[pick_photo(cat, sub, slug)][1] + " - " + title, height=320, eager=True)}
+{article_photo_html(a, height=320, eager=True)}
 <h2 id="overview">Overview</h2><p>{esc(desc)} This guide explains the subject in plain American English, separates what is settled from what depends on your location and equipment, and shows how to check current details with primary sources.</p>
 <p>{esc(points[0])}</p>
 <div class="callout"><strong>Editorial note:</strong> Solar Discovery does not invent statistics, prices, product specifications or reviews. Where a number matters, this article explains how it is derived and where to verify it.</div>
@@ -981,12 +995,14 @@ def build_articles():
         schema = [{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,
                    "author":{"@type":"Organization","name":"Solar Discovery Editorial Team"},
                    "publisher":{"@type":"Organization","name":SITE},"datePublished":"2026-12-26",
+                   "image":BASE+article_thumb(a)[0],
                    "mainEntityOfPage":BASE+path},
                   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
                       {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":ans}} for q,ans in faqs]},
                   breadcrumb_schema([(cat_name(cat),f"/{cat}/"),(sub_name(cat,sub),f"/{cat}/{sub}/"),(title,None)],path)]
         write_page(path, shell(title, desc, path, body, schema=schema, kind="article",
-                               keywords=title+" "+cat_name(cat)+" "+sub_name(cat,sub)))
+                               keywords=title+" "+cat_name(cat)+" "+sub_name(cat,sub),
+                               og_image=BASE+article_thumb(a)[0]))
 
 def calc_page(path,title,desc,form_html,notes):
     body = f'''{crumbs([("Calculators","/calculators/"),(title,None)])}<div class="wrap narrow">
@@ -1253,8 +1269,23 @@ def finalize():
     csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
            "img-src 'self' data: https://images.unsplash.com https://thumb.wikimedia.org; "
            "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'")
-    redirects = [{"source": r["photo"][0], "destination": r["photo_src"], "permanent": False}
-                 for r in RICH_ARTICLES.values() if r.get("photo_src") and r.get("photo", [""])[0].startswith("/assets/thumbnails/")]
+    redirects = []
+    seen_src = set()
+    for a in ARTICLES:
+        src, _alt, dest = article_thumb(a)
+        if dest and src not in seen_src:
+            seen_src.add(src)
+            redirects.append({"source": src, "destination": dest, "permanent": False})
+    for _key, (_pid, _alt) in PHOTOS.items():
+        _src = photo_filename(_key)
+        if _src not in seen_src:
+            seen_src.add(_src)
+            redirects.append({"source": _src,
+                              "destination": f"https://images.unsplash.com/{_pid}?auto=format&fit=crop&w=1200&q=80",
+                              "permanent": False})
+    redirects.append({"source": "/assets/thumbnails/solar-panels-in-a-green-field-under-a-partly-cloudy-sky.jpg",
+                      "destination": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
+                      "permanent": False})
     vercel = {"cleanUrls": True, "trailingSlash": True, "redirects": redirects,
               "headers": [{"source": "/(.*)", "headers": [
                   {"key": "Content-Security-Policy", "value": csp},

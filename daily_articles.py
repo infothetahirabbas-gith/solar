@@ -475,3 +475,94 @@ RICH_ARTICLES.update({
  "refs":[("American Physical Society: First Practical Silicon Solar Cell","https://www.aps.org/apsnews/2009/04/bell-labs-silicon-solar-cell"),("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("U.S. Energy Information Administration (EIA)","https://www.eia.gov/")],
  "conclusion":"Becquerel found the effect, Fritts built the first cells, and Chapin, Fuller and Pearson made solar practical in 1954. Three names, three dates, no legend required. Explore more <a href=\"/did-you-know/\">Did You Know?</a> stories, including <a href=\"/articles/amazing-solar-energy-facts/\">amazing solar energy facts</a>."},
 })
+
+# --- Correct-all batch, 31 Dec 2026 (Tahir order) ---
+# 1) Mandatory tables for the 3 rich articles that had none.
+# 2) Competitor-length expansion of the thinnest rich article
+#    (microinverters, about 517 words; strongest competing guides run far
+#    deeper with shade arithmetic, code locality and buyer checklists).
+# 3) Descriptive local thumbnail filenames for rich articles still on raw
+#    CDN photo IDs (served by vercel.json redirect, see generate.py).
+# Verified data only; illustrative numbers are labelled illustrative.
+
+_TABLE_ADD = {
+ "do-solar-panels-work-in-winter-and-snow": (
+  "Winter situations at a glance",
+  ["Use this table to match what you see on the roof to what it means for production. It describes typical behaviour for a tilted rooftop array in a snowy United States climate; a flat or low-tilt roof holds snow longer, and local conditions always decide.",
+   ("table", ["Situation", "What happens to production", "What to do"], [
+     ["Clear, cold, sunny day", "Panels run efficiently in cold air, but the short day and low sun cap total energy", "Nothing. This is normal winter production"],
+     ["Light dusting of snow", "Output drops while covered, then recovers as the dark glass warms and snow slides or melts", "Wait. A light dusting usually clears itself"],
+     ["Heavy wet snow covering the array", "Production can fall close to zero until the cover sheds", "Wait if the roof is steep; clear only from the ground with a soft roof rake if it is safe"],
+     ["Snow piled at the lower edge", "The bottom row of cells stays shaded after the rest clears", "Clear the lower edge from the ground where reachable; never climb an icy roof"],
+     ["Bright snow on the ground, clear panels", "Reflected light can add a small bonus, especially on tilted or bifacial panels", "Nothing. Enjoy it, but do not budget for it"],
+     ["Spring melt and refreeze", "Meltwater can refreeze at night and stress roof edges and gutters", "Check gutters and look for ice dams; call a roofer, not a solar crew, for roof ice"],
+   ]),
+   "Locality note: in the northern United States and Canada, December and January are normally the lowest production months and June the highest, while in the southern hemisphere the pattern reverses. Size and savings estimates should always use monthly production for your own address, for example from the National Renewable Energy Laboratory PVWatts estimator, rather than a yearly average divided by twelve."]),
+ "what-happens-to-solar-panels-at-end-of-life": (
+  "End-of-life routes compared",
+  ["There are four honest routes for a panel that comes off a roof. Which one applies depends on whether the panel still works, who owns it, and the rules in your state or country.",
+   ("table", ["Route", "Best when", "What is recovered", "Watch out for"], [
+     ["Reuse or resale", "The panel still produces close to its rating and passes inspection", "The whole panel keeps generating", "No manufacturer warranty usually transfers; test before buying used"],
+     ["Manufacturer or installer take-back", "The brand or installer runs a return program in your area", "Panels enter a managed recycling stream", "Programs change; confirm in writing before removal day"],
+     ["Specialist recycling", "Panels are damaged, degraded or being replaced at scale", "Glass, aluminum frame and copper first; cells and silver with advanced processes", "Transport cost can exceed material value for a single rooftop"],
+     ["Approved disposal", "No reuse or recycling route is available and local rules allow it", "Nothing; the panel enters the waste stream", "Some panels can fail hazardous waste tests; state rules differ, so check first"],
+   ]),
+   "Locality note: this article follows United States guidance from the Environmental Protection Agency. The European Union treats photovoltaic panels as electronic waste under its WEEE rules, with producer take-back obligations, and other countries set their own routes. Never assume a rule from one country applies in another; ask your state, council or waste authority which route your panels must take."]),
+ "why-electric-cars-lose-range-in-winter": (
+  "Where the winter miles go, at a glance",
+  ["Four separate losses stack up in cold weather. The table ranks them by how much control you have, because the biggest lever is also the cheapest.",
+   ("table", ["Loss source", "Why it costs range", "Biggest lever you control"], [
+     ["Cabin heating", "Heat comes from the traction battery, unlike waste heat in a fuel car", "Precondition while plugged in; use seat and steering wheel heaters first"],
+     ["Cold battery", "Chemistry slows, usable capacity and charging speed fall until the pack warms", "Keep the car plugged in; schedule departure so the battery warms on grid power"],
+     ["Denser air, winter tires, slush", "More drag and rolling resistance at the same speed", "Correct tire pressures; moderate highway speed on the coldest days"],
+     ["Charging stops in the cold", "A cold pack accepts charge slowly, so stops take longer", "Use the car navigation so the battery preconditions before a fast charger"],
+   ]),
+   "A worked example with illustrative numbers, not a promise for any model: take a car rated at 300 miles (about 480 kilometres) in mild weather. If a cold snap, cabin heat and winter tires together cost an illustrative 25 percent, usable range falls to about 225 miles (about 360 kilometres). Preconditioning on grid power and leaning on seat heaters might recover a meaningful share of the heating portion, which is why two drivers in the same car can report very different winter range. Your own trip computer, over your own routes, is the only figure that matters for planning."]),
+}
+for _slug, (_h, _blocks) in _TABLE_ADD.items():
+    _r = RICH_ARTICLES[_slug]
+    if _h not in [s[0] for s in _r["sections"]]:
+        _r["sections"].append((_h, _blocks))
+
+_EXPAND2 = {
+ "microinverters-vs-string-inverters-vs-power-optimizers": [
+  ("A worked shade example, with the arithmetic shown",
+   ["Shade is where the three architectures separate, so it is worth doing the sums once. The numbers below are illustrative, chosen to show the mechanism, not measured from any roof. Imagine 20 panels that would each make 400 watts in full sun: 8,000 watts in total. Now a chimney shades one panel down to half output, 200 watts, while the other 19 stay in full sun.",
+    "With microinverters or power optimizers, each panel is tracked on its own, so the array makes 19 times 400 plus 200, which is 7,800 watts. You lose the 200 watts the shade actually took. In a basic string without module-level electronics, panels in a series string share one current, so the shaded panel can pull its string down toward its own level. Modern panels have bypass diodes that route around shaded sections, which limits the damage, so real string losses sit somewhere between the tidy best case and the worst case. The honest conclusion is directional: the more partial shade your roof gets, and the more hours it lasts, the more module-level electronics earn their premium. On an unshaded roof, the same arithmetic shows a premium buying almost nothing.",
+    "Ask any installer quoting module-level electronics for a shade analysis of your actual roof, with the assumed shade loss stated in writing. A quote that claims a large shade recovery on a roof with no shade is a quote to walk away from."]),
+  ("Locality: United States code, and why other markets differ",
+   ["This guide is written for the United States, where the National Electrical Code requires rapid shutdown of rooftop solar conductors so firefighters can make a roof safe. The exact code edition and amendments are adopted state by state and city by city, so the rule that applies to your roof is your local adopted code, not a national summary. Microinverters and optimizers provide module-level shutdown as part of how they work; a plain string inverter needs added shutdown devices at the panels, which should appear as a line item in the quote.",
+    "Outside the United States the architecture choice looks similar but the details change: grid voltage and frequency differ, for example 230 volts in the United Kingdom and much of Europe against 120 and 240 volt split-phase service in the United States, and export limits, certification lists and installer rules are set locally. The shade, monitoring and failure-mode logic in this article travels well; prices, warranties, code clauses and approved equipment lists do not. Always compare quotes written for your own market."]),
+  ("Which architecture fits which roof",
+   ["Match the electronics to the roof in front of you, not to a sales script. This decision table summarises the sections above.",
+    ("table", ["Your roof and plans", "Architecture that usually fits", "Why"], [
+      ["Single unshaded plane, no battery planned", "String inverter", "Lowest cost, easy service, shade weakness never triggered"],
+      ["Two or more roof faces, some chimney or tree shade", "Microinverters or optimizers", "Per-panel tracking stops one shaded panel dragging a string"],
+      ["Battery planned now, DC-coupled design", "Hybrid string inverter, with or without optimizers", "One conversion path between panels, battery and home"],
+      ["Battery planned later, or adding panels in stages", "Microinverters", "Panels and AC-coupled storage can be added without resizing a central inverter"],
+      ["Large unshaded array, monitoring valued", "Optimizers plus string inverter", "Panel-level data with one central inverter to service"],
+      ["Very hot roof, difficult roof access", "String inverter where shade allows", "Fewest electronics baking on the roof; service at ground level"],
+    ]),
+    "Before you sign, get five answers in writing: the exact inverter or microinverter model, its warranty length and who honours it, what provides rapid shutdown, whether monitoring is per panel or per system, and what a replacement unit plus labour costs if it fails outside warranty. Those five lines separate a fair quote from a brochure, whichever architecture you choose. Our <a href=\"/articles/how-to-read-a-solar-quote/\">solar quote checklist</a> and <a href=\"/articles/ac-coupled-vs-dc-coupled-solar-batteries/\">battery coupling guide</a> cover the neighbouring decisions."]),
+ ],
+}
+for _slug, _secs in _EXPAND2.items():
+    _r = RICH_ARTICLES[_slug]
+    for _h, _blocks in _secs:
+        if _h not in [s[0] for s in _r["sections"]]:
+            _r["sections"].append((_h, _blocks))
+    for _q, _a in [
+      ("What is inverter clipping, and should I worry about it?",
+       "Clipping happens when panels can make more DC power than the inverter can convert, usually for a short midday window. Installers often size the array slightly larger than the inverter on purpose, because the extra morning, evening and cloudy-day energy outweighs the small midday loss. Ask for the DC to AC ratio in your quote and the estimated clipping loss."),
+      ("Do microinverters keep working in a power outage?",
+       "Not by themselves. Grid-tied inverters of all three types shut down during an outage to protect line workers, a rule called anti-islanding. Keeping power in an outage needs a battery system designed for backup, whichever inverter architecture you choose."),
+    ]:
+        if _q not in [q for q, _ in _r["faqs"]]:
+            _r["faqs"].append((_q, _a))
+
+# Descriptive thumbnail filenames for rich articles still using raw CDN IDs.
+for _slug, _r in RICH_ARTICLES.items():
+    _ph = _r.get("photo")
+    if _ph and not _ph[0].startswith("/"):
+        _r["photo_src"] = f"https://images.unsplash.com/{_ph[0]}?auto=format&fit=crop&w=1200&q=80"
+        _r["photo"] = (f"/assets/thumbnails/{_slug}.jpg", _ph[1]) + tuple(_ph[2:])
