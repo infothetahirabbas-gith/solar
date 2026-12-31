@@ -4,9 +4,9 @@ Last generated: December 26, 2026
 
 ## Built and verified locally
 
-- Pages in sitemap: 186
+- Pages in sitemap: 196
 - Categories: 9; subcategory topic pages: 86
-- Articles: 60 total (50 launch articles plus daily programme articles from December 30, 2026)
+- Articles: 70 total (50 launch articles plus daily programme articles from December 30, 2026)
 - Calculators: 5 working (savings, panel count, battery sizer, daily load, tilt helper)
 - Glossary terms: 50
 - State guides: 8 (CA, TX, FL, AZ, NY, NV, CO, NJ)
