@@ -32,6 +32,4 @@ if(toTop)toTop.addEventListener('click',function(){window.scrollTo({top:0,behavi
 var yr=document.getElementById('year');if(yr)yr.textContent=new Date().getFullYear();
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
  if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){b.textContent='Link copied';});});});
-document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
- var n=f.querySelector('.form-note');if(n)n.textContent='This form is not connected yet, so nothing was sent. See the contact page for status.';});});
 })();
