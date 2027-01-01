@@ -560,6 +560,469 @@ for _slug, _secs in _EXPAND2.items():
         if _q not in [q for q, _ in _r["faqs"]]:
             _r["faqs"].append((_q, _a))
 
+
+# Day 3: January 1, 2027. Spotlight category: Solar Vehicles.
+DAILY_ARTICLES += [
+ ("solar-panel-degradation-explained","Solar Panel Degradation: Output Loss Per Year","solar-energy","efficiency","Solar panels lose a little output each year. NREL reviews put the median near 0.5 percent a year, so plan on slow decline, not sudden failure.",["Degradation is the slow, permanent loss of output from the same sunlight as cells and materials age.","NREL reviews found median rates near 0.5 to 0.6 percent a year for crystalline silicon modules.","Whole systems can lose a little more, because wiring, soiling and mismatch add to module loss.","Heat, moisture and damage speed the loss, so climate and build quality matter in the United States."]),
+ ("lithium-vs-lead-acid-solar-batteries","Lithium vs Lead-Acid Solar Batteries","solar-batteries","comparisons","Lithium batteries usually win for daily solar cycling. They allow deeper discharge and far more cycles, while lead-acid costs less at first.",["Usable capacity matters more than nameplate capacity, because lead-acid should not be drained deeply every day.","A 2022 Pacific Northwest National Laboratory comparison averaged far more cycles for lithium iron phosphate at 80 percent depth of discharge.","Flooded lead-acid needs watering and venting, while sealed types still age faster under deep daily cycling.","Compare cost per usable kilowatt-hour over life, not the sticker price alone."]),
+ ("level-1-vs-level-2-vs-dc-fast-charging","Level 1 vs Level 2 vs DC Fast Charging","solar-vehicles","ev-charging","Level 1 adds about 5 miles of range an hour, Level 2 about 25, and DC fast charging about 100 to 200 plus miles in 30 minutes, per the U.S. DOE.",["Level 1 uses a standard 120 volt outlet and suits short daily driving and plug-in hybrids.","Level 2 uses 240 volts at home and covers most daily driving overnight.","DC fast charging feeds direct current to the battery and is built for road trips, not home garages.","Your car, battery temperature and state of charge decide the real speed every time."]),
+ ("bidirectional-charging-vehicle-to-home-explained","Vehicle-to-Home Charging Explained","solar-vehicles","battery-systems","Bidirectional charging lets some electric cars send power back out. Vehicle-to-home can run a house in an outage, but only with matched hardware.",["Vehicle-to-load powers devices from the car, vehicle-to-home powers the house, and vehicle-to-grid exports to the utility.","The car, the charger and the home wiring must all support the feature, with transfer equipment for safety.","The U.S. Department of Energy described bidirectional charging in January 2025 as demonstration or niche stage.","Check warranty terms in writing before counting on your car as a home battery."]),
+ ("how-do-solar-watches-work","How Do Solar Watches Work?","solar-products","solar-watches","A solar watch turns light into electricity under its dial, stores it in a rechargeable cell, and runs a quartz movement for months in the dark.",["Light passes through a translucent dial or a ring around its edge to reach a thin solar cell.","The cell charges a rechargeable secondary cell, not a disposable battery you swap each year.","Sunlight charges fastest, but ordinary indoor light also adds charge during daily wear.","A dark drawer for years can still harm the cell, so give the watch light regularly."]),
+ ("how-do-solar-ovens-work","How Do Solar Ovens Work?","solar-appliances","ovens","A solar oven gathers sunlight with reflectors, turns it into heat in a dark pot, and traps that heat under glass or a clear cover.",["Box cookers bake and slow cook, panel cookers simmer, and parabolic dishes reach frying heat.","A clear day can push a box oven to 250 degrees Fahrenheit or above, per university guidance.","Plan on roughly twice the normal cooking time, and check food temperature with a thermometer.","Clouds, wind and a low winter sun cut performance, so timing matters in every U.S. state."]),
+ ("thin-film-solar-panels-explained","Thin-Film Solar Panels Explained","solar-technology","thin-film","Thin-film panels deposit a light-absorbing layer only micrometers thick on glass or flexible backing. CdTe leads at utility scale in the United States.",["Cadmium telluride, called CdTe, is the thin-film type made at large volume, mainly for solar farms.","CIGS can flex, which suits some building and portable products, while amorphous silicon serves small devices.","Thin-film modules usually need more area than crystalline silicon for the same watts.","Research cell records are not product ratings, so compare module efficiency on the datasheet."]),
+ ("how-do-wind-turbines-generate-electricity","How Do Wind Turbines Generate Electricity?","renewable-energy","wind","Wind flowing over wing-shaped blades creates lift, spins a rotor, and drives a generator. Gears or direct drive match the speed to the machine.",["Most modern turbines use three blades on a tubular steel tower, facing into the wind.","A gearbox can raise slow rotor speed to generator speed, or a direct-drive generator skips gears.","Yaw motors turn the nacelle into shifting wind, and pitch control limits power in strong wind.","Turbines pair well with solar, because wind often blows when the sun is down."]),
+ ("solar-panel-warranties-explained","Solar Panel Warranties: Product vs Performance","solar-guides","buying-guides","A solar panel carries two maker warranties. The product warranty covers defects, and the performance warranty promises an output floor as it ages.",["The headline year count usually describes performance cover, which is often the longer promise.","Installer workmanship cover is a third promise, from a different company, for the installation itself.","Labor to remove and refit a panel may or may not be included, so read that line closely.","Keep serial numbers, contracts and registration proof, because claims need paperwork."]),
+ ("why-solar-eclipses-cut-solar-power","Why Solar Eclipses Cut Solar Power","did-you-know","solar-facts","An eclipse blocks sunlight for hours across a wide path, so solar output falls fast. Grid operators plan ahead and replace the missing power.",["Totality blocks direct sunlight for only minutes, but partial phases dim panels for over two hours.","On April 8, 2024, 6.5 gigawatts of U.S. utility solar sat in the path of totality, per the EIA.","Gas, hydropower, imports and batteries have covered past eclipse dips in the United States.","Your rooftop system simply makes less power during an eclipse, then recovers on its own."]),
+]
+RICH_ARTICLES.update({
+"solar-panel-degradation-explained": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1635424710928-0544e8512eae","Worker in a high-visibility shirt walking on a shingled roof under a clear blue sky"),
+ "keywords":"solar panel degradation rate output loss per year NREL median warranty",
+ "intro":[
+  "<strong>Quick answer:</strong> solar panels in the United States lose output slowly as they age. Reviews by the National Renewable Energy Laboratory (NREL) found a median degradation rate near 0.5 percent a year for crystalline silicon modules. That is a planning figure, not a promise for any one roof.",
+  "Checked against NREL degradation reviews and U.S. Department of Energy guidance on January 1, 2027. Locality: United States, units in percent, watts and kilowatt-hours."],
+ "sections":[
+  ("What degradation means, and what it does not",[
+   "Degradation is the permanent loss of power from the same sunlight. It is not dirt, shade or a cloudy week. Those cut output for a day and then pass. Degradation stays, because the cells and the materials around them change with age.",
+   "Sunlight, heat, moisture and electrical stress drive the change. Solder joints, the clear encapsulant layer and the backsheet all age too. Good materials slow the process. Poor build quality speeds it up."]),
+  ("The numbers researchers actually found",[
+   "NREL researchers Jordan and Kurtz reviewed nearly 2,000 published degradation rates. The median was 0.5 percent a year, and the mean was 0.8 percent. A later NREL compendium covered more than 11,000 estimates. Crystalline silicon medians sat near 0.5 to 0.6 percent a year.",
+   "Whole systems can lose a little more than modules alone. A 2022 NREL fleet study of commercial and utility systems found a median performance loss of 0.75 percent a year. That figure includes soiling, wiring and mismatch between panels. Home systems may differ, so treat 0.5 to 0.75 percent as a planning range.",
+   ("table",["Source","What was measured","Median loss a year"],[
+     ["NREL review, Jordan and Kurtz","Nearly 2,000 published rates","0.5 percent"],
+     ["NREL compendium, 2016","More than 11,000 estimates, crystalline silicon","0.5 to 0.6 percent"],
+     ["NREL fleet study, 2022","Commercial and utility systems","0.75 percent"],
+     ["NREL fleet study, hotter zones","Systems in hotter climates","0.88 percent"],
+     ["NREL fleet study, cooler zones","Systems in cooler climates","0.48 percent"]]),
+   "The table shows why one number never fits every roof. Climate alone moved the fleet median from 0.48 to 0.88 percent. A Phoenix roof and a Minneapolis roof age under different stress."]),
+  ("A worked example with labelled assumptions",[
+   "Take an illustrative 8 kilowatt rooftop system in its first year. Assume it makes 11,000 kilowatt-hours in year one. Those are round example numbers, not a quote for your home.",
+   "At 0.5 percent loss a year, output in year 25 is about 89 percent of year one. The math is 0.995 raised to the 24th power, which is about 0.887. So year 25 production is near 9,760 kilowatt-hours. At 0.75 percent a year, the factor is about 0.835, or near 9,185 kilowatt-hours.",
+   "The gap between those two paths is about 575 kilowatt-hours in that year. That is why installers should state the degradation rate inside any savings model. Our guide on <a href=\"/articles/how-solar-savings-are-calculated/\">how solar savings are calculated</a> shows where that rate belongs."]),
+  ("What speeds degradation up",[
+   ("ul",["<strong>Heat:</strong> hot cells and hot roofs stress materials faster, which the fleet climate split supports.","<strong>Moisture:</strong> failed seals let water reach cells and metal contacts.","<strong>Damage:</strong> cracked cells, hail strikes and poor handling create weak spots.","<strong>Electrical stress:</strong> voltage-related effects can cut output in some system designs.","<strong>Build quality:</strong> better encapsulant, backsheets and junction boxes age more slowly."]),
+   "None of this means panels fail at year 25. It means output drifts down. Many systems keep working well past their warranty term, at reduced output. The U.S. Department of Energy notes that most systems keep at least 80 percent of initial output for at least 25 years."]),
+  ("Degradation versus a real fault",[
+   "A slow year-on-year drift is normal. A sudden drop is not. Compare the same month across years, because seasons move output far more than degradation does. Check monitoring for one weak panel or string, which points to a fault, not aging.",
+   "Dirt can also fake degradation. Pollen, dust and bird droppings cut light before it reaches the cells. Our <a href=\"/articles/solar-panel-maintenance-guide/\">solar panel maintenance guide</a> covers safe cleaning and inspection. If output stays low after cleaning, ask the installer to test the system."]),
+  ("How warranties use these numbers",[
+   "Performance warranties promise an output floor, not the median research rate. A warranty might allow a larger first-year drop, then a set yearly rate, then a floor at year 25. Read the schedule in the actual document for the exact model.",
+   "Our companion guide, <a href=\"/articles/solar-panel-warranties-explained/\">solar panel warranties explained</a>, separates product cover from performance cover. See also the <a href=\"/solar-energy/efficiency/\">efficiency topic hub</a> and the <a href=\"/calculators/\">solar calculators</a> for planning tools."]),
+ ],
+ "faqs":[
+  ("How much output do solar panels lose each year?","The median research figure is about 0.5 percent a year for crystalline silicon modules, from NREL reviews. Whole systems in a 2022 NREL fleet study lost a median of 0.75 percent a year. Your roof may sit above or below those medians."),
+  ("Do solar panels stop working after 25 years?","No. Twenty-five years is a common warranty term, not an expiry date. Panels keep generating after that, at lower output. Replacement becomes an economic choice, not a forced one."),
+  ("Does heat make solar panels degrade faster?","Yes, hotter climates showed faster loss in NREL fleet data, 0.88 percent a year in hotter zones versus 0.48 percent in cooler zones. Heat also cuts instant efficiency on a hot day, which is a separate effect."),
+  ("Can cleaning reverse degradation?","No. Cleaning removes dirt, which restores light reaching the cells. It cannot reverse aging inside the module. If cleaning restores output, the problem was soiling, not degradation."),
+  ("How can I tell degradation from a fault?","Degradation is slow and even across the system. A sudden drop, or one panel far below its neighbors in monitoring, suggests a fault. Compare the same month across years before judging."),
+  ("What degradation rate should a savings model use?","Ask the installer to state the rate in writing and test the model at 0.5 and 0.75 percent a year. If savings only work at zero degradation, the model is too optimistic."),
+ ],
+ "refs":[("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/"),("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("U.S. Energy Information Administration (EIA)","https://www.eia.gov/")],
+ "conclusion":"Plan on slow decline, near 0.5 percent a year for modules, and judge any savings claim against that drift. Explore more in <a href=\"/solar-energy/\">Solar Energy</a>, including <a href=\"/articles/how-much-electricity-can-a-solar-panel-produce/\">how much electricity a panel can produce</a>.",
+},
+"lithium-vs-lead-acid-solar-batteries": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1609091839311-d5365f9ff1c5","Hand holding a slim teal power bank in dim light"),
+ "keywords":"lithium vs lead acid solar battery usable capacity cycle life depth of discharge",
+ "intro":[
+  "<strong>Quick answer:</strong> for a U.S. home cycling a battery every day, lithium usually lasts far longer than lead-acid. Lead-acid can still fit rare backup or tight budgets. The deciding numbers are usable capacity and cycles, not nameplate size.",
+  "Checked against a 2022 Pacific Northwest National Laboratory comparison and U.S. Department of Energy storage guidance on January 1, 2027. Locality: United States, units in kilowatt-hours and percent."],
+ "sections":[
+  ("Usable capacity beats nameplate capacity",[
+   "Depth of discharge is the share of stored energy you use before recharging. Lead-acid wears fast when drained deeply every day, so owners often use only about half its nameplate energy. Lithium iron phosphate, called LFP, tolerates much deeper daily use.",
+   "That single fact changes every comparison. A 10 kilowatt-hour lead-acid bank used at 50 percent gives about 5 usable kilowatt-hours. A 10 kilowatt-hour LFP bank used at 80 percent gives about 8. Same label, very different service."]),
+  ("What a national lab comparison found",[
+   "Pacific Northwest National Laboratory compared small off-grid storage options in 2022. It averaged vendor ratings at 80 percent depth of discharge. LFP averaged 6,050 cycles. Flooded lead-acid averaged 1,133, gel 989, and AGM about 424.",
+   "Treat those as comparison inputs, not forecasts for a battery you buy. Ratings vary by model, temperature and charge control. The ranking, though, is consistent across studies. Lithium handles deep daily cycling far better.",
+   ("table",["Chemistry","Average cycles at 80 percent depth","At one cycle a day"],[
+     ["Lithium iron phosphate (LFP)","6,050","About 16.6 years of cycles"],
+     ["Flooded lead-acid","1,133","About 3.1 years of cycles"],
+     ["Gel lead-acid","989","About 2.7 years of cycles"],
+     ["AGM lead-acid","About 424","About 1.2 years of cycles"]]),
+   "Calendar aging also applies, so cycle math alone never sets service life. Heat shortens life for both families. A cool, dry, ventilated space helps either chemistry."]),
+  ("A worked sizing example",[
+   "Say your essential loads need an illustrative 6 kilowatt-hours overnight. With LFP at 80 percent usable depth, you need 6 divided by 0.8, which is 7.5 kilowatt-hours of nameplate capacity. With lead-acid at 50 percent, you need 6 divided by 0.5, which is 12 kilowatt-hours.",
+   "Those are teaching numbers with labelled assumptions, not product recommendations. Inverter losses and reserve settings add more. Our <a href=\"/articles/sizing-a-battery-bank-for-solar/\">battery bank sizing guide</a> walks through the full math."]),
+  ("Maintenance, safety and space",[
+   ("ul",["<strong>Flooded lead-acid:</strong> needs distilled water top-ups, venting for hydrogen gas, and terminal care.","<strong>Sealed lead-acid:</strong> AGM and gel skip watering, but still dislike deep daily cycling.","<strong>LFP:</strong> needs a battery management system, correct charge settings, and cold-charge protection.","<strong>Weight:</strong> lead-acid banks are heavy, which matters for floors, trailers and boats.","<strong>Recycling:</strong> lead-acid has a mature U.S. recycling stream, and lithium recycling is growing."]),
+   "Never mix chemistries or old and new batteries in one bank without expert design. Charge voltages differ, and the weakest unit drags the rest down."]),
+  ("When each chemistry makes sense",[
+   "Choose lithium for daily solar self-consumption, off-grid homes, and limited space. Choose lead-acid only where cycling is rare, budget is tight, and you accept earlier replacement. For grid-tied backup that sits full most of the year, calendar life may matter more than cycle life.",
+   "Compare quotes on cost per usable kilowatt-hour over expected life. Include replacement, labor and disposal. See <a href=\"/articles/types-of-solar-batteries-explained/\">types of solar batteries</a>, <a href=\"/articles/what-is-lifepo4-battery-technology/\">LiFePO4 technology</a> and the <a href=\"/battery-comparison/\">battery comparison tool</a>."]),
+ ],
+ "faqs":[
+  ("Which lasts longer, lithium or lead-acid solar batteries?","Lithium, by a wide margin under daily cycling. A 2022 national lab comparison averaged 6,050 cycles for LFP at 80 percent depth of discharge, versus 1,133 for flooded lead-acid."),
+  ("How deep can I discharge a lead-acid battery?","For long life, many owners limit daily use to about 50 percent of nameplate capacity. Deeper use is possible in an emergency, but repeated deep discharge shortens life sharply."),
+  ("Is lead-acid ever the right choice?","Yes, for rare backup, very tight budgets, or places where its recycling stream and simple charging matter. Plan on a larger bank and earlier replacement than lithium."),
+  ("Do lithium batteries need maintenance?","Little routine care, but they need correct charge settings, a working battery management system, and protection from charging below freezing unless the model allows it."),
+  ("Why is usable capacity different from nameplate capacity?","Nameplate is total stored energy. Usable capacity is the share you can use each cycle without harming life. That share is much smaller for lead-acid than for lithium."),
+  ("How should I compare prices fairly?","Divide total cost, including likely replacements, by usable kilowatt-hours delivered over life. Sticker price per nameplate kilowatt-hour favors lead-acid and hides replacement cost."),
+ ],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/"),("U.S. Environmental Protection Agency (EPA)","https://www.epa.gov/")],
+ "conclusion":"Size by usable energy, count cycles honestly, and lithium usually wins for daily solar use in the United States. Explore <a href=\"/solar-batteries/\">Solar Batteries</a> and <a href=\"/articles/how-long-do-solar-batteries-last/\">how long solar batteries last</a>.",
+},
+"level-1-vs-level-2-vs-dc-fast-charging": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1617788138017-80ad40651399","White electric car parked in a bright showroom"),
+ "keywords":"level 1 vs level 2 vs dc fast charging miles per hour DOE AFDC",
+ "intro":[
+  "<strong>Quick answer:</strong> in the United States, Level 1 charging adds about 5 miles of range an hour, Level 2 about 25 miles an hour, and DC fast charging about 100 to 200 plus miles in 30 minutes. Those estimates come from the U.S. Department of Energy Alternative Fuels Data Center.",
+  "Checked against Alternative Fuels Data Center guidance on January 1, 2027. Locality: United States, units in volts, kilowatts and miles."],
+ "sections":[
+  ("The three levels at a glance",[
+   ("table",["Level","Power supply","Range added, DOE estimate","Typical place"],[
+     ["Level 1","120 volt AC outlet, about 1.9 kilowatts","About 5 miles an hour","Any household outlet"],
+     ["Level 2","240 volts at home, 208 volts at many businesses","About 25 miles an hour","Home, workplace, public AC posts"],
+     ["DC fast charging","Direct current from a high-power station, up to 500 kilowatts","About 100 to 200 plus miles in 30 minutes","Public stations on travel routes"]]),
+   "The key difference is where alternating current becomes direct current. Batteries store direct current. In Level 1 and Level 2, the car converts it onboard. In DC fast charging, the station converts it and feeds the battery directly."]),
+  ("Level 1: the outlet you already have",[
+   "Most electric cars include a portable Level 1 cordset. Plug into a standard 120 volt outlet and charge. Eight hours adds roughly 40 miles for a midsize car, per the DOE estimate.",
+   "That suits short commutes, plug-in hybrids, and renters who cannot install equipment. Use a dedicated, undamaged outlet and follow the car manual. Extension cords are a poor idea unless the manual allows a rated one."]),
+  ("Level 2: the everyday workhorse",[
+   "Level 2 runs on 240 volt service at home, like an electric dryer circuit. Many home units deliver about 7.2 kilowatts on a dedicated 40 amp circuit. Public Level 2 often uses 208 volt commercial service, which is a little slower.",
+   "Overnight Level 2 covers most daily driving with room to spare. It also lets you schedule charging for cheaper off-peak hours where your utility offers them. Check panel capacity with a licensed electrician before installing."]),
+  ("DC fast charging: built for road trips",[
+   "DC fast chargers bypass the onboard charger, so power can reach hundreds of kilowatts. Speed still depends on the car. Battery size, temperature and state of charge all limit the rate, and charging slows as the battery fills.",
+   "That is why road-trip stops often target about 80 percent, then move on. The last portion takes longer per mile added. DC fast charging is not a home option, because homes lack the service and equipment it needs."]),
+  ("A worked example for a 40 mile day",[
+   "Take an illustrative driver who covers 40 miles a day in the United States. At the DOE Level 1 estimate of 5 miles an hour, replacing that range takes about 8 hours. At the Level 2 estimate of 25 miles an hour, it takes about 1.6 hours.",
+   "Real results vary with weather, speed and the car itself. Winter driving uses more energy per mile, as our guide on <a href=\"/articles/why-electric-cars-lose-range-in-winter/\">winter EV range loss</a> explains. See also <a href=\"/articles/how-long-does-it-take-to-charge-an-electric-car-at-home/\">home charging times</a> and <a href=\"/solar-vehicles/ev-charging/\">EV charging topics</a>."]),
+  ("Which level do you actually need?",[
+   ("ul",["<strong>Short daily miles, no install rights:</strong> Level 1 may be enough.","<strong>Typical commuting and family use:</strong> Level 2 at home is the comfortable default.","<strong>Long trips:</strong> plan DC fast stops along the route, not at home.","<strong>Solar owners:</strong> daytime Level 2 can soak up rooftop output when the car is home."]),
+   "Charging cost depends on your electricity price and any public network fees. Verify current rates with your utility and the network app, because prices change and vary by state."]),
+ ],
+ "faqs":[
+  ("What is the difference between Level 1, Level 2 and Level 3 charging?","Level 1 uses 120 volts and adds about 5 miles an hour. Level 2 uses 208 to 240 volts and adds about 25 miles an hour. Level 3 is a common nickname for DC fast charging, which adds about 100 to 200 plus miles in 30 minutes, per the DOE."),
+  ("Can I charge an electric car from a normal outlet?","Yes, with the Level 1 cordset most cars include. It is slow, so it fits short daily driving. Use a sound outlet and follow the manual."),
+  ("Is Level 2 worth installing at home?","For most owners who drive daily, yes. It refills a typical day in a couple of hours and enables off-peak scheduling. Get an electrician to check panel capacity first."),
+  ("Why does DC fast charging slow down near full?","The car limits charging power as the battery fills, to protect the cells. That is why charging to about 80 percent is usually the fastest road-trip strategy."),
+  ("Can I install DC fast charging at home?","No, not in any practical sense. It needs high-power equipment and a service connection homes do not have. Level 2 is the home standard."),
+  ("Does fast charging harm the battery?","Occasional DC fast charging is a normal part of EV ownership. Heat and repeated high-power charging add wear, so use home AC charging for daily needs where you can."),
+ ],
+ "refs":[("U.S. Department of Energy, Alternative Fuels Data Center","https://afdc.energy.gov/fuels/electricity-stations"),("FuelEconomy.gov, U.S. Department of Energy and EPA","https://www.fueleconomy.gov/"),("National Highway Traffic Safety Administration (NHTSA)","https://www.nhtsa.gov/")],
+ "conclusion":"Match the level to your miles: Level 1 for light use, Level 2 for daily life, DC fast for the highway. Explore <a href=\"/solar-vehicles/\">Solar Vehicles</a> and <a href=\"/articles/can-solar-panels-charge-an-electric-car/\">charging an EV with solar panels</a>.",
+},
+"bidirectional-charging-vehicle-to-home-explained": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1619767886558-efdc259cde1a","Black sedan driving on a road lined with palm trees"),
+ "keywords":"bidirectional charging vehicle to home V2H V2L V2G DOE backup power",
+ "intro":[
+  "<strong>Quick answer:</strong> bidirectional charging lets a suitably equipped electric car send power back out of its battery. Vehicle-to-home, or V2H, can power a U.S. house during an outage. It works only when the car, charger and home wiring all support it.",
+  "Checked against U.S. Department of Energy vehicle-grid guidance, including its January 2025 assessment, on January 1, 2027. Locality: United States, units in kilowatts and kilowatt-hours."],
+ "sections":[
+  ("V2L, V2H and V2G are different promises",[
+   ("table",["Mode","Where power goes","Extra hardware","Utility approval"],[
+     ["V2L, vehicle-to-load","Devices plugged into the car","Outlets or a charge-port adapter","No"],
+     ["V2H, vehicle-to-home","The home electrical system","Bidirectional charger and transfer equipment","Permit and inspection, rules vary"],
+     ["V2G, vehicle-to-grid","Back to the utility grid","Bidirectional charger and controls","Yes, interconnection agreement"]]),
+   "Marketing often blends these labels. A car with V2L outlets cannot power your house panel. A V2H system cannot export to the grid unless it is approved for V2G. Ask which exact mode a product supports, in writing."]),
+  ("How the power actually flows",[
+   "Batteries store direct current, while homes use alternating current. Something must convert between them in both directions. In many current systems that converter sits in the wall charger. In others it sits in the car.",
+   "For outage use, transfer equipment disconnects the home from the grid first. That protects line workers and lets the system form its own local supply. This is licensed-electrician work with a permit, not a plug-and-play accessory."]),
+  ("How much backup could a car provide?",[
+   "The DOE notes light-duty EV batteries range from roughly 15 to 100 kilowatt-hours. That dwarfs many home batteries. But you will not use all of it, because you still need to drive afterward.",
+   "Worked example with labelled assumptions: reserve half of an illustrative 60 kilowatt-hour battery for driving. That leaves 30 kilowatt-hours for the home. At an average essential load of 1 kilowatt, that is about 30 hours. At 2 kilowatts, about 15 hours. Heating and cooling decide which end you land on."]),
+  ("The honest limits in 2027",[
+   "The DOE January 2025 assessment described U.S. bidirectional charging as demonstration or niche stage. Certified products and business models were still developing. Model support is specific, and some automakers have limited warranty cover for this use.",
+   ("ul",["<strong>Compatibility:</strong> car software, charger model and home panel must match.","<strong>Warranty:</strong> ask the automaker in writing whether V2H use is covered.","<strong>Battery wear:</strong> extra cycling adds degradation, depending on depth and rate.","<strong>Availability:</strong> the car must be home and plugged in when the outage hits.","<strong>Solar pairing:</strong> rooftop solar may or may not keep charging during an outage, by design."]),
+   "Compare that with a fixed home battery, which is always home. Our guides on <a href=\"/articles/how-do-home-battery-backup-systems-work/\">home battery backup</a> and <a href=\"/articles/how-does-solar-energy-work-during-a-power-outage/\">solar during outages</a> cover the fixed option."]),
+  ("Questions to ask before buying",[
+   ("ol",["Does my exact car model and year support V2H, or only V2L?","Which charger and transfer equipment does the automaker approve?","What power in kilowatts can it deliver to the home, continuously?","Does warranty cover battery use for home backup?","Can it work with my rooftop solar during an outage?","What permits and utility notices apply at my address?"]),
+   "See the <a href=\"/solar-vehicles/battery-systems/\">battery systems hub</a> and <a href=\"/calculators/\">calculators</a> to size essential loads before spending."]),
+ ],
+ "faqs":[
+  ("Can any electric car power a house?","No. The car must support bidirectional discharge, and it needs a matched bidirectional charger plus transfer equipment. Many cars offer only V2L outlets, which power devices, not the home panel."),
+  ("What is the difference between V2H and V2G?","V2H sends power into your home, often during an outage. V2G exports power to the utility grid, which needs an interconnection agreement and utility approval."),
+  ("How long can a car power a home?","It depends on battery size, the reserve you keep for driving, and home load. An illustrative 30 kilowatt-hours at 1 kilowatt average load lasts about 30 hours."),
+  ("Does vehicle-to-home work with rooftop solar?","Sometimes, if the system is designed for it. Many grid-tied solar systems shut down in an outage. Ask whether the V2H setup can island and accept solar charging."),
+  ("Will V2H void my car warranty?","It can, on some models. The DOE found mixed automaker positions. Get the answer for your exact model in writing before relying on it."),
+  ("Is V2H ready for most U.S. homes?","Not yet. The DOE called it demonstration or niche stage in January 2025. It is real for specific model and charger pairs, but not a universal feature."),
+ ],
+ "refs":[("U.S. Department of Energy, Alternative Fuels Data Center","https://afdc.energy.gov/"),("FuelEconomy.gov, U.S. Department of Energy and EPA","https://www.fueleconomy.gov/"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"V2H is promising backup for the right car and charger pair, but it is not yet a standard home battery. Explore <a href=\"/solar-vehicles/\">Solar Vehicles</a> and <a href=\"/articles/level-1-vs-level-2-vs-dc-fast-charging/\">charging levels explained</a>.",
+},
+"how-do-solar-watches-work": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1524592094714-0f0654e20314","Hand holding an analog wristwatch with a white dial and brown strap"),
+ "keywords":"how do solar watches work light powered rechargeable cell quartz",
+ "intro":[
+  "<strong>Quick answer:</strong> a solar watch is a quartz watch powered by light. A thin solar cell under the dial turns light into electricity, stores it in a rechargeable cell, and runs the movement. Sunlight charges fastest, but indoor light works too.",
+  "Checked against manufacturer light-powered watch guidance on January 1, 2027. Locality: United States, where these watches are sold as low-maintenance everyday timepieces."],
+ "sections":[
+  ("Convert, store, drive: the three steps",[
+   "Light passes through the crystal and a dial made to let light through. Some designs hide the cell in a ring around the dial edge instead. Either way, light reaches a thin photovoltaic cell.",
+   "The cell charges a rechargeable secondary cell. A control circuit prevents overcharging and warns when charge runs low. The quartz movement then runs as usual, counting crystal vibrations and stepping the hands or driving a display."]),
+  ("Why it is not a tiny rooftop panel",[
+   "A watch needs very little power, so a small cell is enough. That is the opposite of a phone, which needs far more energy than a pocket panel can gather. Our guide on <a href=\"/articles/solar-phone-chargers-explained/\">solar phone chargers</a> shows that scale problem.",
+   "Because the load is tiny, stored charge lasts a long time. Many models run for months in darkness on a full charge. Exact reserve depends on the movement and features, so check the manual for your caliber."]),
+  ("Charging in real life",[
+   ("table",["Light source","Charging speed","Practical advice"],[
+     ["Direct sunlight","Fastest","Short sessions top up quickly, avoid extreme heat"],
+     ["Bright window light","Fast","Good weekly habit for a stored watch"],
+     ["Office or home lighting","Slow but useful","Daily wear usually keeps charge healthy"],
+     ["Dark drawer","None","Months of darkness can deep-discharge the cell"]]),
+   "Worked example with labelled assumptions: if a watch holds an illustrative six months of reserve, a two-week trip in a bag uses only a small share. The risk is years in a drawer, not a cloudy week."]),
+  ("Low-charge warnings and power saving",[
+   "Many analog models warn you by jumping the seconds hand in two-second steps. That means charge is low, not that the watch is broken. Put it in bright light, following the maker charging table.",
+   "Some movements stop the hands in darkness to save power, while the circuit keeps time. When light returns, the hands move to the correct time. Digital models may blank the display instead."]),
+  ("How long does the rechargeable cell last?",[
+   "The cell is built for many years of shallow charge cycles. It is still a consumable. After a very long life, or after years of deep discharge in storage, it may need replacement at service.",
+   "That is still far less hassle than yearly disposable battery swaps. It also means fewer case openings, which helps water resistance seals last. Compare with <a href=\"/articles/solar-power-banks-explained/\">solar power banks</a> and the <a href=\"/solar-products/solar-watches/\">solar watches hub</a>."]),
+  ("Buying checks that matter",[
+   ("ul",["Stated power reserve in darkness, from the manual","Low-charge warning type","Water resistance rating for your use","Whether radio sync or sensors raise power use","Service network in the United States for cell replacement"]),
+   "Brand names differ, but the principle is shared. Judge the reserve, features and fit, not solar claims alone."]),
+ ],
+ "faqs":[
+  ("Do solar watches need sunlight specifically?","No. They respond to light generally, including indoor lighting. Sunlight is simply much brighter, so it charges far faster."),
+  ("Do solar watches ever need a battery change?","Rarely. The rechargeable cell lasts many years, but it can eventually need replacement at service, especially after long storage in darkness."),
+  ("How long can a solar watch run in the dark?","Often months on a full charge, depending on the movement. Check the manual for the exact reserve of your model."),
+  ("Why is my seconds hand jumping two seconds at a time?","On many models that is the low-charge warning. Expose the watch to bright light as the manual directs."),
+  ("Can I charge a solar watch on a car dashboard?","Avoid it in summer. Heat can harm the watch and its seals. Bright window light without extreme heat is safer."),
+  ("Are solar watches accurate?","Yes, they are quartz watches, so accuracy matches other quartz movements. Solar power changes the energy source, not the timekeeping method."),
+ ],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("ENERGY STAR","https://www.energystar.gov/"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"A solar watch works because timekeeping needs so little power that ambient light is plenty. Explore <a href=\"/solar-products/\">Solar Products</a> and <a href=\"/articles/what-is-a-solar-charging-backpack/\">solar charging backpacks</a>.",
+},
+}
+)
+
+RICH_ARTICLES.update({
+"how-do-solar-ovens-work": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1507048331197-7d4ac70811cf","Hands preparing chopped vegetables and ingredients on a wooden board"),
+ "keywords":"how do solar ovens work box cooker panel parabolic temperature",
+ "intro":[
+  "<strong>Quick answer:</strong> a solar oven cooks with sunlight alone. Reflectors gather light, a dark pot turns it into heat, and glass or a clear cover traps that heat. In the United States it suits sunny-day slow cooking, baking and emergency use.",
+  "Checked against University of Central Florida FSEC guidance and U.S. Department of Energy solar cooking material on January 1, 2027. Locality: United States, temperatures in degrees Fahrenheit."],
+ "sections":[
+  ("Collect, absorb, retain",[
+   "Every solar cooker does three jobs. Shiny surfaces collect extra sunlight and aim it at the pot. Dark surfaces absorb that light and become hot. A clear cover and insulation retain the heat, like a parked car warming in the sun.",
+   "No fuel burns and no electricity flows. That makes solar ovens quiet, portable and useful when power is out. It also means clouds are the off switch."]),
+  ("The three basic types",[
+   ("table",["Type","How it works","Best for"],[
+     ["Box cooker","Insulated box with clear lid and reflectors","Baking, roasting, slow cooking"],
+     ["Panel cooker","Flat reflectors around a dark pot in a clear bag","Simmering, rice, stews, low cost"],
+     ["Parabolic cooker","Curved dish focuses light on one spot","Frying and grilling, highest heat"]]),
+   "The FSEC Energy Research Center describes these three basic types. Box ovens are the most forgiving for beginners. Parabolic dishes demand aiming and care, because the focal spot gets very hot."]),
+  ("How hot does it get?",[
+   "FSEC guidance says a box oven reaches 250 degrees Fahrenheit or above on a clear sunny day. On a partially cloudy day it may reach 200 to 250 degrees. Baking needs the clear-day end of that range.",
+   "Worked example with labelled assumptions: a dish that takes one hour in a home oven may take about two hours in a solar box oven. FSEC suggests figuring twice the regular cooking time. Start near midday, when the sun is strongest, and turn the oven to follow the sun."]),
+  ("Food safety rules still apply",[
+   "Solar cooking is slow, so temperature control matters. Use a food thermometer and follow U.S. food safety guidance for minimum internal temperatures. Do not leave perishable food sitting warm for hours.",
+   ("ul",["Preheat the empty oven in sun before adding food.","Use dark, thin pots with tight lids.","Open the lid rarely, because each peek dumps heat.","If clouds stall cooking, finish the dish on a stove.","Keep raw meat cold until the oven is hot and ready."]),
+   "A solar oven is a tool, not a guarantee. When in doubt about safety, choose the stove."]),
+  ("Where it fits in a U.S. home",[
+   "Solar ovens shine for camping, backyard summer cooking, science projects and outage kits. They keep kitchen heat down on hot days. They struggle in winter, in shade, and on tight schedules.",
+   "Pair the idea with other sun-powered appliances in <a href=\"/solar-appliances/\">Solar Appliances</a>, such as <a href=\"/articles/how-do-solar-water-heaters-work/\">solar water heaters</a> and <a href=\"/articles/how-does-solar-air-conditioning-work/\">solar air conditioning</a>. See the <a href=\"/solar-appliances/ovens/\">solar ovens hub</a> for related topics."]),
+ ],
+ "faqs":[
+  ("How hot does a solar oven get?","A box oven can reach 250 degrees Fahrenheit or above on a clear sunny day, per FSEC guidance. Partial cloud may hold it between 200 and 250 degrees."),
+  ("Can a solar oven bake bread?","Yes, on a clear day with a box oven that holds baking temperature. Expect longer times than a home oven, and preheat first."),
+  ("Does a solar oven work in winter?","It can, on clear days, but the lower sun delivers less energy. Expect slower cooking and lower peak temperatures than in summer."),
+  ("Is solar cooking safe for meat?","It can be, if the food reaches safe internal temperatures and does not sit warm for hours. Use a thermometer and finish on a stove if clouds interrupt."),
+  ("What pot works best in a solar oven?","A dark, thin-walled pot with a tight lid. Dark surfaces absorb sunlight, and thin walls pass heat to food quickly."),
+  ("Do I need to move the oven during cooking?","Yes, turning it to face the sun every so often keeps temperatures up. Reflectors only help when they aim light into the box."),
+ ],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("U.S. Environmental Protection Agency (EPA)","https://www.epa.gov/"),("ENERGY STAR","https://www.energystar.gov/")],
+ "conclusion":"Gather light, trap heat, allow time, and check temperature: that is solar cooking. Explore <a href=\"/solar-appliances/\">Solar Appliances</a> and <a href=\"/articles/how-do-solar-refrigerators-work/\">solar refrigerators</a>.",
+},
+"thin-film-solar-panels-explained": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1591799264318-7e6ef8ddb7ea","Close-up of a computer processor chip on a circuit board"),
+ "keywords":"thin film solar panels CdTe CIGS amorphous silicon efficiency",
+ "intro":[
+  "<strong>Quick answer:</strong> thin-film solar panels deposit a light-absorbing semiconductor layer only micrometers thick on glass, metal or plastic. In the United States, cadmium telluride (CdTe) is the thin-film type made at large volume, mainly for utility solar farms.",
+  "Checked against U.S. Department of Energy and NREL technology summaries on January 1, 2027. Locality: United States, with global research records labelled as records, not products."],
+ "sections":[
+  ("Thin layer, different factory",[
+   "Crystalline silicon panels start from sliced wafers. Thin-film panels coat a surface with a very thin active layer instead. That can cut material use and allow flexible or lightweight products.",
+   "The trade-off is efficiency. Most thin-film modules convert a smaller share of sunlight than modern silicon modules. They need more area for the same watts, which matters on a small roof and matters less on open land."]),
+  ("The three families you will meet",[
+   ("table",["Type","Light-absorbing layer","Where you meet it"],[
+     ["CdTe","Cadmium telluride on glass","Utility-scale solar farms, large volume"],
+     ["CIGS","Copper indium gallium selenide","Flexible, lightweight and building products"],
+     ["Amorphous silicon","Silicon without a crystal pattern","Calculators, small chargers, older flexible panels"]]),
+   "The U.S. Department of Energy calls CdTe the second most common solar technology after crystalline silicon. Research cell records for CdTe and CIGS sit above 22 percent, but records are lab cells, not shipping modules. Always compare module efficiency on the datasheet."]),
+  ("A worked area example",[
+   "Use illustrative module efficiencies to see the area effect. At 1,000 watts per square meter of sunlight, a 19 percent module makes about 190 watts per square meter. A 23 percent module makes about 230 watts.",
+   "For an illustrative 7 kilowatt target, that is roughly 37 square meters versus 30 square meters of module area. Those are teaching numbers with labelled assumptions. Real layouts need spacing, setbacks and roof shape, so installers model each roof."]),
+  ("Strengths worth knowing",[
+   ("ul",["<strong>Utility scale:</strong> CdTe factories produce large modules fast for solar farms.","<strong>Flexibility:</strong> CIGS and amorphous silicon can bend for curved or portable uses.","<strong>Heat behavior:</strong> some thin-film types lose less output in heat than silicon, by model.","<strong>Appearance:</strong> uniform dark modules suit some building-integrated designs.","<strong>Recycling:</strong> CdTe makers run take-back programs, which matters because cadmium is toxic."]),
+   "Cadmium deserves respect, not fear. In a sealed module it is contained. At end of life it needs proper handling, which is why manufacturer recycling programs exist. Our guide on <a href=\"/articles/what-happens-to-solar-panels-at-end-of-life/\">panels at end of life</a> explains the routes."]),
+  ("Should a homeowner choose thin-film?",[
+   "Usually, rooftop buyers in the United States are offered crystalline silicon, because area is limited and supply is deep. Thin-film fits farms, some commercial roofs, flexible RV products and building surfaces.",
+   "Judge any offer by watts, warranty, degradation rate and total installed cost, not by technology labels. Compare with <a href=\"/articles/what-are-bifacial-solar-panels/\">bifacial panels</a>, <a href=\"/articles/what-is-perovskite-solar-technology/\">perovskite technology</a> and the <a href=\"/solar-technology/thin-film/\">thin-film hub</a>."]),
+ ],
+ "faqs":[
+  ("What is a thin-film solar panel?","A panel whose light-absorbing layer is deposited as a film only micrometers thick on glass, metal or plastic, instead of using sliced silicon wafers."),
+  ("Which thin-film type is most common?","Cadmium telluride, called CdTe. The U.S. Department of Energy describes it as the second most common solar technology after crystalline silicon."),
+  ("Are thin-film panels less efficient?","Generally yes at module level, so they need more area for the same watts. Lab cell records are higher than product ratings, so read the datasheet."),
+  ("Can thin-film panels flex?","Some can. CIGS and amorphous silicon products are made on flexible backings for portable and curved uses. CdTe farm modules are rigid glass."),
+  ("Is cadmium in CdTe panels dangerous?","Cadmium is toxic, but in a sealed module it is contained. End-of-life handling matters, and major CdTe makers run recycling programs."),
+  ("Why do solar farms use CdTe?","Large modules, fast factory production and good value at scale suit open land, where extra area costs less than on a roof."),
+ ],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/"),("U.S. EPA: End-of-Life Solar Panels, Regulations and Management","https://www.epa.gov/hw/end-life-solar-panels-regulations-and-management")],
+ "conclusion":"Thin-film trades some efficiency for material savings, flexibility and farm-scale manufacturing. Explore <a href=\"/solar-technology/\">Solar Technology</a> and <a href=\"/articles/perovskite-silicon-tandem-solar-cells-explained/\">tandem solar cells</a>.",
+},
+"how-do-wind-turbines-generate-electricity": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1548337138-e87d889cc369","Offshore wind turbines standing in calm sea water under a blue sky"),
+ "keywords":"how do wind turbines generate electricity rotor nacelle generator DOE",
+ "intro":[
+  "<strong>Quick answer:</strong> a wind turbine turns moving air into electricity in three steps. Wing-shaped blades catch lift and spin a rotor, the rotor drives a generator, and power electronics feed the grid. The U.S. Department of Energy describes the same chain in its wind guides.",
+  "Checked against U.S. Department of Energy wind turbine guidance on January 1, 2027. Locality: United States, units in miles per hour, revolutions per minute and kilowatts."],
+ "sections":[
+  ("Lift does the work, not pushing",[
+   "Wind flowing across a blade lowers air pressure on one side. That pressure difference creates lift, and lift is stronger than drag. The rotor spins, much like an airplane wing pulling forward.",
+   "Most modern turbines use three blades on a tubular steel tower. They face into the wind, which is called upwind design. Taller towers reach stronger, steadier wind above ground friction."]),
+  ("Inside the nacelle",[
+   "The nacelle is the housing atop the tower. It holds the main shaft, brake, generator and controls. Many turbines use a gearbox to raise slow rotor speed to generator speed. Direct-drive turbines skip the gearbox with a large ring generator.",
+   ("table",["Part","Job"],[
+     ["Blades and hub","Capture wind energy as rotation"],
+     ["Main shaft and bearing","Carry slow, high-torque rotation"],
+     ["Gearbox, where fitted","Step speed up for a smaller generator"],
+     ["Generator","Convert rotation into electricity"],
+     ["Yaw drive","Turn the nacelle to face shifting wind"],
+     ["Pitch system","Angle blades to control power and loads"],
+     ["Controller and anemometer","Measure wind and command safe operation"]]),
+   "The DOE notes gears can raise rotation from about 18 revolutions a minute to roughly 1,800. Exact speeds vary by model."]),
+  ("From turbine to grid",[
+   "Cables carry electricity down the tower. A transformer raises voltage, which cuts losses on the way to a substation. Grid operators balance wind output with other sources, storage and demand.",
+   "Worked example with labelled assumptions: an illustrative 3 megawatt turbine running at full power for one hour makes 3,000 kilowatt-hours. Real output depends on wind speed hour by hour, so annual energy is what planners model."]),
+  ("Control in weak and strong wind",[
+   "Turbines start generating in light wind, reach rated power in stronger wind, then hold that level by pitching blades. In very strong wind they shut down to avoid damage. The controller, anemometer and brake enforce those limits.",
+   "That power curve is why site wind data matters more than nameplate size. A smaller turbine on a windy ridge can outproduce a larger one in calm air."]),
+  ("Wind and solar together",[
+   "Wind often blows at night and in winter, when solar output is low. Solar peaks at midday and in summer. Together they smooth each other, which is why hybrid projects pair them with storage.",
+   "Compare the sources in <a href=\"/articles/solar-vs-wind-energy/\">solar vs wind energy</a>, then read <a href=\"/articles/how-does-hydropower-work/\">how hydropower works</a> and the <a href=\"/renewable-energy/wind/\">wind energy hub</a>."]),
+ ],
+ "faqs":[
+  ("How does a wind turbine generate electricity?","Wind over wing-shaped blades creates lift, lift spins the rotor, and the rotor drives a generator directly or through a gearbox. Magnets and copper coils in the generator produce electric current."),
+  ("Why do most turbines have three blades?","Three blades balance efficiency, stability and noise for utility machines. It is an engineering compromise that has become the standard design."),
+  ("What is a nacelle?","The housing on top of the tower. It contains the shaft, gearbox where fitted, generator, brake and controls."),
+  ("Do turbines work in very strong wind?","They generate up to a rated level, then pitch blades to limit power. Above a safety threshold they shut down to avoid damage."),
+  ("What is direct drive?","A design without a gearbox. The rotor connects straight to a large generator, which removes gear wear but adds generator size and weight."),
+  ("Why pair wind with solar?","Their output peaks at different times. Solar leads at midday, wind often leads at night, so the pair plus storage gives steadier supply."),
+ ],
+ "refs":[("U.S. Department of Energy: How a Wind Turbine Works","https://www.energy.gov/articles/how-wind-turbine-works"),("U.S. Department of Energy: Explore a Wind Turbine","https://www.energy.gov/cmei/systems/explore-wind-turbine-text-version"),("U.S. Energy Information Administration (EIA)","https://www.eia.gov/")],
+ "conclusion":"Lift spins the rotor, the generator makes current, and controls keep it safe. Explore <a href=\"/renewable-energy/\">Renewable Energy</a> and <a href=\"/articles/agrivoltaics-farming-and-solar-panels-on-the-same-land/\">agrivoltaics</a>.",
+},
+"solar-panel-warranties-explained": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1450101499163-c8848c66ca85","Person signing a paper document with a pen at a desk"),
+ "keywords":"solar panel warranty product vs performance workmanship labor",
+ "intro":[
+  "<strong>Quick answer:</strong> a solar panel in the United States carries two maker warranties. The product warranty covers defects in the panel itself. The performance warranty promises output stays above a stated schedule as the panel ages. Installer workmanship cover is a third, separate promise.",
+  "Checked against U.S. Department of Energy consumer guidance and manufacturer warranty structure on January 1, 2027. Locality: United States, terms read from the actual documents for your model."],
+ "sections":[
+  ("Three promises, three clocks",[
+   ("table",["Promise","What it covers","Who stands behind it"],[
+     ["Product warranty","Defects in materials and workmanship of the panel","Panel manufacturer"],
+     ["Performance warranty","Output falling below a stated schedule","Panel manufacturer"],
+     ["Workmanship warranty","Mounting, wiring and roof penetrations","Your installer"]]),
+   "The headline year count in a brochure usually describes performance cover, the longer maker promise. Product cover is often shorter. Workmanship cover comes from a different company entirely, so it carries different risk."]),
+  ("The product warranty: defects in the object",[
+   "This cover treats the panel as a manufactured object. A failed junction box, delamination, a faulty cell or a corroding frame are defect claims. The maker repairs or replaces the panel under its terms.",
+   "Read two lines closely. First, the year count for your exact model. Second, whether labor to remove and refit the panel is included. A free replacement panel still costs money to swap if labor is excluded."]),
+  ("The performance warranty: a floor under output",[
+   "Performance cover is a schedule, not a single number. It states a floor in year one, an allowed yearly decline, and a floor at the end of the term. Output is judged under standard test conditions, not by your electric bill.",
+   "Worked example with labelled assumptions: an illustrative 400 watt panel with an 87 percent floor at year 25 is warranted to test at least 348 watts then. The math is 400 times 0.87. Your document may use different figures, so use its schedule."]),
+  ("What warranties do not cover",[
+   ("ul",["Storm, hail or fire damage beyond rated limits, which is insurance territory","Damage from poor installation by others, or unauthorized modification","Lost savings, unless a separate production guarantee says so in writing","Roof leaks from the roof itself, outside installer workmanship terms","Cosmetic changes that do not affect safety or output, by model terms"]),
+   "Exclusion lists are long and specific. Read them before signing, not after a failure. Our <a href=\"/articles/how-to-read-a-solar-quote/\">solar quote guide</a> shows where warranty lines hide in quotes."]),
+  ("If a company closes",[
+   "Maker warranties survive an installer closure, because they are contracts with the manufacturer. You claim with proof of purchase and serial numbers. Workmanship cover is weaker if the installer disappears, unless a third-party insurer backs it.",
+   "Keep the contract, warranty certificates, serial list, registration proof and monitoring login. Photograph panel labels if you can do so safely from the ground or during install. Paperwork is the claim."]),
+  ("Questions to ask before signing",[
+   ("ol",["Product warranty years for this exact model, in writing?","Performance floor at year 25, and the yearly rate before it?","Is labor included for removal and refitting?","Workmanship years, and who backs them if you close?","How do I register, and what proof do I keep?","Who handles the claim, you or the manufacturer?"]),
+   "See <a href=\"/articles/solar-panel-degradation-explained/\">solar panel degradation</a> for the research rates behind these schedules, plus the <a href=\"/solar-guides/buying-guides/\">buying guides hub</a> and <a href=\"/articles/how-to-choose-a-solar-installer/\">choosing an installer</a>."]),
+ ],
+ "faqs":[
+  ("What is the difference between product and performance warranties?","Product cover is about defects in the panel itself. Performance cover promises output stays above a schedule as the panel ages. They are separate promises with different terms."),
+  ("Does a 25 year warranty mean panels last 25 years?","No. It means cover runs that long. Panels often keep working past the term at reduced output, and some fail earlier from defects or damage."),
+  ("Is labor included in a panel warranty?","Sometimes, often not. Check the document for removal and refitting labor. That line decides your real cost of a claim."),
+  ("What happens if my installer goes out of business?","Manufacturer product and performance warranties remain, claimed with serial numbers and proof of purchase. Workmanship cover may lapse unless insured by a third party."),
+  ("How is performance warranty output measured?","Under standard laboratory test conditions against the nameplate rating, not by your monthly bill. Weather, shade and dirt affect bills without breaching the warranty."),
+  ("Should I register my panels?","Yes, if the maker requires or offers registration. Keep the confirmation with your contract and serial list, because claims need that paperwork."),
+ ],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/"),("Internal Revenue Service (IRS)","https://www.irs.gov/")],
+ "conclusion":"Read all three promises, especially labor and the year 25 floor, before you sign. Explore <a href=\"/solar-guides/\">Solar Guides</a> and <a href=\"/articles/how-much-do-solar-panels-cost-in-the-usa/\">solar panel costs in the USA</a>.",
+},
+"why-solar-eclipses-cut-solar-power": {
+ "date":"January 1, 2027","iso":"2027-01-01",
+ "photo":("photo-1495616811223-4d98c6e9c869","Orange sunset over a calm lake with a wooden dock and a small boat"),
+ "keywords":"solar eclipse solar power generation grid EIA April 8 2024",
+ "intro":[
+  "<strong>Quick answer:</strong> a solar eclipse dims sunlight across a wide path for hours, so solar panels make far less power. Grid operators in the United States plan for the dip and replace it with gas, hydropower, imports and batteries. Rooftop systems recover on their own afterward.",
+  "Checked against U.S. Energy Information Administration and Department of Energy eclipse analyses on January 1, 2027. Locality: United States, capacity in gigawatts."],
+ "sections":[
+  ("Minutes of totality, hours of dimming",[
+   "Totality, where the moon fully covers the sun, lasts only minutes at any one place. The partial phases before and after last far longer. Panels lose output through the whole event, not just the dramatic minutes.",
+   "That shape matters. Solar output falls faster than a normal morning ramp, bottoms out, then climbs back. Grid operators must replace the missing power and then absorb its return."]),
+  ("What happened on April 8, 2024",[
+   "The EIA reported that utility-scale solar with 6.5 gigawatts of capacity sat in the path of totality from Texas through Maine. Another 84.8 gigawatts sat in the wider partial path. Texas faced the deepest cut, with most of the state losing 90 to 99 percent of solar power at peak.",
+   ("table",["April 8, 2024 eclipse","EIA figure"],[
+     ["Utility solar in path of totality","6.5 gigawatts of capacity"],
+     ["Utility solar in wider partial path","84.8 gigawatts of capacity"],
+     ["Battery storage in the United States then","15.4 gigawatts"],
+     ["Battery storage at the 2017 eclipse","0.6 gigawatts"]]),
+   "Battery growth is the quiet story in that table. Storage can charge before the shadow and discharge through it, which was barely possible in 2017."]),
+  ("How grids replace the missing sunlight",[
+   "Operators forecast the shadow path years ahead, because eclipses are predictable. They schedule extra generation, imports and reserves for the window. In 2017, natural gas and hydropower ramped up to cover the dip, per DOE analysis.",
+   "Worked example with labelled assumptions: if an illustrative region loses 4 gigawatts of solar at peak, operators need about 4 gigawatts from other sources at that moment, minus any demand drop. The ramp back needs the reverse move, just as fast."]),
+  ("What happens on your roof",[
+   "Your panels simply follow the light. Output falls, the home draws more from the grid, and a home battery may discharge if set to do so. No setting change is needed, and no damage occurs.",
+   "Do not stare at the eclipse to watch it happen. Use certified eclipse glasses for any direct viewing. Panels need no protection, but eyes do."]),
+  ("Why this matters beyond eclipses",[
+   "Eclipses are a rehearsal for a solar-heavy grid. They test forecasting, storage and fast-ramping resources on a known schedule. Each event teaches operators how the system behaves when sunlight drops quickly.",
+   "Read more in <a href=\"/articles/what-is-a-floating-solar-farm/\">floating solar farms</a>, <a href=\"/articles/microgrids-explained/\">microgrids explained</a> and the <a href=\"/did-you-know/solar-facts/\">amazing facts hub</a>."]),
+ ],
+ "faqs":[
+  ("Do solar panels work during an eclipse?","They make reduced power in proportion to the light blocked. In totality, direct sunlight is gone for minutes, so output falls near zero, then recovers as the moon moves on."),
+  ("Can an eclipse black out the grid?","Operators plan for eclipses years ahead and schedule replacement power. Past U.S. eclipses caused managed dips, not blackouts."),
+  ("How much solar was affected on April 8, 2024?","The EIA put 6.5 gigawatts of utility solar capacity in the path of totality, and 84.8 gigawatts in the wider partial path."),
+  ("Do I need to turn off my rooftop solar during an eclipse?","No. The system follows sunlight automatically and recovers afterward. No action is needed."),
+  ("Why do batteries help during an eclipse?","They can charge before the shadow arrives and discharge through the dip, then recharge as sunlight returns. U.S. storage grew from 0.6 gigawatts in 2017 to 15.4 gigawatts by 2024, per the EIA."),
+  ("Is it safe to watch an eclipse while checking my panels?","Only with certified eclipse glasses. Never look directly at the sun without proper protection, eclipse or not."),
+ ],
+ "refs":[("U.S. Energy Information Administration: April 8 solar eclipse","https://www.eia.gov/TODAYINENERGY/detail.php?id=61743"),("U.S. Department of Energy: Solar Eclipse and Solar Energy","https://www.energy.gov/cmei/systems/articles/solar-eclipse-solar-energy-what-expect-when-sun-goes-dark"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"An eclipse is a predictable, hours-long dimming that grids now rehearse for. Explore <a href=\"/did-you-know/\">Did You Know?</a> and <a href=\"/articles/amazing-solar-energy-facts/\">amazing solar energy facts</a>.",
+},
+}
+)
+
+
+# Legacy table expansion, Day 3 (correct-all queue from 31 Dec audit).
+_EXPAND3 = {
+ "do-solar-panels-work-in-winter-and-snow": [("Winter conditions at a glance",[
+   ("table",["Winter condition","Effect on output","What to do"],[
+     ["Cold, clear day","Cells can run efficiently in strong light","Nothing, enjoy the output"],
+     ["Short day, low sun","Fewer peak sun hours, less daily energy","Model your address, plan loads"],
+     ["Thin snow cover","Output drops until snow slides or melts","Wait, avoid roof risk"],
+     ["Full snow blanket","Most light blocked","Wait for melt, check monitoring after"]]),
+   "The pattern is simple: cold helps efficiency, short days and snow cover cut total energy."] )],
+ "what-happens-to-solar-panels-at-end-of-life": [("End-of-life routes compared",[
+   ("table",["Route","When it fits","Check first"],[
+     ["Reuse or resale","Panel still tests well","Output test and safety inspection"],
+     ["Manufacturer take-back","Brand program exists, common for CdTe","Program terms and shipping"],
+     ["Specialist recycling","Damaged or failed modules","EPA and state rules for your area"],
+     ["Landfill","Last resort, restricted in some places","Local hazardous waste rules"]]),
+   "Never dump panels without checking local rules, because some types contain regulated materials."] )],
+ "why-electric-cars-lose-range-in-winter": [("Winter range habits ranked",[
+   ("table",["Habit","Why it helps","Cost"],[
+     ["Precondition while plugged in","Cabin and battery warm on grid power","None"],
+     ["Use seat heaters first","Heats people, not cabin air","None"],
+     ["Check tire pressure","Cold drops pressure and raises drag","None"],
+     ["Plan shorter charging legs","Cold range is shorter than rated range","Time only"]]),
+   "Small habits recover much of the winter loss without new hardware."] )],
+}
+for _slug, _secs in _EXPAND3.items():
+    _r = RICH_ARTICLES[_slug]
+    for _h, _blocks in _secs:
+        if _h not in [s[0] for s in _r["sections"]]:
+            _r["sections"].append((_h, _blocks))
+
 # Descriptive thumbnail filenames for rich articles still using raw CDN IDs.
 for _slug, _r in RICH_ARTICLES.items():
     _ph = _r.get("photo")
