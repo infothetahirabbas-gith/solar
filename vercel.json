@@ -353,6 +353,56 @@
       "permanent": false
     },
     {
+      "source": "/assets/thumbnails/solar-panel-degradation-explained.jpg",
+      "destination": "https://images.unsplash.com/photo-1635424710928-0544e8512eae?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/lithium-vs-lead-acid-solar-batteries.jpg",
+      "destination": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/level-1-vs-level-2-vs-dc-fast-charging.jpg",
+      "destination": "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/bidirectional-charging-vehicle-to-home-explained.jpg",
+      "destination": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/how-do-solar-watches-work.jpg",
+      "destination": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/how-do-solar-ovens-work.jpg",
+      "destination": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/thin-film-solar-panels-explained.jpg",
+      "destination": "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/how-do-wind-turbines-generate-electricity.jpg",
+      "destination": "https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/solar-panel-warranties-explained.jpg",
+      "destination": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/why-solar-eclipses-cut-solar-power.jpg",
+      "destination": "https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
       "source": "/assets/thumbnails/rows-of-solar-panels-in-a-green-field-under-a-partly-cloudy-sky.jpg",
       "destination": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
       "permanent": false
