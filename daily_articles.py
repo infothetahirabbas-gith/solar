@@ -1029,3 +1029,431 @@ for _slug, _r in RICH_ARTICLES.items():
     if _ph and not _ph[0].startswith("/"):
         _r["photo_src"] = f"https://images.unsplash.com/{_ph[0]}?auto=format&fit=crop&w=1200&q=80"
         _r["photo"] = (f"/assets/thumbnails/{_slug}.jpg", _ph[1]) + tuple(_ph[2:])
+
+# Day 4: January 2, 2027. Spotlight category: Solar Products.
+DAILY_ARTICLES += [
+ ("do-solar-panels-increase-home-value","Do Solar Panels Increase Home Value?","solar-energy","residential-solar","Owned solar panels have added a sale premium in U.S. studies. Leased panels have not. Ownership, age and local power prices decide the number.",["Berkeley Lab found a premium near $4 per watt for owned systems in sales from 2002 to 2013.","Zillow found homes with solar sold for about 4.1 percent more in its 2019 analysis.","Leased and PPA systems showed no premium in later research, because the buyer does not own the asset.","Keep contracts, warranties and production records ready, because appraisers and buyers price what they can verify."]),
+ ("solar-battery-depth-of-discharge-explained","Solar Battery Depth of Discharge Explained","solar-batteries","battery-technology","Depth of discharge is the share of a battery you use before recharging. It sets usable capacity, wear speed and honest backup math.",["Depth of discharge and state of charge always add to 100 percent.","Usable capacity equals nameplate capacity times maximum depth of discharge.","Lithium iron phosphate tolerates deep daily cycling far better than lead-acid.","If a datasheet already lists usable capacity, do not apply the percentage twice."]),
+ ("how-much-does-it-cost-to-charge-an-electric-car-at-home","Cost to Charge an Electric Car at Home","solar-vehicles","ev-charging","Home charging cost is kilowatt-hours added times your price per kilowatt-hour. At about 18 cents, a full 60 kWh charge costs near $11.",["The formula is simple: energy added in kWh times price per kWh.","Cost per mile is price per kWh divided by miles per kWh.","Off-peak time-of-use rates can cut the bill further if you charge overnight.","Public fast charging usually costs several times the home rate per kWh."]),
+ ("solar-attic-fans-explained","Solar Attic Fans: Do They Really Work?","solar-products","outdoor-gadgets","A solar attic fan cools attic air on sunny days, but measured bill savings are small. Insulation and air sealing usually matter more.",["A Florida study cut peak attic temperature by about 22 degrees Fahrenheit with two fans.","Air-conditioning use fell only about 6 percent in that measured home.","A leaky ceiling lets the fan pull cooled house air into the attic.","Fix intake vents, sealing and insulation before pricing a fan."]),
+ ("how-long-do-solar-landscape-lights-last","How Long Do Solar Landscape Lights Last?","solar-products","outdoor-gadgets","Most solar landscape lights run 6 to 10 hours a night and need a new battery in 1 to 4 years. The LED almost never dies first.",["Nightly runtime and total lifespan are two different answers.","The rechargeable cell fails first, after hundreds of nightly cycles.","A replaceable AA or AAA cell can double the useful life of the fixture.","Shade, dirt and corrosion shorten life more than cold alone."]),
+ ("can-solar-panels-power-a-heat-pump","Can Solar Panels Power a Heat Pump?","solar-appliances","home-systems","Yes, over a year. A median U.S. heat pump uses about 5,475 kWh a year, which roughly 8 to 11 panels can offset, climate depending.",["Panels feed the home panel, and the heat pump draws like any appliance.","Annual offset is not the same as power on a January night.","Cold, cloudy climates need more panels for the same heat pump load.","Outage backup needs a battery and transfer equipment, not panels alone."]),
+ ("mppt-vs-pwm-solar-charge-controllers","MPPT vs PWM Solar Charge Controllers","solar-technology","emerging-innovations","MPPT controllers harvest more from the same panels by converting excess voltage into current. PWM only suits small, matched-voltage setups.",["PWM clamps the panel to battery voltage and wastes the difference.","MPPT tracks the panel maximum power point with a DC-to-DC converter.","The gain grows in cold weather, when panel voltage rises.","Above roughly 200 watts, MPPT usually pays for itself in extra energy."]),
+ ("what-is-green-hydrogen-and-how-is-it-made","What Is Green Hydrogen and How Is It Made?","renewable-energy","hydrogen","Green hydrogen is hydrogen made by splitting water with renewable electricity. Electrolysis is simple; cheap, large-scale supply is the hard part.",["An electrolyzer splits water into hydrogen and oxygen using direct current.","The hydrogen counts as green only when the electricity is renewable.","PEM, alkaline and solid oxide electrolyzers run at very different temperatures.","Most U.S. hydrogen today still comes from natural gas, not electrolysis."]),
+ ("how-long-does-solar-installation-take","How Long Does Solar Installation Take?","solar-guides","buying-guides","Roof work takes days. The full U.S. journey from contract to permission to operate has taken a median of about 68 business days.",["Physical installation usually takes one to three days for a home.","Permits, inspection and utility approval take most of the calendar.","Automated SolarAPP+ permits can cut review to same-day in some towns.","You may not switch the system on until the utility grants permission."]),
+ ("why-are-solar-panels-blue-or-black","Why Are Solar Panels Blue or Black?","did-you-know","solar-facts","Panel color comes from crystal structure and a thin anti-reflective coating, not paint. Blue is leftover reflected light; black traps more of it.",["Bare silicon reflects over 30 percent of sunlight, so cells need a coating.","The coating cancels reflection best near 600 nanometers, leaving a blue tint.","Monocrystalline cells look uniform and dark; older polycrystalline cells look speckled blue.","Color alone does not prove efficiency. Read the module datasheet instead."]),
+]
+RICH_ARTICLES.update({
+"do-solar-panels-increase-home-value": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1560518883-ce09059eeffa","Small model house with red walls and a set of house keys on a wooden table"),
+ "keywords":"do solar panels increase home value owned leased premium per watt appraisal",
+ "intro":[
+  "<strong>Quick answer:</strong> yes, if you own the panels. U.S. home-sale studies consistently find a price premium for owned rooftop solar. The same studies find no premium for leased systems. Ownership is the dividing line, not the panels themselves.",
+  "Checked against Lawrence Berkeley National Laboratory and Zillow study summaries on January 2, 2027. Locality: United States, dollars, system size in kilowatts."],
+ "sections":[
+  ("What the studies actually found",[
+   "The best-known study is Selling Into the Sun, published by Lawrence Berkeley National Laboratory in 2015. It covered 22,822 home sales from 2002 to 2013, including 3,951 homes with solar. Buyers paid a premium of about $4.18 per watt of installed capacity.",
+   "For the average 3.6 kilowatt system in that study, the premium came to roughly $15,000. Most of those solar homes were in California, so treat the figure as evidence of a premium, not a price tag for your street.",
+   "Zillow took a different route in 2019. It compared sale prices and found homes with solar sold for about 4.1 percent more than similar homes without. Later California research on 2020 to 2023 sales found larger premiums for owned systems, and none for third-party-owned systems.",
+   ("table",["Study","Sales covered","Owned solar result"],[
+     ["Berkeley Lab, 2015","22,822 sales, 2002 to 2013","About $4.18 per watt premium"],
+     ["Zillow, 2019","U.S. sales comparison","About 4.1 percent higher price"],
+     ["California research, 2025","5,000 sales, 2020 to 2023","5 to 10 percent for owned systems"]]),
+   "The studies disagree on size. They agree on direction. Paid-off panels raise the price, and panels owned by a company do not."]),
+  ("Why leased panels add nothing",[
+   "A buyer prices assets they receive. With a lease or power purchase agreement, the panels belong to a solar company. The buyer inherits a contract, monthly payments and a transfer process instead of an asset.",
+   "Appraisal rules reflect that. On a leased system, the panels generally cannot count in the appraised value, because the homeowner does not own them. Some buyers also walk away rather than assume a long contract.",
+   "If you sell with a lease, expect questions about the remaining term, the payment escalator and the buyout price. Our guide to <a href=\"/articles/solar-financing-options-explained/\">solar financing options</a> explains how leases and loans differ before you sign."]),
+  ("Age and local power prices move the number",[
+   "Berkeley Lab also found the premium falls as systems age. Newer systems carried about $5.90 per watt. Systems averaging about eight years old carried about $2.60 per watt. Buyers discount remaining life, even though panels keep working.",
+   "Local electricity prices matter too. Solar saves more where power costs more, so buyers in high-price states have more reason to pay up. A shaded, small or poorly documented system earns less than a clean, well-sized one.",
+   "A worked example, with labelled assumptions: take an illustrative owned 8 kilowatt system. At the 2015 premium of $4.18 per watt, the math is 8,000 times $4.18, or about $33,400. At the older-system rate of $2.60 per watt, it is about $20,800. These are study-based illustrations, not a valuation of any real home."]),
+  ("Property taxes and paperwork",[
+   "Many states exempt some or all of the added solar value from property tax assessment. Rules differ by state and can change, so check your state and county rules before assuming. Never rely on a sales brochure for tax treatment.",
+   "Paperwork protects the premium. Keep the contract, proof of ownership or loan payoff, equipment warranties, permits and a year of production data. Our <a href=\"/articles/solar-panel-warranties-explained/\">solar panel warranties guide</a> lists what to keep and why.",
+   "Tell your listing agent early whether the system is owned, financed or leased. Surprises during escrow kill deals. Clear ownership, clean records and honest production numbers sell better than any percentage claim."]),
+  ("Should you install solar just to sell?",[
+   "Usually not on value alone. A system installed right before listing may not return its full cost in the sale price, especially after selling costs. The stronger case is years of bill savings first, with resale premium as a bonus.",
+   "Compare the install cost honestly using <a href=\"/articles/how-much-do-solar-panels-cost-in-the-usa/\">how much solar panels cost in the USA</a>. Then check your roof, your power price and how long you plan to stay. Explore the <a href=\"/solar-energy/residential-solar/\">residential solar hub</a> for the full picture."]),
+ ],
+ "faqs":[
+  ("How much value do solar panels add to a house?","Studies put the owned-system premium from about $4 per watt in 2015 Berkeley Lab data to roughly 4 percent of price in Zillow 2019 data. Your result depends on ownership, age, size and local electricity prices."),
+  ("Do leased solar panels increase home value?","No premium has been shown for leased or PPA systems. The buyer receives a contract, not an asset, and appraisers generally cannot count leased panels in value."),
+  ("Do solar panels raise property taxes?","In many states, some or all added solar value is exempt from property tax assessment. Rules vary by state and county, so verify your local rule before installing or selling."),
+  ("Should I remove solar panels before selling?","Rarely. Removal costs money, leaves roof penetrations to repair and throws away a selling feature if the system is owned and working. Document it and sell it as an asset instead."),
+  ("Does system age reduce the premium?","Yes. Berkeley Lab found premiums fell from about $5.90 per watt for newer systems to about $2.60 per watt by roughly eight years of age."),
+  ("What documents help solar sell for more?","Ownership or payoff proof, warranties, permits, inspection sign-off and production history. Buyers and appraisers pay for what they can verify.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("Lawrence Berkeley National Laboratory","https://www.lbl.gov/"),("U.S. Energy Information Administration (EIA)","https://www.eia.gov/")],
+ "conclusion":"Owned panels are an asset buyers pay for. Leased panels are a contract buyers tolerate. Know which one you have, keep the paperwork clean, and price from evidence, not slogans. More in <a href=\"/solar-energy/\">Solar Energy</a>.",
+},
+"solar-battery-depth-of-discharge-explained": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1555664424-778a1e5e1b48","Battery cells, circuit boards and electronic components arranged on a workbench"),
+ "keywords":"depth of discharge solar battery usable capacity state of charge DoD",
+ "intro":[
+  "<strong>Quick answer:</strong> depth of discharge, or DoD, is the percentage of a battery you use before recharging. A battery at 20 percent state of charge has been discharged to 80 percent DoD. Maximum DoD decides how much of the advertised capacity you can really use.",
+  "Checked against battery manufacturer guidance summaries and U.S. Department of Energy storage material on January 2, 2027. Locality: United States, kilowatt-hours and percent."],
+ "sections":[
+  ("DoD and state of charge are mirror images",[
+   "State of charge tells you what is left. Depth of discharge tells you what you used. The two always add to 100 percent, which makes conversion easy once you see it.",
+   ("table",["State of charge (left)","Depth of discharge (used)","Plain meaning"],[
+     ["100 percent","0 percent","Full"],
+     ["50 percent","50 percent","Half used"],
+     ["20 percent","80 percent","Deep daily cycle"],
+     ["0 percent","100 percent","Empty, avoid where possible"]]),
+   "Your app usually shows state of charge. Datasheets and warranty terms usually talk about depth of discharge. Translating between them prevents most sizing mistakes."]),
+  ("Usable capacity is the number that matters",[
+   "Nameplate capacity is the total energy the battery can hold. Usable capacity is what you may draw under the maker limits. The link between them is maximum DoD.",
+   "Worked example with labelled assumptions: take an illustrative 10 kilowatt-hour battery rated for 90 percent maximum DoD. Usable capacity is 10 times 0.90, which is 9 kilowatt-hours. At 50 percent maximum DoD, the same box gives only 5 kilowatt-hours.",
+   "Watch the double-count trap. Many home batteries already list usable capacity on the datasheet. If the figure says usable, do not multiply by DoD again. Our <a href=\"/articles/sizing-a-battery-bank-for-solar/\">battery bank sizing guide</a> builds on this math."]),
+  ("Chemistry sets the safe depth",[
+   "Lithium iron phosphate, the common home-storage chemistry, tolerates deep daily cycling. Makers commonly allow 80 to 100 percent DoD, with the battery management system guarding the true bottom of the cells.",
+   "Lead-acid is different. Flooded, AGM and gel batteries age fast under deep daily discharge. A common planning limit is about 50 percent DoD for regular cycling. That is why a lead-acid bank must be roughly twice the nameplate size for the same usable energy.",
+   "Compare chemistries fairly in <a href=\"/articles/lithium-vs-lead-acid-solar-batteries/\">lithium vs lead-acid solar batteries</a>. Cost per usable kilowatt-hour over life beats sticker price every time."]),
+  ("Deeper cycles wear the battery faster",[
+   "Every cycle wears a battery a little. Deeper cycles wear it more. Cycle-life ratings only mean something at a stated DoD, so a claim of thousands of cycles at 50 percent DoD is not the same as the same count at 90 percent.",
+   "Warranties reflect this. Some limit total energy throughput or cycle count, not just years. Read which limit comes first for your usage pattern before buying.",
+   "Backup reserve is a separate setting. If you hold 20 percent in reserve for outages, daily cycling uses only the top portion. That reserve protects you at night, but it also shrinks daily bill savings. <a href=\"/articles/how-long-do-solar-batteries-last/\">How long solar batteries last</a> covers the aging side."]),
+  ("How to use DoD when you shop",[
+   ("ul",["<strong>Compare usable kilowatt-hours,</strong> not nameplate, across every quote.","<strong>Ask the DoD behind any cycle claim,</strong> in writing.","<strong>Subtract your backup reserve</strong> before judging daily savings.","<strong>Check the warranty limit</strong> that binds first: years, cycles or throughput."]),
+   "See the <a href=\"/solar-batteries/battery-technology/\">battery technology hub</a> and <a href=\"/articles/types-of-solar-batteries-explained/\">types of solar batteries explained</a> for the wider comparison."]),
+ ],
+ "faqs":[
+  ("What is depth of discharge in simple terms?","It is the share of the battery you have used. Use 8 kilowatt-hours from a 10 kilowatt-hour battery and you are at 80 percent depth of discharge, with 20 percent state of charge left."),
+  ("What is a good depth of discharge for a solar battery?","For lithium iron phosphate, 80 to 90 percent daily is a common balance of usable energy and life. For lead-acid, plan near 50 percent for daily cycling."),
+  ("Is 100 percent depth of discharge bad?","For lead-acid, repeated full discharge shortens life sharply. Lithium systems that advertise 100 percent DoD usually guard a hidden reserve in software, so the app zero is not the cell bottom."),
+  ("How do I calculate usable capacity?","Multiply nameplate capacity by maximum DoD. A 10 kilowatt-hour battery at 90 percent DoD gives about 9 kilowatt-hours usable, before any backup reserve you set."),
+  ("Does depth of discharge affect the warranty?","It can. Warranties may limit cycles or total throughput, and deeper daily cycles reach those limits sooner. Read the binding limit before buying."),
+  ("Should I set a backup reserve?","If outage cover matters, yes. A reserve near 20 percent is a common starting point, traded against smaller daily savings. Adjust after your first outage season.")],
+ "refs":[("U.S. Department of Energy","https://www.energy.gov/"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"DoD turns the number on the box into the energy you actually get. Compare usable kilowatt-hours, ask the depth behind every cycle claim, and size for the reserve you will really keep. More in <a href=\"/solar-batteries/\">Solar Batteries</a>.",
+},
+})
+RICH_ARTICLES.update({
+"how-much-does-it-cost-to-charge-an-electric-car-at-home": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1594502184342-2e12f877aa73","Silver sports car parked on an open road under a cloudy sky"),
+ "keywords":"cost to charge electric car at home per kWh per mile monthly",
+ "intro":[
+  "<strong>Quick answer:</strong> home charging cost equals kilowatt-hours added times your price per kilowatt-hour. At about 18 cents per kilowatt-hour, near the recent U.S. average residential price reported by the Energy Information Administration, a full 60 kilowatt-hour charge costs about $11.",
+  "Checked against EIA residential price reporting and U.S. Department of Energy charging guidance on January 2, 2027. Locality: United States, dollars and cents, miles. Prices vary by state and utility, so verify your own bill."],
+ "sections":[
+  ("The two-number formula",[
+   "Every charging bill reduces to one multiplication. Cost equals energy added in kilowatt-hours times price per kilowatt-hour. Nothing else hides in the math.",
+   "Worked example with labelled assumptions: your car takes 45 kilowatt-hours in a session. Your home price is an illustrative 18 cents per kilowatt-hour. The cost is 45 times $0.18, which is $8.10. Charging losses mean the wall supplies a little more than the battery receives, so add roughly a tenth for a true bill estimate.",
+   "Find your real price on your utility bill. Divide the variable charges by kilowatt-hours used, or read the stated rate. Fixed monthly fees do not change with charging, so leave them out."]),
+  ("Full-charge cost by battery size",[
+   ("table",["Battery added","At 12 cents/kWh","At 18 cents/kWh","At 30 cents/kWh"],[
+     ["40 kWh","$4.80","$7.20","$12.00"],
+     ["60 kWh","$7.20","$10.80","$18.00"],
+     ["75 kWh","$9.00","$13.50","$22.50"],
+     ["100 kWh","$12.00","$18.00","$30.00"]]),
+   "These are arithmetic illustrations at three labelled prices, before charging losses. Most drivers rarely charge from empty. A 20 to 80 percent top-up on a 60 kilowatt-hour battery adds 36 kilowatt-hours, about $6.50 at 18 cents."]),
+  ("Cost per mile is the fair comparison",[
+   "Divide price per kilowatt-hour by miles per kilowatt-hour. Many electric cars travel roughly 3 to 4 miles per kilowatt-hour. At 18 cents and 3.5 miles per kilowatt-hour, energy cost is about 5 cents per mile.",
+   "Monthly example: 1,000 miles at 3.5 miles per kilowatt-hour uses about 286 kilowatt-hours. At 18 cents, that is about $51 a month. The EPA rating on fueleconomy.gov gives your exact model efficiency in kilowatt-hours per 100 miles.",
+   "Charging speed does not change the energy price at home. It changes convenience. <a href=\"/articles/level-1-vs-level-2-vs-dc-fast-charging/\">Level 1 vs Level 2 vs DC fast charging</a> and <a href=\"/articles/how-long-does-it-take-to-charge-an-electric-car-at-home/\">how long home charging takes</a> cover the time side."]),
+  ("Time-of-use rates can cut the bill",[
+   "Many utilities sell cheaper overnight electricity on time-of-use plans. Scheduling charging for off-peak hours can cut energy cost by a third or more, where such plans exist. The trade-off is higher prices during peak hours for the whole home on some plans.",
+   "Read the full tariff before switching. A plan that rewards overnight charging but punishes summer afternoons may not suit a home that runs air conditioning all day. Your utility publishes the exact windows and prices."]),
+  ("Home versus public charging",[
+   "Public Level 2 charging often costs more per kilowatt-hour than home power. DC fast charging usually costs several times the home rate, because you pay for speed, land and grid capacity. Exact prices vary by network and state, so check the app before plugging in.",
+   "Rooftop solar changes the picture again. Charging from your own panels uses energy you would otherwise export. Whether that saves money depends on your export credit rules. See <a href=\"/articles/can-solar-panels-charge-an-electric-car/\">can solar panels charge an electric car</a> and the <a href=\"/solar-vehicles/ev-charging/\">EV charging hub</a>."]),
+ ],
+ "faqs":[
+  ("How much does it cost to fully charge an electric car at home?","Multiply battery size by your price per kilowatt-hour. A 60 kilowatt-hour battery at 18 cents costs about $10.80 before charging losses. Your state and utility price decide your number."),
+  ("How much does EV charging cost per month?","At 1,000 miles a month, 3.5 miles per kilowatt-hour and 18 cents per kilowatt-hour, expect about $51 a month. Scale it with your miles and your rate."),
+  ("Is home charging cheaper than gasoline?","Usually, on energy alone. About 5 cents per mile at home is typical in the example above. Compare with your local gas price divided by your old car miles per gallon."),
+  ("Does a Level 2 charger cost more per charge?","No. The energy price is the same. Level 2 is faster and may need a paid installation, but each kilowatt-hour costs what your tariff says."),
+  ("How do I find my price per kilowatt-hour?","Read your utility bill rate, including variable delivery charges. Time-of-use customers should use the overnight rate for scheduled charging."),
+  ("Can solar panels make home charging free?","They can offset the energy, but the panels themselves cost money, and exported solar may earn credits you give up. It is cheaper energy, not magic free energy.")],
+ "refs":[("U.S. Energy Information Administration (EIA)","https://www.eia.gov/"),("U.S. Department of Energy, Alternative Fuels Data Center","https://afdc.energy.gov/"),("FuelEconomy.gov","https://www.fueleconomy.gov/")],
+ "conclusion":"One multiplication prices every home charge: kilowatt-hours times your rate. Check your bill, charge off-peak where plans allow, and compare per mile, not per fill. More in <a href=\"/solar-vehicles/\">Solar Vehicles</a>.",
+},
+"solar-attic-fans-explained": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1632759145351-1d592919f522","Worker standing on a shingled house roof beside a ladder on a clear day"),
+ "keywords":"solar attic fan do they work worth it ridge vent attic ventilation",
+ "intro":[
+  "<strong>Quick answer:</strong> a solar attic fan does cool attic air on sunny days. Measured bill savings are small, because insulation and radiant heat, not attic air alone, decide how much heat reaches your rooms. Fix sealing and insulation first.",
+  "Checked against Florida Solar Energy Center study summaries and ENERGY STAR guidance on January 2, 2027. Locality: United States, Fahrenheit, hot-climate examples labelled."],
+ "sections":[
+  ("How a solar attic fan works",[
+   "A small solar panel powers a direct-current motor. The fan sits near the top of the roof and pushes hot attic air out. Cooler outside air enters low, through soffit vents under the eaves. No house wiring is needed, which is the main appeal.",
+   "The fan runs hardest when the sun is strongest. That matches the hours when the attic is hottest. It stops at night, when passive vents keep working quietly."]),
+  ("What measurement showed in Florida",[
+   "The Florida Solar Energy Center tested two solar attic fans on an occupied Florida home with R-19 ceiling insulation. Peak attic temperature fell by about 22 degrees Fahrenheit. Air-conditioning use fell only about 6 percent, roughly 460 kilowatt-hours a year.",
+   "That gap surprises people. The hot roof deck radiates heat down onto the insulation like a heater. Moving air does not block radiation. Good insulation already slows what gets through, so the fan has little left to save.",
+   ("table",["Measured item","Florida study result"],[
+     ["Peak attic temperature","About 22 degrees Fahrenheit lower"],
+     ["Air-conditioning use","About 6 percent lower"],
+     ["Energy saved","About 460 kWh a year"],
+     ["Payback in that home","Over 20 years at study prices"]]),
+   "Your climate and rates differ. The lesson travels: attic temperature is not the bill."]),
+  ("When a fan can still make sense",[
+   ("ul",["<strong>Ducts or the air handler sit in the attic.</strong> Cooler attic air directly helps them.","<strong>Passive exhaust is hard to add,</strong> such as some hip roofs with little ridge.","<strong>You want ventilation without new wiring,</strong> and intake vents are already generous.","<strong>Cooling runs most of the year,</strong> so small percentages add up."]),
+   "ENERGY STAR has generally favored passive ventilation and sealing over powered attic ventilators. A solar fan avoids the running cost that makes grid-powered fans hard to justify, but it does not change the heat physics."]),
+  ("How it backfires",[
+   "An exhaust fan lowers attic pressure. Air must come from somewhere. If soffit intake is blocked or too small, the fan pulls cooled air from your rooms through gaps around lights, hatches and pipes. You end up air-conditioning the attic.",
+   "Safety matters too. A strong fan can backdraft a gas water heater or furnace that vents through the attic, pulling exhaust gases toward the house. If gas appliances sit in or vent through your attic, get an HVAC professional involved before adding powered exhaust."]),
+  ("Sizing and the better order of work",[
+   "Worked example with labelled assumptions: ventilation guidance often uses about 0.7 cubic feet per minute per square foot of attic floor. An illustrative 1,500 square foot attic would call for about 1,050 cubic feet per minute, with matching open intake area. Maker instructions and local code govern your case.",
+   "Spend in this order: seal the ceiling, top up insulation, clear soffit intake, then judge whether exhaust still falls short. Compare with <a href=\"/articles/how-does-solar-air-conditioning-work/\">how solar air conditioning works</a> and keep the roof sound with our <a href=\"/articles/solar-panel-maintenance-guide/\">maintenance guide</a>. Browse the <a href=\"/solar-products/\">Solar Products hub</a> for related gear."]),
+ ],
+ "faqs":[
+  ("Do solar attic fans really work?","They lower attic air temperature on sunny days. In the Florida measurement, peak attic temperature fell about 22 degrees Fahrenheit, while air-conditioning use fell only about 6 percent."),
+  ("Are solar attic fans worth the money?","For bill savings alone, often not, especially with good insulation. They fit better where ducts sit in the attic, passive venting is hard, or wiring is impractical."),
+  ("Solar attic fan vs ridge vent: which is better?","A balanced ridge and soffit system vents day and night with no moving parts. A solar fan adds powered exhaust on sunny days but needs intake area and a sealed ceiling to help."),
+  ("Do solar attic fans need wiring?","No. The built-in or remote solar panel powers the motor directly. That is their main installation advantage."),
+  ("Can an attic fan pull air from my house?","Yes, if the ceiling leaks and intake vents are too small. Seal the attic floor and clear soffits before adding powered exhaust."),
+  ("Will a solar attic fan extend shingle life?","The claim is weakly supported. Buy for ventilation reasons you can measure, not promised roof life.")],
+ "refs":[("ENERGY STAR","https://www.energystar.gov/"),("U.S. Department of Energy, Energy Saver","https://www.energy.gov/energysaver/energy-saver")],
+ "conclusion":"A solar attic fan is a ventilation tool, not a bill cutter. Seal, insulate and feed it intake air first, then decide with measured expectations. More in <a href=\"/solar-products/\">Solar Products</a>.",
+},
+})
+RICH_ARTICLES.update({
+"how-long-do-solar-landscape-lights-last": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1585320806297-9794b3e4eeae","Garden path lined with trimmed hedges and flowering shrubs"),
+ "keywords":"how long do solar landscape lights last battery replacement runtime",
+ "intro":[
+  "<strong>Quick answer:</strong> two answers hide in the question. Per night, most solar landscape lights run about 6 to 10 hours on a good charge. Per fixture, expect a new rechargeable battery in about 1 to 4 years. The LED itself almost never dies first.",
+  "Checked against manufacturer battery guidance summaries and U.S. Department of Energy lighting material on January 2, 2027. Locality: United States, seasons and winter storage noted."],
+ "sections":[
+  ("Five parts, five clocks",[
+   "A solar light is a small system. The panel charges a cell by day. A photocell or controller switches the LED on at dusk. Each part ages at its own speed, and the fixture dies when the first part gives up.",
+   ("table",["Part","Typical service life","What fails"],[
+     ["Rechargeable cell (NiMH)","About 1 to 4 years","Holds less charge each season"],
+     ["LED","Tens of thousands of hours","Slow dimming, rarely sudden death"],
+     ["Small solar panel","Several years","Cloudy cover, cracked seal, corrosion"],
+     ["Housing and lens","A few years outdoors","UV yellowing, brittle plastic, water entry"],
+     ["Contacts and switch","A few years","Corrosion film stops charging"]]),
+   "Ranges vary with quality and climate. The pattern is stable: the battery is the short clock, so replaceability decides total life."]),
+  ("Why the battery wears out so fast",[
+   "A garden light cycles once every night. That is about 365 charge cycles a year, far harder than a phone. Nickel-metal hydride cells in budget lights commonly fade after several hundred cycles, which lands in the second or third year.",
+   "Worked example with labelled assumptions: a cell rated for an illustrative 800 cycles, cycled nightly, reaches that count in about 2.2 years. Shade makes it worse, because the cell never fully recharges and runs deep every night."]),
+  ("Replacing the battery, step by step",[
+   ("ol",["Open the battery compartment, usually under the panel head or inside the stake.","Note the size and voltage, commonly AA or AAA at 1.2 volts for NiMH.","Fit a rechargeable cell of the same chemistry, size and voltage. Never fit alkaline cells.","Clean corroded contacts gently before closing the compartment.","Charge in full sun for a day before judging the repair."]),
+   "Match chemistry exactly. Lithium cells run at different voltages and need matching charge control. Swapping chemistries without maker approval can damage the light or worse."]),
+  ("Making lights last longer",[
+   ("ul",["<strong>Give the panel real sun.</strong> A shaded panel means a half-charged cell every night.","<strong>Wipe the panel clean</strong> a few times a year. Dirt acts like permanent shade.","<strong>Shorten the schedule</strong> where the light allows it. Fewer hours means shallower cycles.","<strong>Store fixtures dry in harsh winters,</strong> or remove cells where the maker allows.","<strong>Buy replaceable cells</strong> over sealed fixtures when you want years of service."]),
+   "Related gear follows the same rules. See <a href=\"/articles/solar-security-cameras-explained/\">solar security cameras explained</a> and <a href=\"/articles/solar-power-banks-explained/\">solar power banks explained</a>, plus the <a href=\"/solar-products/outdoor-gadgets/\">outdoor gadgets hub</a>."]),
+  ("Repair or replace?",[
+   "Under two years old and dead: check contacts and the cell first. Two to four years and running short: a fresh cell usually restores most runtime. Cloudy panel, cracked housing or water inside: replacement is usually the honest answer.",
+   "Keep dead cells out of household trash where local rules require battery recycling. Many U.S. retailers and towns accept rechargeable cells free."]),
+ ],
+ "faqs":[
+  ("How long do solar landscape lights stay on at night?","About 6 to 10 hours after a good day of sun for typical path lights. Winter days, shade and an aging cell shorten that, sometimes sharply."),
+  ("Can you replace batteries in solar lights?","Often yes. Many fixtures open to reveal an AA or AAA rechargeable cell. Match chemistry, size and voltage, and never install alkaline cells."),
+  ("Why did my solar lights stop working after a year?","Usually the cell, corroded contacts or a dirty, shaded panel. Test with a fresh matching cell and a full day of sun before replacing the fixture."),
+  ("Do solar lights work in winter?","Yes, with shorter runtime. Short days and low sun mean less charge, and snow cover can block the panel entirely until it melts or is brushed off."),
+  ("Are lithium solar lights better?","Lithium cells often last more years than budget NiMH, in better fixtures. Voltage and charging must match the design, so buy the system, not a cell swap."),
+  ("How do I dispose of dead solar light batteries?","Recycle rechargeable cells through retailer or town battery programs where available. Do not put them in household trash if local rules forbid it.")],
+ "refs":[("U.S. Department of Energy, Energy Saver","https://www.energy.gov/energysaver/energy-saver"),("U.S. Environmental Protection Agency (EPA)","https://www.epa.gov/")],
+ "conclusion":"Judge a solar light by its battery, not its LED. Buy replaceable cells, feed the panel real sun, and a modest fixture can serve for many seasons. More in <a href=\"/solar-products/\">Solar Products</a>.",
+},
+"can-solar-panels-power-a-heat-pump": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1600607687939-ce8a6c25118c","Bright modern living room with large windows and a sofa"),
+ "keywords":"can solar panels power a heat pump how many panels kWh climate",
+ "intro":[
+  "<strong>Quick answer:</strong> yes, over a full year. An EnergySage analysis of U.S. Department of Energy housing data put median heat pump electricity use near 5,475 kilowatt-hours a year. Roughly 8 to 11 typical panels can offset that, depending on climate and roof.",
+  "Checked against EnergySage analysis summaries and EIA survey context on January 2, 2027. Locality: United States climate examples, kilowatt-hours, Fahrenheit."],
+ "sections":[
+  ("There is no special solar heat pump",[
+   "A grid-tied solar array feeds your home electrical panel. The heat pump draws from that panel like any appliance. Solar power is used in the home first, and only the excess flows to the grid.",
+   "That makes the question an energy budget, not a wiring puzzle. Compare yearly heat pump kilowatt-hours with yearly panel production. Then face the timing problem honestly."]),
+  ("How many panels, by climate",[
+   "Heat pump load and solar yield both move with climate. Cold homes heat more. Cloudy places make less solar per panel. The table below uses published climate medians from federal survey analysis and national-lab solar yield modeling, rounded for planning.",
+   ("table",["Example climate","Heat pump use","Panels to offset"],[
+     ["Hot-dry, Phoenix area","About 4,300 kWh a year","About 6 to 7"],
+     ["Hot-humid, Houston area","About 4,700 kWh a year","About 8 to 9"],
+     ["Marine, Seattle area","About 4,350 kWh a year","About 9 to 10"],
+     ["Mixed-humid, Nashville area","About 5,550 kWh a year","About 10 to 11"],
+     ["Cold, Chicago area","About 6,275 kWh a year","About 11 to 12"]]),
+   "Panel counts assume modern residential panels near 400 to 450 watts. Your roof direction, tilt and shade move the result. Start from <a href=\"/articles/how-many-solar-panels-does-a-house-need/\">how many solar panels a house needs</a> for whole-home sizing."]),
+  ("A worked example you can rerun",[
+   "Take the median load of 5,475 kilowatt-hours a year. Assume your area yields an illustrative 1,400 kilowatt-hours per installed kilowatt each year. Required capacity is 5,475 divided by 1,400, about 3.9 kilowatts.",
+   "With 430 watt panels, that is 3,900 divided by 430, about 9.1 panels, so plan on 10. Replace both inputs with your bills and a PVWatts estimate for your address. The method matters more than the example."]),
+  ("The January night problem",[
+   "Panels produce most at midday and in summer. A heat pump works hardest on winter nights. Annual offset therefore relies on the grid: export credits from bright months help pay for dark-month heating, where your tariff allows.",
+   "Export rules decide what that gap costs. Under full net metering, summer surplus carries more value. Under net billing, exports earn less. Read <a href=\"/articles/net-metering-vs-net-billing-explained/\">net metering vs net billing explained</a> before sizing on annual math alone."]),
+  ("Outages and install order",[
+   "Standard grid-tied solar shuts down in an outage for line-worker safety. Running a heat pump through a blackout needs a battery, transfer equipment and an inverter that can carry motor loads. That is a much bigger system than annual offset.",
+   "Order of work matters. Seal and insulate first, install the heat pump second, then size solar for the new total load. A battery comes last, sized for the loads you truly need. Compare cooling-only math in <a href=\"/articles/how-does-solar-air-conditioning-work/\">how solar air conditioning works</a> and browse <a href=\"/solar-appliances/home-systems/\">home systems</a>."]),
+ ],
+ "faqs":[
+  ("How many solar panels does a heat pump need?","About 8 to 11 typical panels for a median U.S. heat pump load near 5,475 kilowatt-hours a year. Climate, roof and house size can move that from a few panels to several dozen."),
+  ("Will solar run my heat pump in winter?","Over the year, yes, with grid credits. On a winter night, no, not directly. The grid or a battery supplies those hours."),
+  ("Do I need a battery for solar plus heat pump?","Not for bill offset. Yes for outage heat, along with transfer equipment and careful load sizing."),
+  ("Should I install the heat pump or solar first?","Heat pump first, after sealing and insulation. Then size solar once, for the real new load."),
+  ("Does a mini-split need fewer panels?","Usually yes, because it heats and cools a smaller area. Size from its expected yearly kilowatt-hours, not its nameplate alone."),
+  ("What if my export credit is low?","Annual offset math weakens. Self-consumption, load shifting and a battery matter more. Get your tariff in writing before signing.")],
+ "refs":[("U.S. Department of Energy, Energy Saver","https://www.energy.gov/energysaver/energy-saver"),("U.S. Energy Information Administration (EIA)","https://www.eia.gov/"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"Solar plus heat pump works as an annual energy budget, with the grid covering winter nights. Size from your bills and your climate, and keep outage promises separate. More in <a href=\"/solar-appliances/\">Solar Appliances</a>.",
+},
+})
+RICH_ARTICLES.update({
+"mppt-vs-pwm-solar-charge-controllers": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1562408590-e32931084e23","Close view of a blue printed circuit board with chips and components"),
+ "keywords":"MPPT vs PWM charge controller maximum power point tracking efficiency",
+ "intro":[
+  "<strong>Quick answer:</strong> choose MPPT for most systems above roughly 200 watts. It tracks the panel maximum power point and converts excess voltage into charging current, harvesting meaningfully more energy. PWM suits only small setups where panel and battery voltages already match.",
+  "Checked against manufacturer documentation summaries and U.S. Department of Energy solar guidance on January 2, 2027. Locality: United States, volts, amps and watts."],
+ "sections":[
+  ("What a charge controller does",[
+   "A charge controller sits between panels and battery. It regulates charging voltage and current, protects the battery from overcharge, and often stops discharge before the battery is harmed. Every off-grid and portable system needs this job done somehow.",
+   "PWM and MPPT do the same job with opposite handling of voltage. That single difference explains the whole performance gap."]),
+  ("PWM: a fast switch that wastes voltage",[
+   "Pulse width modulation connects the panel almost directly to the battery, switching rapidly to hold charge voltage. The panel is forced to run at battery voltage, not at its own best voltage.",
+   "A nominal 12 volt panel makes peak power near 17 to 18 volts. Clamp it to a battery near 13 volts and the extra voltage simply never becomes charging current. Current stays near the panel rating, so watts fall."]),
+  ("MPPT: a converter that trades volts for amps",[
+   "Maximum power point tracking inserts a DC-to-DC converter between panel and battery. Electronics hunt for the voltage and current where the panel makes the most watts, then convert that power down to battery voltage. Excess volts become extra amps.",
+   "Maker documentation commonly claims up to about 30 percent more harvest than PWM, with conversion efficiency in the mid-90 percent range. Real gains depend on temperature and voltage gap. Cold panels make more voltage, so MPPT gains grow on cold, clear days."]),
+  ("Worked example: one 100 watt panel",[
+   "Labelled assumptions: a 100 watt panel makes peak power at 18 volts and about 5.5 amps. The battery charges near 13 volts.",
+   ("table",["Controller","Math","Power to battery"],[
+     ["PWM","5.5 amps x 13 volts","About 72 watts"],
+     ["MPPT at 97 percent conversion","100 watts x 0.97","About 97 watts"]]),
+   "Same panel, same sun, about 25 watts apart in this illustration. Over a day of charging, that gap decides whether a fridge, lights and phones all stay fed. Portable systems hide this choice inside the box; see <a href=\"/articles/how-do-portable-solar-power-stations-work/\">how portable solar power stations work</a>."]),
+  ("When PWM is still fine, and sizing rules",[
+   ("ul",["<strong>Small matched systems:</strong> one small panel keeping a battery topped up.","<strong>Panel voltage near battery voltage:</strong> little excess for MPPT to convert.","<strong>Very tight budgets</strong> where another panel costs less than the upgrade."]),
+   "Size any controller by charge current and maximum input voltage, with headroom for cold-morning voltage rise. Match battery chemistry profiles, especially lithium low-temperature charge limits. Pair this with <a href=\"/articles/portable-solar-panels-buying-guide/\">our portable solar panels buying guide</a>, <a href=\"/articles/sizing-a-battery-bank-for-solar/\">battery bank sizing</a> and the <a href=\"/solar-technology/\">Solar Technology hub</a>."]),
+ ],
+ "faqs":[
+  ("Which is better, MPPT or PWM?","MPPT for most systems, because it harvests more from the same panels and accepts higher panel voltages. PWM only wins on price in small, matched-voltage setups."),
+  ("How much more power does MPPT give?","Up to about 30 percent more harvest in maker claims, with the biggest gains in cold weather and large voltage gaps. Hot days with matched voltages show smaller gains."),
+  ("Can I use a 24 volt panel with a PWM controller on a 12 volt battery?","It will charge, but wastefully, because PWM clamps the panel near battery voltage. MPPT converts the extra voltage into current instead."),
+  ("Do grid-tied rooftop systems use charge controllers?","They use inverters with MPPT tracking built in. Standalone charge controllers belong to battery-based and portable systems."),
+  ("How do I size a charge controller?","Check maximum input voltage against your cold panel string voltage, and charge current against array watts divided by battery voltage, with headroom."),
+  ("Does MPPT help on cloudy days?","Somewhat. It keeps tracking the shifted maximum power point, but clouds still cut total energy. No controller creates sunlight.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"PWM throws voltage away. MPPT converts it. Above small top-up duty, that difference pays. Size for cold voltage and real current, and your panels will deliver what their label promises. More in <a href=\"/solar-technology/\">Solar Technology</a>.",
+},
+"what-is-green-hydrogen-and-how-is-it-made": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1497435334941-8c899ee9e8e9","Aerial view of rows of blue solar panels across green fields"),
+ "keywords":"what is green hydrogen electrolysis electrolyzer types renewable",
+ "intro":[
+  "<strong>Quick answer:</strong> green hydrogen is hydrogen made by splitting water with renewable electricity. The device is an electrolyzer. The chemistry is over a century old; making it cheap at national scale is the current challenge.",
+  "Checked against U.S. Department of Energy hydrogen and electrolysis pages on January 2, 2027. Locality: United States policy and production context, Celsius with Fahrenheit where useful."],
+ "sections":[
+  ("Electrolysis in plain words",[
+   "An electrolyzer holds water between two electrodes, an anode and a cathode, separated by an electrolyte. Direct current drives the reaction. Hydrogen collects at one electrode and oxygen at the other.",
+   "The overall reaction is simple: water plus electricity becomes hydrogen plus oxygen. Burn or fuel-cell the hydrogen later and it recombines with oxygen to form water again. The energy you get back is always less than the electricity you put in."]),
+  ("What makes it green",[
+   "The hydrogen molecule is identical however it is made. The label describes the production route. Green means electrolysis powered by renewable electricity, such as wind or solar, with no direct carbon emissions from the process.",
+   "Most hydrogen today is not green. The U.S. Department of Energy notes that about 95 percent of U.S. hydrogen is made by reforming natural gas in large plants, which releases carbon dioxide. Color labels for other routes, such as blue and grey, describe fossil routes with or without carbon capture. U.S. policy increasingly measures carbon intensity instead of colors."]),
+  ("Electrolyzer types",[
+   ("table",["Type","Electrolyte","Operating temperature"],[
+     ["Proton exchange membrane (PEM)","Solid plastic membrane","About 70 to 90 degrees Celsius"],
+     ["Alkaline","Liquid potassium or sodium hydroxide","About 60 to 90 degrees Celsius"],
+     ["Anion exchange membrane (AEM)","Solid polymer membrane","About 50 to 80 degrees Celsius"],
+     ["Solid oxide (SOEC)","Ceramic electrolyte","About 650 to 850 degrees Celsius"]]),
+   "Temperatures come from U.S. Department of Energy electrolysis guidance. PEM units respond quickly to variable renewable power. Solid oxide units use heat efficiently but need high temperatures. Alkaline is the mature workhorse."]),
+  ("A worked sense of scale",[
+   "Labelled illustration: splitting water takes roughly 9 kilograms of water per kilogram of hydrogen, before purification and losses. Electricity demand for commercial systems is commonly reported near 50 kilowatt-hours per kilogram, varying by technology.",
+   "So an illustrative 1,000 kilograms a day needs about 50,000 kilowatt-hours of electricity daily. That is why green hydrogen projects pair with large wind and solar farms, like the field in our photo, not rooftop arrays."]),
+  ("Uses and honest limits",[
+   "Green hydrogen fits where direct electrification is hard: steel, ammonia and fertilizer, refining, some shipping and long-duration storage. It is a poor fit where a battery or a wire can do the job directly, because conversion losses stack up.",
+   "Storage is the other hard part. Hydrogen is light and bulky, so it is compressed, liquefied at very low temperature, or converted to ammonia. Compare storage roles in <a href=\"/articles/microgrids-explained/\">microgrids explained</a>, generation in <a href=\"/articles/solar-vs-wind-energy/\">solar vs wind energy</a> and the <a href=\"/renewable-energy/hydrogen/\">hydrogen hub</a>."]),
+ ],
+ "faqs":[
+  ("How is green hydrogen made?","By electrolysis: renewable electricity splits water in an electrolyzer into hydrogen and oxygen. The electricity source is what earns the green label."),
+  ("Is green hydrogen zero emission?","The electrolysis step emits no carbon dioxide. Full lifecycle emissions depend on how the electricity and equipment were made."),
+  ("What is green hydrogen used for?","Mainly hard-to-electrify industry: steel, ammonia, refining, some transport and long-duration energy storage."),
+  ("Why is green hydrogen expensive?","Electrolyzers cost money, renewable electricity is the main input, and compression, storage and transport add more. Scale and cheaper clean power are the levers."),
+  ("What is the difference between green and blue hydrogen?","Green comes from renewable electrolysis. Blue comes from natural gas reforming with carbon capture. Carbon intensity is the more precise measure."),
+  ("Can my rooftop solar make green hydrogen?","Technically small electrolyzers exist, but home use is impractical today. Direct use, batteries and export usually beat hydrogen losses at home scale.")],
+ "refs":[("U.S. Department of Energy, Hydrogen Program","https://www.energy.gov/eere/fuelcells/hydrogen-program"),("U.S. Energy Information Administration (EIA)","https://www.eia.gov/")],
+ "conclusion":"Green hydrogen is stored renewable electricity in chemical form, best saved for jobs wires and batteries cannot do. The chemistry is proven; cost and scale decide its future. More in <a href=\"/renewable-energy/\">Renewable Energy</a>.",
+},
+})
+RICH_ARTICLES.update({
+"how-long-does-solar-installation-take": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1621905252507-b35492cc74b4","Electrician in a yellow hard hat standing beside a wall-mounted electric meter"),
+ "keywords":"how long does solar installation take permit inspection permission to operate",
+ "intro":[
+  "<strong>Quick answer:</strong> the roof work takes one to three days for most homes. The full journey from signed contract to permission to operate took a median of 68 business days in National Renewable Energy Laboratory data for 2021. Paperwork, not panels, sets the calendar.",
+  "Checked against NREL residential timeline studies and U.S. Department of Energy guidance on January 2, 2027. Locality: United States, business days, local rules vary."],
+ "sections":[
+  ("The phases, with measured medians",[
+   ("table",["Phase","What happens","Median, 2021 NREL data"],[
+     ["Design","Contract to first application","12 business days"],
+     ["Permit review","Application to permit issued","7 business days"],
+     ["Installation window","Last approval to install complete","9 business days"],
+     ["Inspection","Install complete to passed inspection","10 business days"],
+     ["Interconnection","Final request to permission to operate","7 business days"],
+     ["Total","Contract to permission to operate","68 business days"]]),
+   "Medians hide a wide spread. NREL found totals from about 30 to about 180 business days. Your town and utility decide where you land."]),
+  ("Why permits vary so much",[
+   "Two authorities must approve your system. The local building department checks structure, wiring, fire setbacks and rapid shutdown. The utility checks interconnection safety and your tariff.",
+   "Some jurisdictions review in days. Backlogged metros can take months. The automated SolarAPP+ platform, built with NREL, issues instant permits for code-compliant standard systems where adopted. In 2023 data, median permit review was zero days with SolarAPP+ versus 7 business days traditionally."]),
+  ("Inspection and permission to operate",[
+   "After installation, a local inspector verifies the work against code and the approved plans. Failed items mean corrections and a re-inspection queue. Only after a pass does the installer send final paperwork to the utility.",
+   "The utility may swap or reprogram your meter, then grants permission to operate, often called PTO. Do not switch the system on before PTO. Early operation can violate your interconnection agreement. Billing rules after switch-on are covered in <a href=\"/articles/net-metering-vs-net-billing-explained/\">net metering vs net billing explained</a>."]),
+  ("A worked timeline example",[
+   "Labelled illustration using the medians above: sign on day zero, design done near business day 12, permit near day 19, installation complete near day 28, inspection passed near day 38, permission to operate near day 45 if phases run back to back. Real projects overlap some steps and wait in others, which is why the measured median total is 68 business days, about 14 calendar weeks.",
+   "Plan money and expectations around the longer number. Ask any installer for their recent median in your jurisdiction, not a national slogan. <a href=\"/articles/how-to-read-a-solar-quote/\">How to read a solar quote</a> helps you test promises."]),
+  ("How homeowners speed things up",[
+   ("ul",["<strong>Approve design drawings fast.</strong> Homeowner delay is real delay.","<strong>Clear attic and panel access</strong> before survey and install days.","<strong>Answer utility emails promptly,</strong> especially account and meter details.","<strong>Choose an installer with local permit history.</strong> See <a href=\"/articles/how-to-choose-a-solar-installer/\">how to choose a solar installer</a>.","<strong>Ask if your town uses SolarAPP+</strong> and whether your design qualifies."]),
+   "Battery systems can add review steps. Standard designs move fastest. Browse the <a href=\"/solar-guides/buying-guides/\">buying guides hub</a> before signing."]),
+ ],
+ "faqs":[
+  ("How long from signing a solar contract to switch-on?","A median of 68 business days in 2021 NREL data, roughly 14 calendar weeks. Fast jurisdictions finish sooner; backlogged ones take far longer."),
+  ("How long does the actual panel installation take?","One to three days for most homes. Larger systems, steep roofs or panel upgrades can add days."),
+  ("How long does a solar permit take?","Median review was 7 business days traditionally in 2021 data, and same-day with SolarAPP+ where adopted. Some metros still take many weeks."),
+  ("Can I turn my solar panels on before permission to operate?","No. Wait for utility permission. Operating early can breach your interconnection agreement and create billing problems."),
+  ("Why is my installation taking so long?","Usually permit review, inspection scheduling, design revisions or the utility queue. Ask which phase you are in and who holds the next step."),
+  ("Does adding a battery slow installation?","It can add design, permit and inspection scope. In 2023 NREL data, permit-to-inspection medians were longer for solar plus storage than solar alone.")],
+ "refs":[("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/"),("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office")],
+ "conclusion":"Days on the roof, weeks in queues. Judge installers by local phase timelines, respond fast yourself, and never switch on before permission. More in <a href=\"/solar-guides/\">Solar Guides</a>.",
+},
+"why-are-solar-panels-blue-or-black": {
+ "date":"January 2, 2027","iso":"2027-01-02",
+ "photo":("photo-1521618755572-156ae0cdd74d","Rows of deep blue solar panels under a clear sky"),
+ "keywords":"why are solar panels blue black monocrystalline polycrystalline coating",
+ "intro":[
+  "<strong>Quick answer:</strong> panel color is not paint. It comes from the silicon crystal structure and a thin anti-reflective coating. Blue is reflected light the coating failed to cancel. Black panels trap more light and reflect almost none back to your eye.",
+  "Checked against PVEducation anti-reflection coating material and U.S. Department of Energy solar guidance on January 2, 2027. Locality: United States homes and solar farms, nanometers explained in plain words."],
+ "sections":[
+  ("Bare silicon is a mirror problem",[
+   "Polished silicon reflects over 30 percent of incoming sunlight. Every reflected photon is electricity the cell never makes. Panel makers therefore texture the surface and add an anti-reflective coating, usually silicon nitride, only tens of nanometers thick.",
+   "A nanometer is a billionth of a meter. The coating is far thinner than a human hair. Its job is optical, not decorative."]),
+  ("Why the leftover light looks blue",[
+   "The coating works by thin-film interference. Light reflects from the top of the coating and from the silicon below. At the design wavelength, near 600 nanometers, those reflections cancel. That wavelength sits near the peak of sunlight, where cancellation pays most.",
+   "Shorter blue and violet wavelengths cancel poorly. They bounce back to your eye. So a standard cell looks blue precisely because the coating is tuned for energy, not appearance."]),
+  ("Mono black versus poly speckled blue",[
+   ("table",["Feature","Monocrystalline","Polycrystalline"],[
+     ["Crystal structure","One continuous crystal","Many grains, many orientations"],
+     ["Look","Uniform deep blue to black","Speckled, mottled blue"],
+     ["Surface texture","Even pyramid texture traps light","Texture works unevenly across grains"],
+     ["Today","Nearly all new panels","Largely left the market"]]),
+   "All-black panels add a black backsheet and frame, hiding cell gaps and wiring. The look is design, layered on mono cells. Older blue farm panels, like the rows in our photo, show the classic coated-silicon blue at scale."]),
+  ("A worked sense of the coating",[
+   "Labelled illustration from coating physics: a quarter-wave coating thickness is wavelength divided by four times refractive index. For 600 nanometers and an index near 2, thickness is about 75 nanometers. That matches typical silicon nitride coatings.",
+   "Change the thickness and the tint shifts. That is why panels from different batches can show slightly different blues side by side. It is a manufacturing fingerprint, not damage."]),
+  ("Does color mean efficiency?",[
+   "Not by itself. Modern black mono panels are usually efficient because they are modern mono panels, not because they are black. Compare module efficiency, wattage and warranty on the datasheet.",
+   "Heat is the trade-off people ask about. Dark surfaces absorb more light, which is the point, and cell temperature affects output for every panel. Judge with data from <a href=\"/articles/solar-panel-degradation-explained/\">solar panel degradation explained</a>, compare cell families in <a href=\"/articles/thin-film-solar-panels-explained/\">thin-film solar panels explained</a> and <a href=\"/articles/what-is-perovskite-solar-technology/\">what is perovskite solar technology</a>, and browse <a href=\"/did-you-know/solar-facts/\">solar facts</a>."]),
+ ],
+ "faqs":[
+  ("Why are solar panels blue and not black?","The anti-reflective coating cancels reflection best near 600 nanometers. Blue wavelengths reflect back more, so standard cells look blue. Black cells trap nearly all visible light."),
+  ("Are black solar panels more efficient?","Usually they are modern monocrystalline panels, which are efficient. Color alone proves nothing. Compare datasheet efficiency and wattage."),
+  ("Is the blue color paint?","No. It is reflected light from coated silicon. There is no blue pigment layer."),
+  ("Why do older panels look speckled?","They are often polycrystalline. Many crystal grains reflect light differently, giving a mottled, fractured look."),
+  ("Do black panels overheat?","All panels warm in sun and lose a little output when hot. Design, mounting airflow and climate matter more than frame or backsheet color."),
+  ("Can panels be other colors?","Colored and building-integrated products exist, usually with efficiency trade-offs. Standard blue-black remains the performance default.")],
+ "refs":[("U.S. Department of Energy, Solar Energy Technologies Office","https://www.energy.gov/eere/solar/solar-energy-technologies-office"),("National Renewable Energy Laboratory (NREL)","https://www.nrel.gov/")],
+ "conclusion":"Blue is physics leaking back to your eye. Black is physics trapped. Either way, buy the datasheet, not the shade. More in <a href=\"/did-you-know/\">Did You Know?</a>",
+},
+})
+# Re-run thumbnail filename conversion for Day 4 entries.
+for _slug, _r in RICH_ARTICLES.items():
+    _ph = _r.get("photo")
+    if _ph and not _ph[0].startswith("/"):
+        _r["photo_src"] = f"https://images.unsplash.com/{_ph[0]}?auto=format&fit=crop&w=1200&q=80"
+        _r["photo"] = (f"/assets/thumbnails/{_slug}.jpg", _ph[1]) + tuple(_ph[2:])
