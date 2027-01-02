@@ -403,6 +403,56 @@
       "permanent": false
     },
     {
+      "source": "/assets/thumbnails/do-solar-panels-increase-home-value.jpg",
+      "destination": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/solar-battery-depth-of-discharge-explained.jpg",
+      "destination": "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/how-much-does-it-cost-to-charge-an-electric-car-at-home.jpg",
+      "destination": "https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/solar-attic-fans-explained.jpg",
+      "destination": "https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/how-long-do-solar-landscape-lights-last.jpg",
+      "destination": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/can-solar-panels-power-a-heat-pump.jpg",
+      "destination": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/mppt-vs-pwm-solar-charge-controllers.jpg",
+      "destination": "https://images.unsplash.com/photo-1562408590-e32931084e23?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/what-is-green-hydrogen-and-how-is-it-made.jpg",
+      "destination": "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/how-long-does-solar-installation-take.jpg",
+      "destination": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
+      "source": "/assets/thumbnails/why-are-solar-panels-blue-or-black.jpg",
+      "destination": "https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?auto=format&fit=crop&w=1200&q=80",
+      "permanent": false
+    },
+    {
       "source": "/assets/thumbnails/rows-of-solar-panels-in-a-green-field-under-a-partly-cloudy-sky.jpg",
       "destination": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
       "permanent": false
